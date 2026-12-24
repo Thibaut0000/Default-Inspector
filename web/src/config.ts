@@ -8,7 +8,7 @@ export const AUTHOR = {
   name: 'Thibaut',
   github: 'https://github.com/Thibaut0000',
   linkedin: 'https://www.linkedin.com/in/thibaut-faucheux-a13b91267/',
-  email: 'thibautfaucheux1@gmail.com',
+  email: '',
 }
 
 /** Object shown when the home page opens. The first one is used if it is missing from the manifest. */
