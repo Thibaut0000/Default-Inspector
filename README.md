@@ -42,6 +42,9 @@ defective. Objects marked with * are the ones offered on the site.
 | **Mean** | **0.914** | **0.975** | **0.842** | **92 %** | **77 %** | **7 %** |
 <!-- results:end -->
 
+Precision depends on the share of defects in the test set, which is half to two thirds here. On a real
+line, where defects are rare, it would be much lower. Recall and false alarms do not depend on it.
+
 The four objects of the site are the four with the highest image AUROC. That choice was made after
 seeing the test results, so they show where the method works best, not what to expect from a new
 object.
@@ -82,7 +85,10 @@ flowchart LR
   D --> G
 ```
 
-This is [PatchCore](https://arxiv.org/abs/2106.08265), which needs no gradient descent. One feature
+This is [PatchCore](https://arxiv.org/abs/2106.08265), which needs no gradient descent, with one
+difference: the score is the largest patch distance, without the reweighting of equation 7 of the
+paper. That was decided after comparing both on the test photos of Circuit board 1, whose figures are
+therefore slightly favoured (image AUROC 0.919 without, 0.911 with, at the time). One feature
 extractor (11 MB) is shared by all objects, and each object adds a memory bank of 4.6 MB. That split
 is what makes it possible to teach an object without a server. The network runs in a Web Worker with
 ONNX Runtime Web, on WebGPU when available and on WebAssembly otherwise.
@@ -149,7 +155,8 @@ The tables of this page are written from `web/public/metrics.json` by `npm run r
   author    = {Roth, Karsten and Pemula, Latha and Zepeda, Joaquin and Sch{\"o}lkopf, Bernhard and Brox, Thomas and Gehler, Peter},
   booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   pages     = {14318--14328},
-  year      = {2022}
+  year      = {2022},
+  url       = {https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html}
 }
 
 @inproceedings{zou2022visa,
@@ -163,6 +170,7 @@ The tables of this page are written from `web/public/metrics.json` by `npm run r
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The example photos in `web/public/samples` and the
-demo above come from VisA, by Amazon, under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were resized, and heatmaps were added.
+The code is under the [MIT licence](LICENSE). The example photos in `web/public/samples` come from
+VisA, by Amazon, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The JPEG files are
+unchanged. The heatmaps, the memory banks, the smaller WebP copies made when the site is built and the
+demo above are derived from VisA photos.
