@@ -1,0 +1,17 @@
+{
+  "category": "chewinggum",
+  "backbone": "resnet18",
+  "memoryPatches": 319872,
+  "bankPatches": 6000,
+  "nBank": 408,
+  "nCalibration": 45,
+  "nTestGood": 50,
+  "nTestDefect": 100,
+  "imageAuroc": 0.988,
+  "pixelAuroc": 0.9815892577171326,
+  "aupro": 0.805988130055153,
+  "precision": 1.0,
+  "recall": 0.97,
+  "threshold": 1.5473249197006225,
+  "medianPatchDistance": 1.192715048789978
+}

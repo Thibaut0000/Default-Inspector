@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Python / browser parity</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; }
+      table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      th, td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #ccc; text-align: right; }
+      th:first-child, td:first-child { text-align: left; }
+      figure { display: inline-block; margin: 1rem 1rem 0 0; }
+      canvas { display: block; width: 224px; image-rendering: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Python / browser parity</h1>
+    <p id="status">Loading</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Photo</th><th>Python score</th><th>Browser score</th><th>Difference</th>
+          <th>Largest patch difference</th><th>Same verdict</th>
+          <th>Decode + resize (ms)</th><th>Features (ms)</th><th>Search (ms)</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="maps"></div>
+    <script type="module" src="/src/inference/parity.ts"></script>
+  </body>
+</html>

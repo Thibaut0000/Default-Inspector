@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-24T13:55:17+00:00",
+  "extractor": "resnet18",
+  "categories": [
+    {
+      "id": "candle",
+      "name": {
+        "en": "Candles",
+        "fr": "Bougies"
+      },
+      "inDemo": false,
+      "nTrain": 900,
+      "nTestGood": 100,
+      "nTestDefect": 100,
+      "imageAuroc": 0.9725,
+      "pixelAuroc": 0.9835924506187439,
+      "aupro": 0.914622678341132,
+      "precision": 0.9183673469387755,
+      "recall": 0.9,
+      "threshold": 1.246850323677063
+    },
+    {
+      "id": "pcb1",
+      "name": {
+        "en": "Circuit board 1",
+        "fr": "Circuit imprimé 1"
+      },
+      "inDemo": true,
+      "nTrain": 904,
+      "nTestGood": 100,
+      "nTestDefect": 100,
+      "imageAuroc": 0.928,
+      "pixelAuroc": 0.9907847046852112,
+      "aupro": 0.8640094921141227,
+      "precision": 0.8817204301075269,
+      "recall": 0.82,
+      "threshold": 1.6687037348747253
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "candle",
+      "resnet18": {
+        "imageAuroc": 0.9725,
+        "pixelAuroc": 0.9835924506187439,
+        "aupro": 0.914622678341132,
+        "precision": 0.9183673469387755,
+        "recall": 0.9,
+        "threshold": 1.246850323677063,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "pcb1",
+      "resnet18": {
+        "imageAuroc": 0.928,
+        "pixelAuroc": 0.9907847046852112,
+        "aupro": 0.8640094921141227,
+        "precision": 0.8817204301075269,
+        "recall": 0.82,
+        "threshold": 1.6687037348747253,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    }
+  ],
+  "fewShot": null,
+  "failures": [
+    {
+      "id": "pcb1",
+      "file": "samples/failures/pcb1-normal-0694.jpg",
+      "label": "normal",
+      "score": 2.265191,
+      "threshold": 1.6687037348747253
+    },
+    {
+      "id": "pcb1",
+      "file": "samples/failures/pcb1-anomaly-015.jpg",
+      "label": "anomaly",
+      "score": 1.538278,
+      "threshold": 1.6687037348747253
+    }
+  ]
+}
