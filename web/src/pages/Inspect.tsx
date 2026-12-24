@@ -43,7 +43,7 @@ export function Inspect() {
     try {
       const response = await fetch(publicUrl(sample.file))
       if (!response.ok) throw new Error('Example unavailable')
-      const name = sample.file.startsWith('data:') ? `${target.id}.jpg` : sample.file.split('/').pop()!
+      const name = sample.file.split('/').pop()!
       await table.add([{ blob: await response.blob(), name }], target, true)
     } catch {
       setSampleFailed(true)

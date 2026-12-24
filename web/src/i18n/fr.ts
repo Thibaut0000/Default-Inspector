@@ -2,9 +2,8 @@ import { SITE_NAME, TEACH_LIMITS as T } from '../config'
 import type { Dictionary } from './en'
 
 export const fr: Dictionary = {
-  nav: { inspect: 'Inspecter', teach: 'Apprendre un objet', history: 'Historique', menu: 'Principal', skip: 'Aller au contenu', dark: 'Éteindre les lumières', light: 'Allumer les lumières', language: 'Switch to English' },
+  nav: { inspect: 'Inspecter', teach: 'Apprendre un objet', history: 'Historique', menu: 'Principal', skip: 'Aller au contenu', dark: 'Éteindre les lumières', light: 'Allumer les lumières', language: 'EN, switch to English' },
   footer: { privacy: 'Vos photos restent sur votre appareil. L’analyse se fait dans cet onglet.', code: 'Code source', data: 'Images d’exemple : jeu de données VisA, Amazon, CC BY 4.0.', demo: 'Démonstration de recherche, pas un outil de contrôle qualité certifié.' },
-  fake: 'Moteur simulé pour travailler l’interface. Rien de ce qui s’affiche ici n’est un vrai résultat.',
   titles: { home: 'trouver un défaut sur une photo', inspect: 'Inspecter', history: 'Historique', teach: 'Apprendre un objet', missing: 'Page introuvable' },
   missing: { title: 'Cette page n’existe pas', back: 'Aller à l’accueil' },
   verdict: { defect: 'Défaut détecté', ok: 'Aucun défaut détecté', score: 'Score', threshold: 'Seuil', above: (x) => `${x} fois le seuil`, unit: 'Distance à la zone connue la plus proche. Plus elle est grande, plus la zone est inhabituelle.' },
@@ -36,7 +35,7 @@ export const fr: Dictionary = {
   teach: {
     title: 'Apprends-lui ton objet', intro: `Montrez-lui ${T.recommended} photos d’un même objet sans défaut. Il apprend ici, dans votre navigateur, puis vous le testez sur un objet abîmé.`,
     add: 'Ajouter des photos', camera: 'Prendre des photos', dropHint: 'Même cadrage, même lumière, même fond. Tournez l’objet comme il pourra se présenter.', count: (n) => `${n} sur ${T.recommended} photos recommandées`, more: (n) => (n === 1 ? 'Ajoutez encore 1 photo pour commencer.' : `Ajoutez encore ${n} photos pour commencer.`), enough: `Vous pouvez commencer. ${T.recommended} photos donnent un seuil plus stable.`, ready: 'Assez de photos pour commencer.', tooMany: `${T.max} photos au maximum. Les suivantes ont été écartées.`,
-    remove: (n) => `Retirer la photo ${n}`, photo: (n) => `Photo ${n}`, name: 'Nom de l’objet', namePlaceholder: 'Tasse bleue', learn: 'Apprendre cet objet', learning: (d, t) => `Apprentissage de la photo ${d} sur ${t}`,
+    remove: (n) => `Retirer la photo ${n}`, photo: (n) => `Photo ${n}`, name: 'Nom de l’objet', namePlaceholder: 'Tasse bleue', learn: 'Apprendre cet objet', learning: (share) => `Apprentissage, ${share}`,
     learnedTitle: (n) => `« ${n} » est appris`, thresholdNote: (n) => `Le seuil repose sur ${n} photos seulement. Prenez-le comme point de départ et ajustez-le pendant vos essais.`, test: 'Tester une photo', another: 'Apprendre un autre objet', warnings: 'Photos à vérifier', blurry: 'Floue. Tenez l’appareil immobile, ou touchez l’écran pour faire la mise au point.', dark: 'Trop sombre. Ajoutez de la lumière et reprenez-la.', outlier: 'Très différente des autres. Vérifiez le cadrage, ou qu’il s’agit du même objet.',
     redo: 'Modifier les photos', mine: 'Objets appris sur cet appareil', rename: 'Renommer', save: 'Enregistrer', delete: 'Supprimer', confirmDelete: (n) => `Supprimer « ${n} » ? Il faudrait l’apprendre à nouveau.`, from: (n) => `Appris à partir de ${n} photos`, noneYet: 'Les objets que vous apprendrez seront listés ici.', use: 'Inspecter', unsaved: 'Le stockage est plein, cet objet n’a donc pas pu être gardé. Supprimez des entrées de l’historique, puis recommencez l’apprentissage.',
   },

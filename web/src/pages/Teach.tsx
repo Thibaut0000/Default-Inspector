@@ -6,7 +6,7 @@ import { Notice } from '../components/Notice'
 import { FileButton, useFileDrop } from '../components/PhotoInput'
 import { PhotoShooter } from '../components/PhotoShooter'
 import { TEACH_LIMITS as LIMITS } from '../config'
-import type { LearnResult } from '../inference-types'
+import type { LearnedObject } from '../inference/types'
 import { useI18n } from '../i18n'
 import { deleteObject, isQuotaError, renameObject, saveObject, type TaughtObject } from '../lib/db'
 import { prepareFile, type PreparedImage } from '../lib/images'
@@ -25,10 +25,10 @@ interface Photo {
 type Phase =
   | { step: 'collect' }
   | { step: 'learning'; done: number; total: number }
-  | { step: 'learned'; object: TaughtObject; result: LearnResult; saved: 'yes' | 'quota' | 'storage' }
+  | { step: 'learned'; object: TaughtObject; result: LearnedObject; saved: 'yes' | 'quota' | 'storage' }
 
 export function Teach() {
-  const { t, number } = useI18n()
+  const { t, number, percent } = useI18n()
   useTitle(t.titles.teach)
   const model = useModel()
   const mine = useTaughtObjects()
@@ -163,13 +163,13 @@ export function Teach() {
           )}
           {phase.step === 'learning' && (
             <div role="status">
-              <p className="num text-xl font-semibold">{t.teach.learning(phase.done, phase.total)}</p>
+              <p className="num text-xl font-semibold">{t.teach.learning(percent(phase.done / phase.total))}</p>
               <div className="mt-3 h-1 overflow-hidden bg-line"><div className="h-full origin-left bg-ink transition-transform duration-200" style={{ transform: `scaleX(${phase.done / phase.total})` }} /></div>
             </div>
           )}
           {phase.step === 'learned' && (
             <div className="space-y-5">
-              <h2 className="text-2xl" role="status">{t.teach.learnedTitle(phase.object.name)}</h2>
+              <div role="status"><h2 className="text-2xl">{t.teach.learnedTitle(phase.object.name)}</h2></div>
               <p className="num">{t.verdict.threshold} {number(phase.result.threshold)}. {t.teach.thresholdNote(phase.object.photoCount)}</p>
               {phase.saved !== 'yes' && <Notice>{phase.saved === 'quota' ? t.teach.unsaved : t.errors.storage}</Notice>}
               {warnings.length > 0 && (

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
-import { upsampleMap } from '../lib/upsample'
+import { toHeatmap } from '../inference/upsample'
 import { DefectOutline, HeatmapCanvas } from './Heatmap'
 
 interface Props {
@@ -17,7 +17,7 @@ export function Compare({ photo, alt, patchMap, score, threshold }: Props) {
   const { t, percent } = useI18n()
   const [split, setSplit] = useState(62)
   const [ratio, setRatio] = useState(1404 / 1070)
-  const heatmap = useMemo(() => patchMap && upsampleMap(patchMap), [patchMap])
+  const heatmap = useMemo(() => patchMap && toHeatmap(patchMap), [patchMap])
   return (
     <div className="table-surface p-3 sm:p-5">
       <div className="group relative overflow-hidden" style={{ aspectRatio: ratio }}>

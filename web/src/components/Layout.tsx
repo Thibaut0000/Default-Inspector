@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { REPO_URL, SITE_NAME } from '../config'
 import { useI18n } from '../i18n'
-import { FAKE_ENGINE } from '../lib/inspector'
 
 function useTheme() {
   const [theme, setTheme] = useState(() => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'))
@@ -36,7 +35,6 @@ export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="btn btn-main fixed left-3 top-3 z-50 -translate-y-24 opacity-0 focus:translate-y-0 focus:opacity-100">{t.nav.skip}</a>
-      {FAKE_ENGINE && <p className="bg-ink px-4 py-2 text-center text-sm text-bench">{t.fake}</p>}
       <header className="mx-auto flex w-full max-w-[90rem] flex-wrap items-center gap-x-8 px-4 pt-3 sm:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center text-xl font-bold [font-stretch:125%]">{SITE_NAME}</Link>
         <nav aria-label={t.nav.menu} className="order-last flex w-full gap-6 sm:order-none sm:w-auto">

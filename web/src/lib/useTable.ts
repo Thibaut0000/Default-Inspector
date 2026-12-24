@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { EngineErrorCode, InspectResult } from '../inference-types'
+import type { Inspection as Analysis, InspectorErrorCode } from '../inference/types'
 import { deleteOldest, isQuotaError, saveInspection, updateThreshold, type Inspection } from './db'
 import { prepareFile, prepareSource, type FileProblem, type PreparedImage } from './images'
 import { engineErrorCode, enqueue, loadInspector } from './inspector'
@@ -10,7 +10,7 @@ export interface TableItem {
   name: string
   prepared: PreparedImage
   status: 'queued' | 'running' | 'done' | 'failed'
-  error?: EngineErrorCode
+  error?: InspectorErrorCode
   inspection?: Inspection
   /** True until the photo has been left once: the beam reveals a result a single time. */
   fresh: boolean
@@ -116,7 +116,7 @@ export function useTable() {
 
   /** Adds a camera frame that has already been analysed. */
   const addAnalysed = useCallback(
-    async (canvas: HTMLCanvasElement, name: string, object: InspectableObject, result: InspectResult, elapsedMs: number, threshold: number) => {
+    async (canvas: HTMLCanvasElement, name: string, object: InspectableObject, result: Analysis, elapsedMs: number, threshold: number) => {
       const prepared = await prepareSource(canvas, canvas.width, canvas.height)
       const id = crypto.randomUUID()
       sources.current.set(id, prepared.image)
@@ -183,7 +183,7 @@ export function useTable() {
   }
 }
 
-function toInspection(name: string, prepared: PreparedImage, object: InspectableObject, result: InspectResult, elapsedMs: number): Inspection {
+function toInspection(name: string, prepared: PreparedImage, object: InspectableObject, result: Analysis, elapsedMs: number): Inspection {
   return {
     id: crypto.randomUUID(),
     createdAt: Date.now(),

@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { EngineErrorCode, LoadProgress } from '../inference-types'
+import type { InspectorErrorCode, Progress } from '../inference/types'
 import { engineErrorCode, loadInspector } from './inspector'
 
 /** Starts the model download when the page opens and reports it. */
 export function useModel() {
-  const [progress, setProgress] = useState<LoadProgress | null>(null)
+  const [progress, setProgress] = useState<Progress | null>(null)
   const [ready, setReady] = useState(false)
-  const [error, setError] = useState<EngineErrorCode | null>(null)
+  const [error, setError] = useState<InspectorErrorCode | null>(null)
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     let live = true

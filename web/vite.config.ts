@@ -11,6 +11,8 @@ const isolation = {
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   worker: { format: 'es' },
+  // parity.html recomputes the published scores in the visitor's browser; the end-to-end test reads it.
+  build: { rolldownOptions: { input: ['index.html', 'parity.html'] } },
   optimizeDeps: { exclude: ['onnxruntime-web'] },
   server: { headers: isolation },
   preview: { headers: isolation },

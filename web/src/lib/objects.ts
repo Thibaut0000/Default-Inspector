@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Bank } from '../inference-types'
+import type { MemoryBank } from '../inference/types'
 import { useI18n } from '../i18n'
 import { listObjects, type TaughtObject } from './db'
 import { loadBank, useManifest, type Sample } from './manifest'
@@ -11,7 +11,7 @@ export interface InspectableObject {
   samples: Sample[]
   /** Known for taught objects; read from an example otherwise. */
   aspect: number | null
-  bank(): Promise<Bank>
+  bank(): Promise<MemoryBank>
 }
 
 export function useTaughtObjects() {
