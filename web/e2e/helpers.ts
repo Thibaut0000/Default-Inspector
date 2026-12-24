@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test'
 import type { Manifest } from '../src/lib/manifest'
+import type { Metrics } from '../src/lib/metrics'
 
 const root = new URL('../public/', import.meta.url)
 export const publicFile = (path: string) => readFileSync(new URL(path, root))
 export const manifest = JSON.parse(publicFile('models/manifest.json').toString()) as Manifest
+export const metrics = JSON.parse(publicFile('metrics.json').toString()) as Metrics
 export const object = manifest.objects[0]!
 export const defect = object.samples.find((s) => s.label === 'anomaly' && s.score! > object.threshold * 1.1)!
 export const healthy = object.samples.find((s) => s.label === 'normal' && s.score! < object.threshold)!

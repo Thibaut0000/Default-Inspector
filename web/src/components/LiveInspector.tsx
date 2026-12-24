@@ -71,7 +71,7 @@ export function LiveInspector({ object, onKeep, onClose }: { object: Inspectable
         {frame && (
           <>
             <HeatmapCanvas map={frame.result.heatmap} threshold={limit} opacity={0.5} />
-            {frame.result.score > limit && <DefectOutline map={frame.result.heatmap} threshold={limit} />}
+            {frame.result.score > limit && <DefectOutline map={frame.result.patchMap} threshold={limit} />}
           </>
         )}
       </CameraView>

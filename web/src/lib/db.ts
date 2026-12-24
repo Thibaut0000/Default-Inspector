@@ -17,6 +17,10 @@ export interface Inspection {
   threshold: number
   defaultThreshold: number
   heatmap: Float32Array
+  /** 28 x 28 raw distances: the outline follows them. */
+  patchMap: Float32Array
+  /** A provided example rather than the visitor's own photo. */
+  isExample: boolean
   engine: Engine
   elapsedMs: number
 }
@@ -40,10 +44,12 @@ interface Schema extends DBSchema {
 let connection: Promise<IDBPDatabase<Schema>> | null = null
 
 function database(): Promise<IDBPDatabase<Schema>> {
-  connection ??= openDB<Schema>('inspector', 1, {
-    upgrade(db) {
+  connection ??= openDB<Schema>('inspector', 2, {
+    upgrade(db, from) {
+      // Version 1 was never published. Its entries lack the distances that the outline needs.
+      if (from === 1) db.deleteObjectStore('inspections')
       db.createObjectStore('inspections', { keyPath: 'id' }).createIndex('createdAt', 'createdAt')
-      db.createObjectStore('objects', { keyPath: 'id' })
+      if (from < 1) db.createObjectStore('objects', { keyPath: 'id' })
     },
     terminated() {
       connection = null

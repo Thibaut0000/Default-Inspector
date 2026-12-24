@@ -25,6 +25,7 @@ interface Photo {
 type Phase =
   | { step: 'collect' }
   | { step: 'learning'; done: number; total: number }
+  | { step: 'unusable'; usable: number; warnings: LearnedObject['warnings'] }
   | { step: 'learned'; object: TaughtObject; result: LearnedObject; saved: 'yes' | 'quota' | 'storage' }
 
 export function Teach() {
@@ -72,6 +73,10 @@ export function Teach() {
     try {
       const inspector = await loadInspector()
       const result = await enqueue(() => inspector.learn(photos.map((p) => p.source), ({ done, total }) => setPhase({ step: 'learning', done, total })))
+      // Copies and blurred photos would give a threshold near zero, or one that means nothing.
+      const useless = new Set(result.warnings.filter((w) => w.kind === 'duplicate' || w.kind === 'blurry').map((w) => w.index))
+      const usable = photos.length - useless.size
+      if (usable < LIMITS.min) return setPhase({ step: 'unusable', usable, warnings: result.warnings })
       const first = photos[0]!.prepared
       const object: TaughtObject = {
         id: `taught-${crypto.randomUUID()}`,
@@ -105,7 +110,13 @@ export function Teach() {
 
   const missing = LIMITS.min - photos.length
   const advice = missing > 0 ? t.teach.more(missing) : photos.length < LIMITS.recommended ? t.teach.enough : t.teach.ready
-  const warnings = phase.step === 'learned' ? phase.result.warnings : []
+  const warnings = phase.step === 'learned' ? phase.result.warnings : phase.step === 'unusable' ? phase.warnings : []
+  const toCheck = warnings.length > 0 && (
+    <div>
+      <h3 className="text-base">{t.teach.warnings}</h3>
+      <ul className="mt-2 space-y-2">{warnings.map((w) => <li key={`${w.index}-${w.kind}`}><strong>{t.teach.photo(w.index + 1)}.</strong> {t.teach[w.kind]}</li>)}</ul>
+    </div>
+  )
 
   return (
     <div className="space-y-8">
@@ -167,17 +178,19 @@ export function Teach() {
               <div className="mt-3 h-1 overflow-hidden bg-line"><div className="h-full origin-left bg-ink transition-transform duration-200" style={{ transform: `scaleX(${phase.done / phase.total})` }} /></div>
             </div>
           )}
+          {phase.step === 'unusable' && (
+            <div className="space-y-5">
+              <div role="alert"><h2 className="text-2xl">{t.teach.unusableTitle}</h2><p className="mt-3">{t.teach.unusable(phase.usable)}</p></div>
+              {toCheck}
+              <button type="button" className="btn btn-main" onClick={() => setPhase({ step: 'collect' })}>{t.teach.redo}</button>
+            </div>
+          )}
           {phase.step === 'learned' && (
             <div className="space-y-5">
               <div role="status"><h2 className="text-2xl">{t.teach.learnedTitle(phase.object.name)}</h2></div>
               <p className="num">{t.verdict.threshold} {number(phase.result.threshold)}. {t.teach.thresholdNote(phase.object.photoCount)}</p>
               {phase.saved !== 'yes' && <Notice>{phase.saved === 'quota' ? t.teach.unsaved : t.errors.storage}</Notice>}
-              {warnings.length > 0 && (
-                <div>
-                  <h3 className="text-base">{t.teach.warnings}</h3>
-                  <ul className="mt-2 space-y-2">{warnings.map((w) => <li key={`${w.index}-${w.kind}`}><strong>{t.teach.photo(w.index + 1)}.</strong> {t.teach[w.kind]}</li>)}</ul>
-                </div>
-              )}
+              {toCheck}
               <div className="flex flex-wrap gap-3">
                 {phase.saved === 'yes' && <Link className="btn btn-main" to={`/inspect?object=${phase.object.id}`}>{t.teach.test}</Link>}
                 <button type="button" className="btn" onClick={() => setPhase({ step: 'collect' })}>{t.teach.redo}</button>

@@ -13,6 +13,8 @@ export interface CategoryMetrics {
   aupro: number | null
   precision: number | null
   recall: number | null
+  /** Share of healthy test photos flagged as defective. */
+  falseAlarmRate?: number | null
   threshold: number | null
 }
 

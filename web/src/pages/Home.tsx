@@ -174,7 +174,8 @@ function TeachSection({ photos, hero, distances }: { photos: string[]; hero: Pic
 
 function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: Pick[] }) {
   const { t, pick, number } = useI18n()
-  const columns = ['imageAuroc', 'pixelAuroc', 'aupro', 'precision', 'recall'] as const
+  const measured = metrics?.categories.some((c) => typeof c.falseAlarmRate === 'number')
+  const columns = [...(['imageAuroc', 'pixelAuroc', 'aupro', 'precision', 'recall'] as const), ...(measured ? (['falseAlarmRate'] as const) : [])]
   const names = new Map(metrics?.categories.map((c) => [c.id, pick(c.name)]))
   const found = all.filter((p) => detected(p.object, p.sample)).at(-1)
   const cleared = all.find((p) => p.sample.label === 'normal' && p.sample.score !== null && p.sample.score <= p.object.threshold)
@@ -196,7 +197,7 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
                 {metrics.categories.map((c) => (
                   <tr key={c.id} className="border-b border-line">
                     <th scope="row" className="py-3 pr-4 font-semibold">{pick(c.name)}{c.inDemo && <span className="font-normal text-muted">, {t.home.inDemo}</span>}</th>
-                    {columns.map((key) => <td key={key} className="py-3 pl-4 text-right">{c[key] === null ? 'n/a' : number(c[key], 3)}</td>)}
+                    {columns.map((key) => <td key={key} className="py-3 pl-4 text-right">{typeof c[key] === 'number' ? number(c[key], 3) : 'n/a'}</td>)}
                   </tr>
                 ))}
               </tbody>

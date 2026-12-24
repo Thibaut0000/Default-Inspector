@@ -39,22 +39,41 @@ export function paintHeatmap(canvas: HTMLCanvasElement, map: Float32Array, thres
   context.putImageData(image, 0, 0)
 }
 
-export const maxOf = (values: Float32Array): number => values.reduce((a, b) => Math.max(a, b), -Infinity)
+type Loop = [number, number][]
 
-/**
- * Level at which the suspect area is outlined. The displayed map is blurred, so its peak sits below the
- * score; without the second term a small defect just above the threshold would get no outline.
- */
-export function outlineLevel(map: Float32Array, threshold: number): number {
-  return Math.min(threshold, maxOf(map) * 0.85)
+/** Bilinear samples per patch: enough for a smooth line. Even, so that patch centres are sampled exactly. */
+const DETAIL = 4
+
+function sampled(map: Float32Array): Float32Array {
+  const from = Math.round(Math.sqrt(map.length))
+  const size = from * DETAIL + 1
+  // From edge to edge of the image; patch centres sit at whole positions.
+  const position = (k: number) => Math.min(from - 1, Math.max(0, k / DETAIL - 0.5))
+  return Float32Array.from({ length: size * size }, (_, i) => {
+    const x = position(i % size)
+    const y = position(Math.floor(i / size))
+    const [x0, y0] = [Math.floor(x), Math.floor(y)]
+    const [x1, y1] = [Math.min(from - 1, x0 + 1), Math.min(from - 1, y0 + 1)]
+    const row = (r: number) => map[r * from + x0]! * (1 - x + x0) + map[r * from + x1]! * (x - x0)
+    return row(y0) * (1 - y + y0) + row(y1) * (y - y0)
+  })
 }
 
-/** Marching squares: outline of `map >= level` as an SVG path in map pixel units. */
-export function contourPath(map: Float32Array, level: number): string {
+/**
+ * Outline of the suspect patches, as an SVG path in patch units (0 to 28).
+ *
+ * It follows the raw patch distances, not the smoothed map: the score is their maximum, so an image gets an
+ * outline exactly when its score is above the threshold, and every outlined area holds a patch above it.
+ * Holes are not drawn.
+ */
+export function contourPath(patchMap: Float32Array, threshold: number): string {
+  // Each patch counts as in or out, so a patch just above the threshold still gets a visible outline.
+  const map = sampled(patchMap.map((distance) => (distance > threshold ? 1 : 0)))
+  const level = 0.4
   const size = Math.round(Math.sqrt(map.length))
   // One cell of padding below the level closes shapes that touch the border.
   const at = (x: number, y: number) => (x < 0 || y < 0 || x >= size || y >= size ? -Infinity : map[y * size + x]!)
-  const cut = (a: number, b: number) => (Number.isFinite(a) && Number.isFinite(b) ? (level - a) / (b - a) : 0.5)
+  const cut = (a: number, b: number) => (Number.isFinite(a) && Number.isFinite(b) ? (level - a) / (b - a) : Number.isFinite(a) ? 0 : 1)
   const next = new Map<string, [string, number, number]>()
   const key = (x: number, y: number, edge: 'h' | 'v') => `${x},${y},${edge}`
 
@@ -64,7 +83,7 @@ export function contourPath(map: Float32Array, level: number): string {
       const tr = at(x + 1, y)
       const br = at(x + 1, y + 1)
       const bl = at(x, y + 1)
-      const code = (tl >= level ? 8 : 0) | (tr >= level ? 4 : 0) | (br >= level ? 2 : 0) | (bl >= level ? 1 : 0)
+      const code = (tl > level ? 8 : 0) | (tr > level ? 4 : 0) | (br > level ? 2 : 0) | (bl > level ? 1 : 0)
       if (code === 0 || code === 15) continue
       type Point = [string, number, number]
       const top: Point = [key(x, y, 'h'), x + cut(tl, tr), y]
@@ -93,18 +112,16 @@ export function contourPath(map: Float32Array, level: number): string {
 
   let path = ''
   while (next.size > 0) {
-    const start = next.keys().next().value as string
-    let cursor: string | undefined = start
-    let first = true
-    while (cursor !== undefined) {
-      const point = next.get(cursor)
-      if (!point) break
+    const loop: Loop = []
+    let cursor = next.keys().next().value as string
+    for (let point = next.get(cursor); point; point = next.get(cursor)) {
       next.delete(cursor)
-      path += `${first ? 'M' : 'L'}${(point[1] + 0.5).toFixed(1)} ${(point[2] + 0.5).toFixed(1)}`
-      first = false
+      loop.push([point[1] / DETAIL, point[2] / DETAIL])
       cursor = point[0]
     }
-    path += 'Z'
+    // Holes turn the other way. A hole of a patch or two would only clutter the picture.
+    const turn = loop.reduce((sum, [x, y], i) => sum + x * loop[(i + 1) % loop.length]![1] - loop[(i + 1) % loop.length]![0] * y, 0)
+    if (turn > 0) path += `M${loop.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join('L')}Z`
   }
   return path
 }

@@ -28,7 +28,7 @@ export function Compare({ photo, alt, patchMap, score, threshold }: Props) {
           <>
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
               <HeatmapCanvas map={heatmap} threshold={threshold} opacity={0.68} />
-              {score > threshold && <DefectOutline map={heatmap} threshold={threshold} />}
+              {patchMap && score > threshold && <DefectOutline map={patchMap} threshold={threshold} />}
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_18px_5px_rgb(214_236_255/0.75)]" style={{ left: `${split}%` }}>
               <span className="absolute left-1/2 top-1/2 grid h-14 w-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[3px] bg-white group-focus-within:outline-3 group-focus-within:outline-offset-2 group-focus-within:outline-[#101b35]">

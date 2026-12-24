@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { defect, failOnPageErrors, fileInput, healthy, object, photo, verdict } from './helpers'
+import { defect, failOnPageErrors, fileInput, healthy, metrics, object, photo, verdict } from './helpers'
 
 test('the home page opens without the model, isolated, with the production headers', async ({ page, context }) => {
   const heavy: string[] = []
@@ -58,11 +58,19 @@ test('teaching: limits, learning, renaming, inspecting', async ({ page }) => {
   await fileInput(page).setInputFiles(Array.from({ length: 27 }, (_, i) => photo(healthy.file, `${i}.jpg`)))
   await expect(page.getByText(/30 photos at most/)).toBeVisible()
   await expect(page.getByAltText(/^Photo \d+$/)).toHaveCount(30)
-  for (let i = 30; i > 6; i--) await page.getByRole('button', { name: `Remove photo ${i}`, exact: true }).click()
+  // 4 different photos and 4 copies: too little to learn from, whatever the count says.
+  for (let i = 30; i > 8; i--) await page.getByRole('button', { name: `Remove photo ${i}`, exact: true }).click()
   await page.getByLabel('Object name').fill('Sensor')
   await learn.click()
+  await expect(page.getByRole('heading', { name: 'Not learned yet' })).toBeVisible()
+  await expect(page.getByText(/Almost the same as another photo/).first()).toBeVisible()
+  await expect(page.getByText('Objects you teach will be listed here.')).toBeVisible()
+  await page.getByRole('button', { name: 'Change the photos' }).click()
+  for (let i = 8; i > 4; i--) await page.getByRole('button', { name: `Remove photo ${i}`, exact: true }).click()
+  await fileInput(page).setInputFiles([...object.samples.slice(4, 6), ...metrics.failures!.slice(0, 1)].map((s) => photo(s.file)))
+  await learn.click()
   await expect(page.getByRole('heading', { name: '“Sensor” is learned' })).toBeVisible()
-  await expect(page.getByText(/comes from only 6 photos/)).toBeVisible()
+  await expect(page.getByText(/comes from only 7 photos/)).toBeVisible()
   await page.getByRole('button', { name: 'Rename' }).click()
   await page.getByRole('textbox', { name: 'Object name' }).fill('Distance sensor')
   await page.getByRole('button', { name: 'Save', exact: true }).click()

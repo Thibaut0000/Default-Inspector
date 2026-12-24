@@ -4,7 +4,7 @@ import { clearInspections, deleteOldest, getInspection, isDefective, listInspect
 
 const item = (id: string, createdAt: number): Inspection => ({
   id, createdAt, objectId: 'pcb', objectName: 'PCB', fileName: `${id}.jpg`, image: new Blob(['x']), thumbnail: new Blob(['x']),
-  width: 3, height: 2, score: 3, threshold: 2, defaultThreshold: 2, heatmap: Float32Array.of(1, 2), engine: 'wasm', elapsedMs: 10,
+  width: 3, height: 2, score: 3, threshold: 2, defaultThreshold: 2, heatmap: Float32Array.of(1, 2), patchMap: Float32Array.of(3), isExample: false, engine: 'wasm', elapsedMs: 10,
 })
 
 describe('history storage', () => {
