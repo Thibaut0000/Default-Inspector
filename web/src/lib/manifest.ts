@@ -94,3 +94,7 @@ export async function loadFloatMap(path: string): Promise<Float32Array> {
   if (!response.ok) throw new EngineError('network')
   return new Float32Array(await response.arrayBuffer())
 }
+
+export async function loadIndexMap(path: string): Promise<Uint32Array> {
+  return new Uint32Array((await loadFloatMap(path)).buffer)
+}

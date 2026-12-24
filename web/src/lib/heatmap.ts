@@ -18,11 +18,11 @@ export function inferno(t: number): [number, number, number] {
 
 /**
  * Position on the colour scale, relative to the threshold so that two images of the same object compare:
- * 0 at 40% of the threshold, 0.5 at the threshold, 1 at 160%.
+ * 0 at 70% of the threshold, 0.5 at the threshold, 1 at 130%. Healthy patches sit around 75% on VisA.
  */
 export function relativeHeat(distance: number, threshold: number): number {
   if (!(threshold > 0)) return 0
-  return Math.min(1, Math.max(0, (distance / threshold - 0.4) / 1.2))
+  return Math.min(1, Math.max(0, (distance / threshold - 0.7) / 0.6))
 }
 
 export function paintHeatmap(canvas: HTMLCanvasElement, map: Float32Array, threshold: number): void {
