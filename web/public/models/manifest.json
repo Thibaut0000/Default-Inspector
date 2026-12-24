@@ -1,0 +1,66 @@
+{
+  "objects": [
+    {
+      "id": "pcb1",
+      "name": {
+        "en": "Circuit board 1",
+        "fr": "Circuit imprimé 1"
+      },
+      "bank": "models/banks/pcb1.bin",
+      "bankBytes": 4608000,
+      "patches": 6000,
+      "dim": 384,
+      "threshold": 1.6687037348747253,
+      "samples": [
+        {
+          "file": "samples/pcb1/normal-0768.jpg",
+          "label": "normal",
+          "score": 1.6482303142547607,
+          "map": "samples/pcb1/normal-0768.map.bin",
+          "nearest": "samples/pcb1/normal-0768.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/pcb1/normal-0920.jpg",
+          "label": "normal",
+          "score": 1.970107913017273,
+          "map": "samples/pcb1/normal-0920.map.bin",
+          "nearest": "samples/pcb1/normal-0920.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/pcb1/anomaly-004.jpg",
+          "label": "anomaly",
+          "score": 2.2752246856689453,
+          "map": "samples/pcb1/anomaly-004.map.bin",
+          "nearest": "samples/pcb1/anomaly-004.nearest.bin",
+          "mask": "samples/pcb1/anomaly-004.mask.png"
+        },
+        {
+          "file": "samples/pcb1/anomaly-007.jpg",
+          "label": "anomaly",
+          "score": 1.936881184577942,
+          "map": "samples/pcb1/anomaly-007.map.bin",
+          "nearest": "samples/pcb1/anomaly-007.nearest.bin",
+          "mask": "samples/pcb1/anomaly-007.mask.png"
+        },
+        {
+          "file": "samples/pcb1/anomaly-026.jpg",
+          "label": "anomaly",
+          "score": 1.7102309465408325,
+          "map": "samples/pcb1/anomaly-026.map.bin",
+          "nearest": "samples/pcb1/anomaly-026.nearest.bin",
+          "mask": "samples/pcb1/anomaly-026.mask.png"
+        },
+        {
+          "file": "samples/pcb1/anomaly-030.jpg",
+          "label": "anomaly",
+          "score": 2.0915560722351074,
+          "map": "samples/pcb1/anomaly-030.map.bin",
+          "nearest": "samples/pcb1/anomaly-030.nearest.bin",
+          "mask": "samples/pcb1/anomaly-030.mask.png"
+        }
+      ]
+    }
+  ]
+}

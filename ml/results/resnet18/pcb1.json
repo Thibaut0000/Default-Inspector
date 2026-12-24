@@ -1,0 +1,17 @@
+{
+  "category": "pcb1",
+  "backbone": "resnet18",
+  "memoryPatches": 638176,
+  "bankPatches": 6000,
+  "nBank": 814,
+  "nCalibration": 90,
+  "nTestGood": 100,
+  "nTestDefect": 100,
+  "imageAuroc": 0.928,
+  "pixelAuroc": 0.9907847046852112,
+  "aupro": 0.8640094921141227,
+  "precision": 0.8817204301075269,
+  "recall": 0.82,
+  "threshold": 1.6687037348747253,
+  "medianPatchDistance": 1.21050226688385
+}

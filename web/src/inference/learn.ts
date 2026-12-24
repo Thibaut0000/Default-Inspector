@@ -1,0 +1,121 @@
+import { encodeFloat16 } from './float16'
+import { INPUT_SIZE } from './image'
+import { type Model, PATCHES, type SearchBank, toSearchBank } from './model'
+import { InspectorError, type LearnedObject, type LearnProgress, type PhotoWarning } from './types'
+
+export const MIN_PHOTOS = 5
+export const MAX_PHOTOS = 30
+
+/** Same quantile as THRESHOLD_QUANTILE in ml/inspector/evaluate.py. */
+const THRESHOLD_QUANTILE = 0.95
+
+// Checked on VisA photos, sharp and artificially degraded. See ml/README.md.
+const DARK_BRIGHTNESS = 40
+const BLURRY_RATIO = 0.35
+const OUTLIER_RATIO = 1.5
+
+/** Linear interpolation between ranks, like `numpy.quantile`. */
+export function quantile(values: readonly number[], q: number): number {
+  const sorted = [...values].sort((a, b) => a - b)
+  const position = (sorted.length - 1) * q
+  const below = Math.floor(position)
+  const above = Math.min(sorted.length - 1, below + 1)
+  return sorted[below]! + (sorted[above]! - sorted[below]!) * (position - below)
+}
+
+/** Mean brightness (0..255) and sharpness (standard deviation of the Laplacian) of a photo. */
+export function photoQuality(rgb: Uint8Array): { brightness: number; sharpness: number } {
+  const size = INPUT_SIZE
+  const gray = new Float32Array(size * size)
+  let total = 0
+  for (let i = 0; i < gray.length; i++) {
+    gray[i] = 0.299 * rgb[i * 3]! + 0.587 * rgb[i * 3 + 1]! + 0.114 * rgb[i * 3 + 2]!
+    total += gray[i]!
+  }
+  let sum = 0
+  let squares = 0
+  for (let y = 1; y < size - 1; y++) {
+    for (let x = 1; x < size - 1; x++) {
+      const i = y * size + x
+      const edge = gray[i - 1]! + gray[i + 1]! + gray[i - size]! + gray[i + size]! - 4 * gray[i]!
+      sum += edge
+      squares += edge * edge
+    }
+  }
+  const count = (size - 2) ** 2
+  return {
+    brightness: total / gray.length,
+    sharpness: Math.sqrt(Math.max(0, squares / count - (sum / count) ** 2)),
+  }
+}
+
+export function findWarnings(photos: readonly Uint8Array[], scores: readonly number[]): PhotoWarning[] {
+  const qualities = photos.map(photoQuality)
+  const usualSharpness = quantile(qualities.map((q) => q.sharpness), 0.5)
+  const usualScore = quantile(scores, 0.5)
+  const warnings: PhotoWarning[] = []
+  qualities.forEach(({ brightness, sharpness }, index) => {
+    if (brightness < DARK_BRIGHTNESS) warnings.push({ index, kind: 'dark' })
+    if (sharpness < BLURRY_RATIO * usualSharpness) warnings.push({ index, kind: 'blurry' })
+    if (scores[index]! > OUTLIER_RATIO * usualScore) warnings.push({ index, kind: 'outlier' })
+  })
+  return warnings
+}
+
+/** The patches of every photo but one. */
+function withoutPhoto(all: SearchBank, photo: number): SearchBank {
+  const values = new Float32Array(all.values.length - PATCHES * all.dim)
+  const bias = new Float32Array(all.bias.length - PATCHES)
+  const start = photo * PATCHES
+  const end = start + PATCHES
+  values.set(all.values.subarray(0, start * all.dim))
+  values.set(all.values.subarray(end * all.dim), start * all.dim)
+  bias.set(all.bias.subarray(0, start))
+  bias.set(all.bias.subarray(end), start)
+  return { values, bias, dim: all.dim }
+}
+
+/**
+ * Learns an object from a few defect-free photos.
+ *
+ * There is no training: the bank is simply every patch of every photo. The threshold comes from
+ * leave-one-out, scoring each photo against the bank made of the others.
+ */
+export async function learn(
+  model: Model,
+  photos: readonly Uint8Array[],
+  onProgress: (progress: LearnProgress) => void,
+): Promise<LearnedObject> {
+  if (photos.length < MIN_PHOTOS || photos.length > MAX_PHOTOS) {
+    throw new InspectorError('runtime', `Expected ${MIN_PHOTOS} to ${MAX_PHOTOS} photos.`)
+  }
+  const total = photos.length * 2
+  let done = 0
+  const step = () => onProgress({ done: ++done, total })
+
+  const features: Float32Array<ArrayBuffer>[] = []
+  for (const photo of photos) {
+    features.push(await model.extract(photo))
+    step()
+  }
+  const length = features[0]!.length
+  const dim = length / PATCHES
+  const values = new Float32Array(length * photos.length)
+  features.forEach((feature, i) => values.set(feature, i * length))
+  const all = toSearchBank(values, dim)
+
+  const scores: number[] = []
+  for (let photo = 0; photo < photos.length; photo++) {
+    const { distances } = await model.search(features[photo]!, withoutPhoto(all, photo))
+    scores.push(Math.max(...distances))
+    step()
+  }
+
+  const threshold = quantile(scores, THRESHOLD_QUANTILE)
+  return {
+    bank: { data: encodeFloat16(values), patches: all.bias.length, dim, threshold },
+    threshold,
+    scores,
+    warnings: findWarnings(photos, scores),
+  }
+}

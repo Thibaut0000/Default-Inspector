@@ -6,3 +6,7 @@ playwright-report/
 .venv/
 __pycache__/
 .DS_Store
+.pytest_cache/
+.ruff_cache/
+/ml/data/
+/ml/cache/

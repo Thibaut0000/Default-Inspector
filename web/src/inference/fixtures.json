@@ -1,0 +1,61 @@
+{
+  "resize": [
+    {
+      "width": 1000,
+      "height": 667,
+      "sha256": "9d4e1ecf5f2cfd5e8d5375c307bd8a20a37268f23221ab7570a2c949f8966495"
+    },
+    {
+      "width": 100,
+      "height": 60,
+      "sha256": "b1c4c1cadc3c1f41c56aa87175d14c22e72e40621687dee9b8fa4e90afe652cd"
+    },
+    {
+      "width": 224,
+      "height": 224,
+      "sha256": "7bf09298491b38d10dd28bbc2cfb8f23a7a832e5f73ab64ab839b534f5e93865"
+    },
+    {
+      "width": 301,
+      "height": 1999,
+      "sha256": "f771b797ecafc440720a71c7f4b0653c2dea693008a85402725304b70b16b723"
+    },
+    {
+      "width": 1,
+      "height": 1,
+      "sha256": "0a3f0ee9e3cbab26f89ed53b7b20e22cb985b650fd4c52ef57e4aeb27560d773"
+    }
+  ],
+  "heatmap": [
+    {
+      "x": 0,
+      "y": 0,
+      "value": 3.33168
+    },
+    {
+      "x": 223,
+      "y": 0,
+      "value": 84.38415
+    },
+    {
+      "x": 3,
+      "y": 220,
+      "value": 81.035
+    },
+    {
+      "x": 100,
+      "y": 57,
+      "value": 52.59122
+    },
+    {
+      "x": 112,
+      "y": 112,
+      "value": 46.46172
+    },
+    {
+      "x": 223,
+      "y": 223,
+      "value": 81.67141
+    }
+  ]
+}
