@@ -87,7 +87,8 @@ export function Teach() {
         name: name.trim(),
         createdAt: Date.now(),
         bank: result.bank,
-        photoCount: photos.length,
+        // Copies teach nothing, and the threshold leaves them out.
+        photoCount: photos.length - result.warnings.filter((w) => w.kind === 'duplicate').length,
         thumbnail: first.thumbnail,
         aspect: first.width / first.height,
       }

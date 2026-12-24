@@ -189,7 +189,7 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
       {metrics === null && <><p className="mt-6 text-2xl font-semibold">{t.home.evaluating}</p><p className="mt-2 text-muted">{t.home.evaluatingText}</p></>}
       {metrics && (
         <>
-          <p className="mt-5 max-w-prose text-lg">{t.home.resultsText} {metrics.categories.length < 12 && t.home.partial(metrics.categories.length)}</p>
+          <p className="mt-5 max-w-prose text-lg">{t.home.resultsText} {metrics.categories.length < 12 && t.home.partial(metrics.categories.length)} {t.home.demoChoice}</p>
           <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label={t.home.resultsTitle}>
             <table className="num w-full min-w-[44rem] text-left text-lg">
               <thead><tr className="border-b-2 border-ink align-bottom text-base"><th scope="col" className="py-3 pr-4 font-medium">{t.home.cols.object}</th>{columns.map((c) => <th key={c} scope="col" className="py-3 pl-4 text-right font-medium">{t.home.cols[c]}</th>)}</tr></thead>
@@ -234,11 +234,12 @@ function WhenNear({ children }: { children: ReactNode }) {
 /** What a light model costs, and what a few photos are worth. Each table waits for its figures. */
 function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, string> }) {
   const { t, number, percent } = useI18n()
+  const studied = new Set(metrics.fewShot?.map((f) => f.id)).size
   const compared = (metrics.comparisons ?? []).filter((c) => c.wide_resnet50 || c.resnet18_full)
   const tables = [
     {
       title: t.home.fewShotTitle,
-      text: t.home.fewShotText,
+      text: `${t.home.fewShotText}${studied < 12 ? ` ${t.home.fewShotPartial(studied)}` : ''}`,
       head: [t.home.cols.object, t.home.shots, t.home.cols.imageAuroc, t.home.cols.recall, t.home.cols.falseAlarmRate],
       rows: (metrics.fewShot ?? []).map((f) => [names.get(f.id) ?? f.id, `${f.shots}`, `${number(f.imageAurocMean, 3)} ± ${number(f.imageAurocStd, 3)}`, `${percent(f.recallMean)} ± ${percent(f.recallStd)}`, `${percent(f.falseAlarmRateMean)} ± ${percent(f.falseAlarmRateStd)}`]),
     },

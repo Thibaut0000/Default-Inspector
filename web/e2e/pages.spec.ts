@@ -70,7 +70,7 @@ test('teaching: limits, learning, renaming, inspecting', async ({ page }) => {
   await fileInput(page).setInputFiles([...object.samples.slice(4, 6), ...metrics.failures!.slice(0, 1)].map((s) => photo(s.file)))
   await learn.click()
   await expect(page.getByRole('heading', { name: '“Sensor” is learned' })).toBeVisible()
-  await expect(page.getByText(/comes from only 7 photos/)).toBeVisible()
+  await expect(page.getByText(/comes from only 7 different photos/)).toBeVisible()
   await page.getByRole('button', { name: 'Rename' }).click()
   await page.getByRole('textbox', { name: 'Object name' }).fill('Distance sensor')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
@@ -80,6 +80,18 @@ test('teaching: limits, learning, renaming, inspecting', async ({ page }) => {
   await expect(verdict(page)).toHaveText('No defect found')
   expect(Number(await page.getByTestId('score').textContent())).toBeLessThan(0.05)
   noErrors()
+})
+
+test('teaching: copies do not lower the threshold', async ({ page }) => {
+  await page.goto('/teach')
+  const five = object.samples.slice(0, 5).map((s) => photo(s.file))
+  await fileInput(page).setInputFiles([...five, ...five])
+  await page.getByLabel('Object name').fill('Sensor')
+  await page.getByRole('button', { name: 'Learn this object' }).click()
+  await expect(page.getByText(/only 5 different photos/)).toBeVisible()
+  const threshold = (await page.getByText(/^Threshold \d/).textContent())!.match(/[\d.]+\d/)![0]
+  // Different photos of one object are never this close. Copies alone would give 0.
+  expect(Number(threshold)).toBeGreaterThan(1)
 })
 
 for (const colorScheme of ['light', 'dark'] as const)
