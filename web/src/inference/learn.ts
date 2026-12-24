@@ -16,8 +16,9 @@ const DARK_BRIGHTNESS = 20
 // start at 8.3, and a 2 px blur brings them all below 3.5.
 const BLURRY_RATIO = 0.5
 const BLURRY_SHARPNESS = 4
-// Mean distance between patches at the same place in two photos. Photos of different objects are at
-// least 0.61 apart. Twelve simulated tripod series (noise, 2 px shifts, 3 % exposure) stay below 0.48.
+// Mean distance between patches at the same place in two photos. In samples of 30 photos per VisA
+// category, photos taken in a row are at least 0.61 apart, while simulated tripod series (noise, 2 px
+// shifts, 3 % exposure) stay below 0.48. A copy shifted by more than about 6 px can go unnoticed.
 const COPY_DISTANCE = 0.55
 // In random series of 10, the mean patch distance of a photo stays below 1.23 times the median, and
 // a photo of another object starts at 1.38.

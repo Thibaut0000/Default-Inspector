@@ -1,0 +1,18 @@
+{
+  "category": "pipe_fryum",
+  "backbone": "wide_resnet50",
+  "memoryPatches": 317520,
+  "bankPatches": 6000,
+  "nBank": 405,
+  "nCalibration": 45,
+  "nTestGood": 50,
+  "nTestDefect": 100,
+  "imageAuroc": 0.9886,
+  "pixelAuroc": 0.9942582845687866,
+  "aupro": 0.9350158887029155,
+  "precision": 0.979381443298969,
+  "recall": 0.95,
+  "falseAlarmRate": 0.04,
+  "threshold": 1.6614433526992798,
+  "medianPatchDistance": 1.1620250940322876
+}

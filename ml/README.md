@@ -69,6 +69,24 @@ misses half of the defects or more. The example photos are drawn at random, not 
 - VisA numbers its photos in shooting order, and its official split puts near-duplicates of some
   test photos in the training set. Every method evaluated on this split benefits from it.
 
+## Reading the comparison with WideResNet50
+
+Both backbones get the same number of patches, the same 224 px input, the same held-out photos and no
+reweighting. WideResNet50 features are four times longer, so its bank is four times heavier. This
+measures the cost of a light model in this setup. It does not reproduce the figures of the paper.
+
+On average over the twelve categories there is no clear difference: the image AUROC changes by -0.005
+with WideResNet50, with a 95 % interval of -0.015 to +0.005 (paired bootstrap over the test images,
+4,000 draws). It is clearly better on `pcb1` and slightly on `fryum`, and clearly worse on
+`macaroni1` and `macaroni2`.
+
+## Learning from a few photos
+
+"Teach it your object" keeps every patch of 5 to 30 photos and sets the threshold by leave-one-out.
+That threshold is only meaningful if the photos really differ: other specimens, or the object put
+back down between shots. Near-identical photos are detected and left out, but handheld retakes of the
+same view can pass as different ones and make the threshold too low.
+
 ## Weights
 
 Official torchvision ImageNet weights: `resnet18-f37072fd.pth` and

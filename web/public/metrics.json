@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:34:04+00:00",
+  "generatedAt": "2026-12-24T15:19:16+00:00",
   "extractor": "resnet18",
   "categories": [
     {
@@ -232,7 +232,16 @@
         "threshold": 1.246850323677063,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9768,
+        "pixelAuroc": 0.9883134961128235,
+        "aupro": 0.9318206401259388,
+        "precision": 0.9456521739130435,
+        "recall": 0.87,
+        "falseAlarmRate": 0.05,
+        "threshold": 1.4476931691169739,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -247,7 +256,16 @@
         "threshold": 2.4047300815582275,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.7363333333333333,
+        "pixelAuroc": 0.9440270662307739,
+        "aupro": 0.6084674161531451,
+        "precision": 0.94,
+        "recall": 0.47,
+        "falseAlarmRate": 0.05,
+        "threshold": 2.5571779012680054,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -262,7 +280,16 @@
         "threshold": 1.5706486225128173,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9752,
+        "pixelAuroc": 0.9925387501716614,
+        "aupro": 0.9107246276969158,
+        "precision": 0.9393939393939394,
+        "recall": 0.93,
+        "falseAlarmRate": 0.12,
+        "threshold": 1.6094818592071534,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -277,7 +304,16 @@
         "threshold": 1.5473249197006225,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9908,
+        "pixelAuroc": 0.9771789908409119,
+        "aupro": 0.7900020528112064,
+        "precision": 0.9894736842105263,
+        "recall": 0.94,
+        "falseAlarmRate": 0.02,
+        "threshold": 1.693672776222229,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -292,7 +328,16 @@
         "threshold": 1.6580737590789796,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9176,
+        "pixelAuroc": 0.9593958854675293,
+        "aupro": 0.7852136998637294,
+        "precision": 0.9726027397260274,
+        "recall": 0.71,
+        "falseAlarmRate": 0.04,
+        "threshold": 1.739667010307312,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -307,7 +352,16 @@
         "threshold": 1.4476833879947661,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.852,
+        "pixelAuroc": 0.9548982381820679,
+        "aupro": 0.7935202954139763,
+        "precision": 0.8627450980392157,
+        "recall": 0.44,
+        "falseAlarmRate": 0.07,
+        "threshold": 1.6974417388439178,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -322,7 +376,16 @@
         "threshold": 1.9688399016857148,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.6443,
+        "pixelAuroc": 0.9170630574226379,
+        "aupro": 0.7581810922169452,
+        "precision": 0.6923076923076923,
+        "recall": 0.18,
+        "falseAlarmRate": 0.08,
+        "threshold": 2.170776331424713,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -337,7 +400,16 @@
         "threshold": 1.6687037348747253,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9584,
+        "pixelAuroc": 0.99344801902771,
+        "aupro": 0.8842347732387196,
+        "precision": 0.883495145631068,
+        "recall": 0.91,
+        "falseAlarmRate": 0.12,
+        "threshold": 1.7058897137641906,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -352,7 +424,16 @@
         "threshold": 1.5368884682655335,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9385,
+        "pixelAuroc": 0.9774034023284912,
+        "aupro": 0.8170259109101242,
+        "precision": 0.8775510204081632,
+        "recall": 0.86,
+        "falseAlarmRate": 0.12,
+        "threshold": 1.6159973621368409,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -367,7 +448,16 @@
         "threshold": 1.6126353204250337,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9350495049504951,
+        "pixelAuroc": 0.97566819190979,
+        "aupro": 0.7905244258200805,
+        "precision": 0.8977272727272727,
+        "recall": 0.79,
+        "falseAlarmRate": 0.0891089108910891,
+        "threshold": 1.720625364780426,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -382,7 +472,16 @@
         "threshold": 1.531197738647461,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9911881188118812,
+        "pixelAuroc": 0.9816284775733948,
+        "aupro": 0.8807325635761883,
+        "precision": 0.8761061946902655,
+        "recall": 0.99,
+        "falseAlarmRate": 0.13861386138613863,
+        "threshold": 1.632688158750534,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     },
     {
@@ -397,7 +496,16 @@
         "threshold": 1.4631970405578614,
         "bankPatches": 6000
       },
-      "wide_resnet50": null,
+      "wide_resnet50": {
+        "imageAuroc": 0.9886,
+        "pixelAuroc": 0.9942582845687866,
+        "aupro": 0.9350158887029155,
+        "precision": 0.979381443298969,
+        "recall": 0.95,
+        "falseAlarmRate": 0.04,
+        "threshold": 1.6614433526992798,
+        "bankPatches": 6000
+      },
       "resnet18_full": null
     }
   ],
