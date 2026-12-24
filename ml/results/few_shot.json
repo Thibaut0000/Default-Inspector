@@ -8,7 +8,39 @@
     "recallMean": 0.752,
     "recallStd": 0.09148770409186145,
     "falseAlarmRateMean": 0.22799999999999998,
-    "falseAlarmRateStd": 0.11099549540409286
+    "falseAlarmRateStd": 0.11099549540409286,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8650000095367432,
+        "recall": 0.66,
+        "falseAlarmRate": 0.13
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8636999726295471,
+        "recall": 0.77,
+        "falseAlarmRate": 0.25
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8700000047683716,
+        "recall": 0.9,
+        "falseAlarmRate": 0.41
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8766000270843506,
+        "recall": 0.72,
+        "falseAlarmRate": 0.19
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.867900013923645,
+        "recall": 0.71,
+        "falseAlarmRate": 0.16
+      }
+    ]
   },
   {
     "id": "candle",
@@ -19,7 +51,39 @@
     "recallMean": 0.47800000000000004,
     "recallStd": 0.1917550520846843,
     "falseAlarmRateMean": 0.06600000000000002,
-    "falseAlarmRateStd": 0.10310189135025603
+    "falseAlarmRateStd": 0.10310189135025603,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8845000267028809,
+        "recall": 0.41,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8877000212669373,
+        "recall": 0.82,
+        "falseAlarmRate": 0.25
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8655999898910522,
+        "recall": 0.4,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8966000080108643,
+        "recall": 0.37,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8837000131607056,
+        "recall": 0.39,
+        "falseAlarmRate": 0.01
+      }
+    ]
   },
   {
     "id": "candle",
@@ -30,7 +94,39 @@
     "recallMean": 0.52,
     "recallStd": 0.07382411530116703,
     "falseAlarmRateMean": 0.033999999999999996,
-    "falseAlarmRateStd": 0.03286335345030996
+    "falseAlarmRateStd": 0.03286335345030996,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8981000185012817,
+        "recall": 0.56,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9121000170707703,
+        "recall": 0.56,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8931999802589417,
+        "recall": 0.53,
+        "falseAlarmRate": 0.01
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9097999930381775,
+        "recall": 0.39,
+        "falseAlarmRate": 0.01
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8935999870300293,
+        "recall": 0.56,
+        "falseAlarmRate": 0.09
+      }
+    ]
   },
   {
     "id": "capsules",
@@ -41,7 +137,39 @@
     "recallMean": 0.43600000000000005,
     "recallStd": 0.3037762334350731,
     "falseAlarmRateMean": 0.2033333333333333,
-    "falseAlarmRateStd": 0.1781073334319006
+    "falseAlarmRateStd": 0.1781073334319006,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.6448333263397217,
+        "recall": 0.12,
+        "falseAlarmRate": 0.03333333333333333
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8069999814033508,
+        "recall": 0.81,
+        "falseAlarmRate": 0.26666666666666666
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.6608333587646484,
+        "recall": 0.19,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.6309999823570251,
+        "recall": 0.37,
+        "falseAlarmRate": 0.13333333333333333
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.6301666498184204,
+        "recall": 0.69,
+        "falseAlarmRate": 0.48333333333333334
+      }
+    ]
   },
   {
     "id": "capsules",
@@ -52,7 +180,39 @@
     "recallMean": 0.18400000000000002,
     "recallStd": 0.206106768447812,
     "falseAlarmRateMean": 0.04,
-    "falseAlarmRateStd": 0.06302556800396346
+    "falseAlarmRateStd": 0.06302556800396346,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.7275000214576721,
+        "recall": 0.05,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.6741666793823242,
+        "recall": 0.07,
+        "falseAlarmRate": 0.016666666666666666
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.7201666831970215,
+        "recall": 0.22,
+        "falseAlarmRate": 0.03333333333333333
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.746833324432373,
+        "recall": 0.53,
+        "falseAlarmRate": 0.15
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.690666675567627,
+        "recall": 0.05,
+        "falseAlarmRate": 0.0
+      }
+    ]
   },
   {
     "id": "capsules",
@@ -63,7 +223,39 @@
     "recallMean": 0.32399999999999995,
     "recallStd": 0.07021395872616783,
     "falseAlarmRateMean": 0.06666666666666667,
-    "falseAlarmRateStd": 0.04249182927993988
+    "falseAlarmRateStd": 0.04249182927993988,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.6891666650772095,
+        "recall": 0.35,
+        "falseAlarmRate": 0.11666666666666667
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.6746666431427002,
+        "recall": 0.34,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.7026666402816772,
+        "recall": 0.2,
+        "falseAlarmRate": 0.016666666666666666
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.6981666684150696,
+        "recall": 0.37,
+        "falseAlarmRate": 0.03333333333333333
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.7110000252723694,
+        "recall": 0.36,
+        "falseAlarmRate": 0.06666666666666667
+      }
+    ]
   },
   {
     "id": "cashew",
@@ -74,7 +266,39 @@
     "recallMean": 0.712,
     "recallStd": 0.11882760622010359,
     "falseAlarmRateMean": 0.088,
-    "falseAlarmRateStd": 0.1316054710108968
+    "falseAlarmRateStd": 0.1316054710108968,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9038000106811523,
+        "recall": 0.63,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9264000058174133,
+        "recall": 0.62,
+        "falseAlarmRate": 0.04
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9025999903678894,
+        "recall": 0.91,
+        "falseAlarmRate": 0.32
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.925599992275238,
+        "recall": 0.67,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9150000214576721,
+        "recall": 0.73,
+        "falseAlarmRate": 0.06
+      }
+    ]
   },
   {
     "id": "cashew",
@@ -85,7 +309,39 @@
     "recallMean": 0.7340000000000001,
     "recallStd": 0.10237187113655784,
     "falseAlarmRateMean": 0.068,
-    "falseAlarmRateStd": 0.054037024344425186
+    "falseAlarmRateStd": 0.054037024344425186,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9344000220298767,
+        "recall": 0.86,
+        "falseAlarmRate": 0.14
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9157999753952026,
+        "recall": 0.7,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9323999881744385,
+        "recall": 0.81,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9387999773025513,
+        "recall": 0.7,
+        "falseAlarmRate": 0.04
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9247999787330627,
+        "recall": 0.6,
+        "falseAlarmRate": 0.0
+      }
+    ]
   },
   {
     "id": "cashew",
@@ -96,7 +352,39 @@
     "recallMean": 0.6380000000000001,
     "recallStd": 0.031144823004794903,
     "falseAlarmRateMean": 0.016,
-    "falseAlarmRateStd": 0.026076809620810597
+    "falseAlarmRateStd": 0.026076809620810597,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9431999921798706,
+        "recall": 0.63,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9351999759674072,
+        "recall": 0.67,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9391999840736389,
+        "recall": 0.67,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9437999725341797,
+        "recall": 0.6,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9291999936103821,
+        "recall": 0.62,
+        "falseAlarmRate": 0.0
+      }
+    ]
   },
   {
     "id": "chewinggum",
@@ -107,7 +395,39 @@
     "recallMean": 0.958,
     "recallStd": 0.008366600265340763,
     "falseAlarmRateMean": 0.12000000000000002,
-    "falseAlarmRateStd": 0.1
+    "falseAlarmRateStd": 0.1,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9779999852180481,
+        "recall": 0.95,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9747999906539917,
+        "recall": 0.96,
+        "falseAlarmRate": 0.14
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9805999994277954,
+        "recall": 0.96,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9769999980926514,
+        "recall": 0.95,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9779999852180481,
+        "recall": 0.97,
+        "falseAlarmRate": 0.28
+      }
+    ]
   },
   {
     "id": "chewinggum",
@@ -118,7 +438,39 @@
     "recallMean": 0.9480000000000001,
     "recallStd": 0.008366600265340763,
     "falseAlarmRateMean": 0.144,
-    "falseAlarmRateStd": 0.09528903399657275
+    "falseAlarmRateStd": 0.09528903399657275,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.972000002861023,
+        "recall": 0.95,
+        "falseAlarmRate": 0.3
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.968999981880188,
+        "recall": 0.94,
+        "falseAlarmRate": 0.16
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.975600004196167,
+        "recall": 0.94,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9778000116348267,
+        "recall": 0.96,
+        "falseAlarmRate": 0.12
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9787999987602234,
+        "recall": 0.95,
+        "falseAlarmRate": 0.08
+      }
+    ]
   },
   {
     "id": "chewinggum",
@@ -129,7 +481,39 @@
     "recallMean": 0.944,
     "recallStd": 0.02701851217221257,
     "falseAlarmRateMean": 0.044,
-    "falseAlarmRateStd": 0.03847076812334269
+    "falseAlarmRateStd": 0.03847076812334269,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9824000000953674,
+        "recall": 0.93,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9761999845504761,
+        "recall": 0.94,
+        "falseAlarmRate": 0.04
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9836000204086304,
+        "recall": 0.98,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9797999858856201,
+        "recall": 0.96,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9787999987602234,
+        "recall": 0.91,
+        "falseAlarmRate": 0.0
+      }
+    ]
   },
   {
     "id": "fryum",
@@ -140,7 +524,39 @@
     "recallMean": 0.5740000000000001,
     "recallStd": 0.16562004709575467,
     "falseAlarmRateMean": 0.16,
-    "falseAlarmRateStd": 0.28178005607210743
+    "falseAlarmRateStd": 0.28178005607210743,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.798799991607666,
+        "recall": 0.85,
+        "falseAlarmRate": 0.66
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8136000037193298,
+        "recall": 0.45,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.7612000107765198,
+        "recall": 0.56,
+        "falseAlarmRate": 0.08
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8881999850273132,
+        "recall": 0.44,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8212000131607056,
+        "recall": 0.57,
+        "falseAlarmRate": 0.06
+      }
+    ]
   },
   {
     "id": "fryum",
@@ -151,7 +567,39 @@
     "recallMean": 0.6220000000000001,
     "recallStd": 0.06906518659932802,
     "falseAlarmRateMean": 0.10800000000000001,
-    "falseAlarmRateStd": 0.10353743284435828
+    "falseAlarmRateStd": 0.10353743284435828,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8442000150680542,
+        "recall": 0.55,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8041999936103821,
+        "recall": 0.57,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8205999732017517,
+        "recall": 0.66,
+        "falseAlarmRate": 0.22
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8754000067710876,
+        "recall": 0.61,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8514000177383423,
+        "recall": 0.72,
+        "falseAlarmRate": 0.22
+      }
+    ]
   },
   {
     "id": "fryum",
@@ -162,7 +610,39 @@
     "recallMean": 0.604,
     "recallStd": 0.07893034904268445,
     "falseAlarmRateMean": 0.039999999999999994,
-    "falseAlarmRateStd": 0.07874007874011811
+    "falseAlarmRateStd": 0.07874007874011811,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8835999965667725,
+        "recall": 0.56,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8424000144004822,
+        "recall": 0.59,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8658000230789185,
+        "recall": 0.74,
+        "falseAlarmRate": 0.18
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8417999744415283,
+        "recall": 0.59,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8623999953269958,
+        "recall": 0.54,
+        "falseAlarmRate": 0.0
+      }
+    ]
   },
   {
     "id": "macaroni1",
@@ -173,7 +653,39 @@
     "recallMean": 0.504,
     "recallStd": 0.19629060089571276,
     "falseAlarmRateMean": 0.15399999999999997,
-    "falseAlarmRateStd": 0.15565988564816563
+    "falseAlarmRateStd": 0.15565988564816563,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.7771000266075134,
+        "recall": 0.46,
+        "falseAlarmRate": 0.12
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.7868000268936157,
+        "recall": 0.44,
+        "falseAlarmRate": 0.07
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8172000050544739,
+        "recall": 0.39,
+        "falseAlarmRate": 0.07
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.7534000277519226,
+        "recall": 0.85,
+        "falseAlarmRate": 0.43
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.7524999976158142,
+        "recall": 0.38,
+        "falseAlarmRate": 0.08
+      }
+    ]
   },
   {
     "id": "macaroni1",
@@ -184,7 +696,39 @@
     "recallMean": 0.542,
     "recallStd": 0.27598913022073895,
     "falseAlarmRateMean": 0.21200000000000002,
-    "falseAlarmRateStd": 0.24232209969377536
+    "falseAlarmRateStd": 0.24232209969377536,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.755299985408783,
+        "recall": 0.85,
+        "falseAlarmRate": 0.51
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8016999959945679,
+        "recall": 0.35,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8154000043869019,
+        "recall": 0.49,
+        "falseAlarmRate": 0.07
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8357999920845032,
+        "recall": 0.22,
+        "falseAlarmRate": 0.01
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.7684000134468079,
+        "recall": 0.8,
+        "falseAlarmRate": 0.44
+      }
+    ]
   },
   {
     "id": "macaroni1",
@@ -195,7 +739,39 @@
     "recallMean": 0.42000000000000004,
     "recallStd": 0.11895377253370319,
     "falseAlarmRateMean": 0.048,
-    "falseAlarmRateStd": 0.048166378315169185
+    "falseAlarmRateStd": 0.048166378315169185,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8070999979972839,
+        "recall": 0.48,
+        "falseAlarmRate": 0.05
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.808899998664856,
+        "recall": 0.36,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8413000106811523,
+        "recall": 0.6,
+        "falseAlarmRate": 0.13
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.84170001745224,
+        "recall": 0.35,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8641999959945679,
+        "recall": 0.31,
+        "falseAlarmRate": 0.01
+      }
+    ]
   },
   {
     "id": "macaroni2",
@@ -206,7 +782,39 @@
     "recallMean": 0.29800000000000004,
     "recallStd": 0.2893440858217082,
     "falseAlarmRateMean": 0.22600000000000003,
-    "falseAlarmRateStd": 0.27691153822114384
+    "falseAlarmRateStd": 0.27691153822114384,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.5728999972343445,
+        "recall": 0.68,
+        "falseAlarmRate": 0.66
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.6029000282287598,
+        "recall": 0.52,
+        "falseAlarmRate": 0.34
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.5871999859809875,
+        "recall": 0.19,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.5152000188827515,
+        "recall": 0.1,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.6115999817848206,
+        "recall": 0.0,
+        "falseAlarmRate": 0.0
+      }
+    ]
   },
   {
     "id": "macaroni2",
@@ -217,7 +825,39 @@
     "recallMean": 0.134,
     "recallStd": 0.1418802311810916,
     "falseAlarmRateMean": 0.06,
-    "falseAlarmRateStd": 0.0959166304662544
+    "falseAlarmRateStd": 0.0959166304662544,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.5771999955177307,
+        "recall": 0.38,
+        "falseAlarmRate": 0.23
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.6484000086784363,
+        "recall": 0.05,
+        "falseAlarmRate": 0.01
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.6114000082015991,
+        "recall": 0.07,
+        "falseAlarmRate": 0.01
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.6026999950408936,
+        "recall": 0.13,
+        "falseAlarmRate": 0.04
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.5990999937057495,
+        "recall": 0.04,
+        "falseAlarmRate": 0.01
+      }
+    ]
   },
   {
     "id": "macaroni2",
@@ -228,7 +868,39 @@
     "recallMean": 0.21600000000000003,
     "recallStd": 0.03286335345030997,
     "falseAlarmRateMean": 0.09,
-    "falseAlarmRateStd": 0.0291547594742265
+    "falseAlarmRateStd": 0.0291547594742265,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.631600022315979,
+        "recall": 0.24,
+        "falseAlarmRate": 0.12
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.6470000147819519,
+        "recall": 0.18,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.6622999906539917,
+        "recall": 0.2,
+        "falseAlarmRate": 0.05
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.6615999937057495,
+        "recall": 0.2,
+        "falseAlarmRate": 0.07
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.6256999969482422,
+        "recall": 0.26,
+        "falseAlarmRate": 0.11
+      }
+    ]
   },
   {
     "id": "pcb1",
@@ -239,7 +911,39 @@
     "recallMean": 0.6399999999999999,
     "recallStd": 0.4656178690729126,
     "falseAlarmRateMean": 0.22999999999999998,
-    "falseAlarmRateStd": 0.21142374511865972
+    "falseAlarmRateStd": 0.21142374511865972,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8500000238418579,
+        "recall": 0.97,
+        "falseAlarmRate": 0.35
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.7799999713897705,
+        "recall": 0.13,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8371000289916992,
+        "recall": 0.13,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8560000061988831,
+        "recall": 0.99,
+        "falseAlarmRate": 0.42
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8449000120162964,
+        "recall": 0.98,
+        "falseAlarmRate": 0.38
+      }
+    ]
   },
   {
     "id": "pcb1",
@@ -250,7 +954,39 @@
     "recallMean": 0.39599999999999996,
     "recallStd": 0.33545491500349195,
     "falseAlarmRateMean": 0.10600000000000001,
-    "falseAlarmRateStd": 0.1563009916795156
+    "falseAlarmRateStd": 0.1563009916795156,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8507999777793884,
+        "recall": 0.19,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.853600025177002,
+        "recall": 0.18,
+        "falseAlarmRate": 0.01
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8496999740600586,
+        "recall": 0.97,
+        "falseAlarmRate": 0.38
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8118000030517578,
+        "recall": 0.42,
+        "falseAlarmRate": 0.09
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8841000199317932,
+        "recall": 0.22,
+        "falseAlarmRate": 0.03
+      }
+    ]
   },
   {
     "id": "pcb1",
@@ -261,7 +997,39 @@
     "recallMean": 0.596,
     "recallStd": 0.16303373883954203,
     "falseAlarmRateMean": 0.132,
-    "falseAlarmRateStd": 0.0752994023880668
+    "falseAlarmRateStd": 0.0752994023880668,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.878600001335144,
+        "recall": 0.81,
+        "falseAlarmRate": 0.21
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8381999731063843,
+        "recall": 0.59,
+        "falseAlarmRate": 0.14
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8747000098228455,
+        "recall": 0.5,
+        "falseAlarmRate": 0.06
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8414999842643738,
+        "recall": 0.69,
+        "falseAlarmRate": 0.2
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8468000292778015,
+        "recall": 0.39,
+        "falseAlarmRate": 0.05
+      }
+    ]
   },
   {
     "id": "pcb2",
@@ -272,7 +1040,39 @@
     "recallMean": 0.7140000000000001,
     "recallStd": 0.07797435475847173,
     "falseAlarmRateMean": 0.19999999999999998,
-    "falseAlarmRateStd": 0.09797958971132711
+    "falseAlarmRateStd": 0.09797958971132711,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8353999853134155,
+        "recall": 0.79,
+        "falseAlarmRate": 0.3
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8219000101089478,
+        "recall": 0.76,
+        "falseAlarmRate": 0.21
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8339999914169312,
+        "recall": 0.64,
+        "falseAlarmRate": 0.11
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8084999918937683,
+        "recall": 0.76,
+        "falseAlarmRate": 0.29
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.7728000283241272,
+        "recall": 0.62,
+        "falseAlarmRate": 0.09
+      }
+    ]
   },
   {
     "id": "pcb2",
@@ -283,7 +1083,39 @@
     "recallMean": 0.6559999999999999,
     "recallStd": 0.1438054240979804,
     "falseAlarmRateMean": 0.134,
-    "falseAlarmRateStd": 0.11696153213770757
+    "falseAlarmRateStd": 0.11696153213770757,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8863000273704529,
+        "recall": 0.78,
+        "falseAlarmRate": 0.15
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.857699990272522,
+        "recall": 0.51,
+        "falseAlarmRate": 0.05
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8766000270843506,
+        "recall": 0.49,
+        "falseAlarmRate": 0.05
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8237000107765198,
+        "recall": 0.77,
+        "falseAlarmRate": 0.33
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8658000230789185,
+        "recall": 0.73,
+        "falseAlarmRate": 0.09
+      }
+    ]
   },
   {
     "id": "pcb2",
@@ -294,7 +1126,39 @@
     "recallMean": 0.6839999999999999,
     "recallStd": 0.13315404612703288,
     "falseAlarmRateMean": 0.096,
-    "falseAlarmRateStd": 0.05813776741499453
+    "falseAlarmRateStd": 0.05813776741499453,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8938000202178955,
+        "recall": 0.7,
+        "falseAlarmRate": 0.05
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.866599977016449,
+        "recall": 0.78,
+        "falseAlarmRate": 0.16
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9017999768257141,
+        "recall": 0.46,
+        "falseAlarmRate": 0.03
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8920000195503235,
+        "recall": 0.79,
+        "falseAlarmRate": 0.15
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8866999745368958,
+        "recall": 0.69,
+        "falseAlarmRate": 0.09
+      }
+    ]
   },
   {
     "id": "pcb3",
@@ -305,7 +1169,39 @@
     "recallMean": 0.44800000000000006,
     "recallStd": 0.1808867048735202,
     "falseAlarmRateMean": 0.09900990099009901,
-    "falseAlarmRateStd": 0.09496696085767761
+    "falseAlarmRateStd": 0.09496696085767761,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.7924752235412598,
+        "recall": 0.5,
+        "falseAlarmRate": 0.07920792079207921
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.7704950571060181,
+        "recall": 0.22,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.7586138844490051,
+        "recall": 0.3,
+        "falseAlarmRate": 0.019801980198019802
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.7722772359848022,
+        "recall": 0.64,
+        "falseAlarmRate": 0.19801980198019803
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.7644554376602173,
+        "recall": 0.58,
+        "falseAlarmRate": 0.19801980198019803
+      }
+    ]
   },
   {
     "id": "pcb3",
@@ -316,7 +1212,39 @@
     "recallMean": 0.396,
     "recallStd": 0.13371611720357424,
     "falseAlarmRateMean": 0.09504950495049506,
-    "falseAlarmRateStd": 0.1094943865421723
+    "falseAlarmRateStd": 0.1094943865421723,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.7850494980812073,
+        "recall": 0.33,
+        "falseAlarmRate": 0.009900990099009901
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.7955445647239685,
+        "recall": 0.25,
+        "falseAlarmRate": 0.009900990099009901
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.7957425713539124,
+        "recall": 0.61,
+        "falseAlarmRate": 0.27722772277227725
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.7903960347175598,
+        "recall": 0.4,
+        "falseAlarmRate": 0.07920792079207921
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.7693069577217102,
+        "recall": 0.39,
+        "falseAlarmRate": 0.09900990099009901
+      }
+    ]
   },
   {
     "id": "pcb3",
@@ -327,7 +1255,39 @@
     "recallMean": 0.426,
     "recallStd": 0.14432601983010548,
     "falseAlarmRateMean": 0.061386138613861385,
-    "falseAlarmRateStd": 0.05874216623442109
+    "falseAlarmRateStd": 0.05874216623442109,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.8272277116775513,
+        "recall": 0.29,
+        "falseAlarmRate": 0.009900990099009901
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.8371286988258362,
+        "recall": 0.63,
+        "falseAlarmRate": 0.1485148514851485
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.8194059133529663,
+        "recall": 0.52,
+        "falseAlarmRate": 0.0891089108910891
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.8376237750053406,
+        "recall": 0.32,
+        "falseAlarmRate": 0.009900990099009901
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.8110890984535217,
+        "recall": 0.37,
+        "falseAlarmRate": 0.04950495049504951
+      }
+    ]
   },
   {
     "id": "pcb4",
@@ -338,7 +1298,39 @@
     "recallMean": 0.768,
     "recallStd": 0.22420972325035324,
     "falseAlarmRateMean": 0.06930693069306931,
-    "falseAlarmRateStd": 0.0675157509751775
+    "falseAlarmRateStd": 0.0675157509751775,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9790099263191223,
+        "recall": 0.93,
+        "falseAlarmRate": 0.06930693069306931
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9691089391708374,
+        "recall": 0.68,
+        "falseAlarmRate": 0.0297029702970297
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9714851379394531,
+        "recall": 0.42,
+        "falseAlarmRate": 0.0
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9741584062576294,
+        "recall": 0.97,
+        "falseAlarmRate": 0.1782178217821782
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9601980447769165,
+        "recall": 0.84,
+        "falseAlarmRate": 0.06930693069306931
+      }
+    ]
   },
   {
     "id": "pcb4",
@@ -349,7 +1341,39 @@
     "recallMean": 0.942,
     "recallStd": 0.0402492235949962,
     "falseAlarmRateMean": 0.08514851485148514,
-    "falseAlarmRateStd": 0.05220366861965967
+    "falseAlarmRateStd": 0.05220366861965967,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9808911085128784,
+        "recall": 0.94,
+        "falseAlarmRate": 0.06930693069306931
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9769306778907776,
+        "recall": 0.91,
+        "falseAlarmRate": 0.0594059405940594
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9798019528388977,
+        "recall": 0.9,
+        "falseAlarmRate": 0.0594059405940594
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9825742840766907,
+        "recall": 1.0,
+        "falseAlarmRate": 0.1782178217821782
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9831683039665222,
+        "recall": 0.96,
+        "falseAlarmRate": 0.0594059405940594
+      }
+    ]
   },
   {
     "id": "pcb4",
@@ -360,7 +1384,39 @@
     "recallMean": 0.944,
     "recallStd": 0.058566201857385286,
     "falseAlarmRateMean": 0.12277227722772277,
-    "falseAlarmRateStd": 0.0716027118089685
+    "falseAlarmRateStd": 0.0716027118089685,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9821782112121582,
+        "recall": 0.93,
+        "falseAlarmRate": 0.07920792079207921
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9830693006515503,
+        "recall": 1.0,
+        "falseAlarmRate": 0.18811881188118812
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9838613867759705,
+        "recall": 1.0,
+        "falseAlarmRate": 0.19801980198019803
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9800000190734863,
+        "recall": 0.86,
+        "falseAlarmRate": 0.0297029702970297
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9792079329490662,
+        "recall": 0.93,
+        "falseAlarmRate": 0.1188118811881188
+      }
+    ]
   },
   {
     "id": "pipe_fryum",
@@ -371,7 +1427,39 @@
     "recallMean": 0.9120000000000001,
     "recallStd": 0.0506951674225463,
     "falseAlarmRateMean": 0.188,
-    "falseAlarmRateStd": 0.2670580461248079
+    "falseAlarmRateStd": 0.2670580461248079,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9750000238418579,
+        "recall": 0.9,
+        "falseAlarmRate": 0.02
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9531999826431274,
+        "recall": 0.99,
+        "falseAlarmRate": 0.66
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.97079998254776,
+        "recall": 0.85,
+        "falseAlarmRate": 0.04
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9575999975204468,
+        "recall": 0.92,
+        "falseAlarmRate": 0.12
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9700000286102295,
+        "recall": 0.9,
+        "falseAlarmRate": 0.1
+      }
+    ]
   },
   {
     "id": "pipe_fryum",
@@ -382,7 +1470,39 @@
     "recallMean": 0.9099999999999999,
     "recallStd": 0.09027735042633893,
     "falseAlarmRateMean": 0.14400000000000002,
-    "falseAlarmRateStd": 0.026076809620810597
+    "falseAlarmRateStd": 0.026076809620810597,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9577999711036682,
+        "recall": 0.76,
+        "falseAlarmRate": 0.1
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9574000239372253,
+        "recall": 0.89,
+        "falseAlarmRate": 0.16
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9796000123023987,
+        "recall": 0.97,
+        "falseAlarmRate": 0.14
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9742000102996826,
+        "recall": 0.97,
+        "falseAlarmRate": 0.16
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9711999893188477,
+        "recall": 0.96,
+        "falseAlarmRate": 0.16
+      }
+    ]
   },
   {
     "id": "pipe_fryum",
@@ -393,6 +1513,38 @@
     "recallMean": 0.97,
     "recallStd": 0.012247448713915901,
     "falseAlarmRateMean": 0.13999999999999999,
-    "falseAlarmRateStd": 0.04
+    "falseAlarmRateStd": 0.04,
+    "runs": [
+      {
+        "seed": 0,
+        "imageAuroc": 0.9847999811172485,
+        "recall": 0.98,
+        "falseAlarmRate": 0.12
+      },
+      {
+        "seed": 1,
+        "imageAuroc": 0.9847999811172485,
+        "recall": 0.97,
+        "falseAlarmRate": 0.18
+      },
+      {
+        "seed": 2,
+        "imageAuroc": 0.9787999987602234,
+        "recall": 0.97,
+        "falseAlarmRate": 0.16
+      },
+      {
+        "seed": 3,
+        "imageAuroc": 0.9793999791145325,
+        "recall": 0.98,
+        "falseAlarmRate": 0.16
+      },
+      {
+        "seed": 4,
+        "imageAuroc": 0.9846000075340271,
+        "recall": 0.95,
+        "falseAlarmRate": 0.08
+      }
+    ]
   }
 ]

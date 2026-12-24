@@ -107,26 +107,24 @@ network used in the paper, and a bank that keeps every patch instead of 6,000. A
 224 x 224 without the reweighting of equation 7, so these are not the figures of the paper.
 
 <!-- comparison:start -->
-| Object | ResNet18, 6,000 patches (site) | WideResNet50, 6,000 patches |
-| --- | --: | --: |
-| Candles | 0.973 | 0.977 |
-| Capsules | 0.738 | 0.736 |
-| Cashew nut | 0.956 | 0.975 |
-| Chewing gum | 0.988 | 0.991 |
-| Wheel snack | 0.874 | 0.918 |
-| Macaroni, aligned | 0.901 | 0.852 |
-| Macaroni, scattered | 0.746 | 0.644 |
-| Circuit board 1 | 0.928 | 0.958 |
-| Circuit board 2 | 0.947 | 0.939 |
-| Circuit board 3 | 0.942 | 0.935 |
-| Circuit board 4 | 0.982 | 0.991 |
-| Tube snack | 0.991 | 0.989 |
-| **Mean** | **0.914** | **0.909** |
+| Object | ResNet18, 6,000 patches (site) | ResNet18, every patch | WideResNet50, 6,000 patches |
+| --- | --: | --: | --: |
+| Candles | 0.973 | 0.964 | 0.977 |
+| Capsules | 0.738 | 0.697 | 0.736 |
+| Cashew nut | 0.956 | 0.950 | 0.975 |
+| Chewing gum | 0.988 | 0.989 | 0.991 |
+| Wheel snack | 0.874 | 0.890 | 0.918 |
+| Macaroni, aligned | 0.901 | 0.903 | 0.852 |
+| Macaroni, scattered | 0.746 | 0.705 | 0.644 |
+| Circuit board 1 | 0.928 | 0.923 | 0.958 |
+| Circuit board 2 | 0.947 | 0.926 | 0.939 |
+| Circuit board 3 | 0.942 | 0.915 | 0.935 |
+| Circuit board 4 | 0.982 | 0.991 | 0.991 |
+| Tube snack | 0.991 | 0.994 | 0.989 |
+| **Mean** | **0.914** | **0.904** | **0.909** |
 
 No clear difference on average between the two networks: the larger one does better on some objects and
 worse on others.
-
-ResNet18, every patch: evaluation in progress.
 <!-- comparison:end -->
 
 ## Limits
