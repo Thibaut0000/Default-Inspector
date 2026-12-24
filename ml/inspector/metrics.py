@@ -39,7 +39,16 @@ def aupro(maps: np.ndarray, masks: np.ndarray, max_fpr: float = 0.3) -> float:
     return float(np.trapezoid(np.r_[overlap[kept], end], np.r_[fpr[kept], max_fpr]) / max_fpr)
 
 
-def precision_recall(scores: np.ndarray, is_anomaly: np.ndarray, threshold: float):
+def at_threshold(scores: np.ndarray, is_anomaly: np.ndarray, threshold: float) -> dict:
+    """Precision, recall and share of normal images flagged. Precision is None without any alert.
+
+    Precision depends on the share of defects in the test set, about half in VisA and far less on
+    a production line, so the false alarm rate has to be read with it.
+    """
     flagged = scores > threshold
     hits = int((flagged & is_anomaly).sum())
-    return (hits / int(flagged.sum()) if flagged.any() else None), hits / int(is_anomaly.sum())
+    return {
+        "precision": hits / int(flagged.sum()) if flagged.any() else None,
+        "recall": hits / int(is_anomaly.sum()),
+        "falseAlarmRate": float(flagged[~is_anomaly].mean()),
+    }

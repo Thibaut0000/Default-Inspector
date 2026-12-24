@@ -1,42 +1,61 @@
-import { resizeToRgb } from './resize'
+import { resize, type Rgb } from './resize'
 import { type ImageSource, InspectorError } from './types'
 
 export const INPUT_SIZE = 224
 
-/** iOS refuses larger canvases. Bigger photos are first reduced by the browser. */
-const MAX_CANVAS_PIXELS = 16_000_000
+/** iOS refuses canvases above 16 megapixels, so big photos are read in horizontal strips. */
+const STRIP_PIXELS = 8_000_000
 
-async function decode(source: ImageSource): Promise<ImageData> {
-  if (source instanceof ImageData) return source
-  let bitmap: ImageBitmap
-  if (source instanceof ImageBitmap) {
-    bitmap = source
-  } else {
-    try {
-      bitmap = await createImageBitmap(source, {
-        imageOrientation: 'from-image', // applies the EXIF rotation, like the Python side
-        colorSpaceConversion: 'none', // Pillow ignores colour profiles
-      })
-    } catch (cause) {
-      throw new InspectorError('decode', 'This file could not be read as an image.', { cause })
-    }
+/** Drops alpha from `rgba`, writing RGB into `target` from pixel `offset`. */
+function copyRgb(rgba: Uint8ClampedArray, target: Uint8Array, offset: number): void {
+  for (let from = 0, to = offset * 3; from < rgba.length; from += 4, to += 3) {
+    target[to] = rgba[from]!
+    target[to + 1] = rgba[from + 1]!
+    target[to + 2] = rgba[from + 2]!
   }
-  const shrink = Math.min(1, Math.sqrt(MAX_CANVAS_PIXELS / (bitmap.width * bitmap.height)))
-  const width = Math.max(1, Math.floor(bitmap.width * shrink))
-  const height = Math.max(1, Math.floor(bitmap.height * shrink))
-  const context = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })
+}
+
+async function openBitmap(source: Blob | ImageBitmap): Promise<ImageBitmap> {
+  if (source instanceof ImageBitmap) return source
+  try {
+    return await createImageBitmap(source, {
+      imageOrientation: 'from-image', // applies the EXIF rotation, like the Python side
+      colorSpaceConversion: 'none', // Pillow ignores colour profiles
+    })
+  } catch (cause) {
+    throw new InspectorError('decode', 'This file could not be read as an image.', { cause })
+  }
+}
+
+/** Full-size pixels, transparent areas laid on white. */
+async function decode(source: ImageSource): Promise<Rgb> {
+  if (source instanceof ImageData) {
+    const data = new Uint8Array(source.width * source.height * 3)
+    copyRgb(source.data, data, 0)
+    return { data, width: source.width, height: source.height }
+  }
+  const bitmap = await openBitmap(source)
+  const { width, height } = bitmap
+  const stripHeight = Math.min(height, Math.max(1, Math.floor(STRIP_PIXELS / width)))
+  const context = new OffscreenCanvas(width, stripHeight).getContext('2d', {
+    willReadFrequently: true,
+  })
   if (!context) throw new InspectorError('unsupported', 'This browser cannot read image pixels.')
   context.fillStyle = 'white'
-  context.fillRect(0, 0, width, height)
-  context.drawImage(bitmap, 0, 0, width, height)
+  const data = new Uint8Array(width * height * 3)
+  for (let top = 0; top < height; top += stripHeight) {
+    const rows = Math.min(stripHeight, height - top)
+    context.fillRect(0, 0, width, stripHeight)
+    context.drawImage(bitmap, 0, -top)
+    copyRgb(context.getImageData(0, 0, width, rows).data, data, top * width)
+  }
   bitmap.close()
-  return context.getImageData(0, 0, width, height)
+  return { data, width, height }
 }
 
 /** The whole photo squashed to 224x224, interleaved RGB. */
-export async function preprocess(source: ImageSource): Promise<Uint8Array<ArrayBuffer>> {
-  const { data, width, height } = await decode(source)
-  return resizeToRgb(data, width, height, INPUT_SIZE, INPUT_SIZE)
+export async function preprocess(source: ImageSource): Promise<Uint8Array> {
+  return resize(await decode(source), INPUT_SIZE, INPUT_SIZE).data
 }
 
 /** Interleaved bytes to the planar 0..255 floats the model expects. It normalises them itself. */

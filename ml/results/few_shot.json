@@ -1,0 +1,35 @@
+[
+  {
+    "id": "candle",
+    "shots": 5,
+    "seeds": 5,
+    "imageAurocMean": 0.8686400055885315,
+    "imageAurocStd": 0.005084599899206813,
+    "recallMean": 0.752,
+    "recallStd": 0.09148770409186145,
+    "falseAlarmRateMean": 0.22799999999999998,
+    "falseAlarmRateStd": 0.11099549540409286
+  },
+  {
+    "id": "candle",
+    "shots": 10,
+    "seeds": 5,
+    "imageAurocMean": 0.8836200118064881,
+    "imageAurocStd": 0.011298548523265194,
+    "recallMean": 0.47800000000000004,
+    "recallStd": 0.1917550520846843,
+    "falseAlarmRateMean": 0.06600000000000002,
+    "falseAlarmRateStd": 0.10310189135025603
+  },
+  {
+    "id": "candle",
+    "shots": 30,
+    "seeds": 5,
+    "imageAurocMean": 0.9013599991798401,
+    "imageAurocStd": 0.009000175720582886,
+    "recallMean": 0.52,
+    "recallStd": 0.07382411530116703,
+    "falseAlarmRateMean": 0.033999999999999996,
+    "falseAlarmRateStd": 0.03286335345030996
+  }
+]

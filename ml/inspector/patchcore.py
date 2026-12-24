@@ -79,7 +79,8 @@ def image_score(distances: Tensor) -> float:
     """The score of an image is the distance of its most anomalous patch.
 
     The paper also reweights it by the density of the bank around the match (eq. 7). We leave that
-    out: it brought nothing on pcb1, and the score can then be read directly off the heatmap.
+    out so that the score reads directly off the heatmap. It did not help on the test split of pcb1,
+    the only category where we compared: see "Known biases" in ml/README.md.
     """
     return float(distances.max())
 

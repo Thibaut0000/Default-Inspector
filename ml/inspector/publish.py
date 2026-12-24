@@ -40,7 +40,7 @@ NAMES = {
     "pcb4": ("Circuit board 4", "Circuit imprimé 4"),
     "pipe_fryum": ("Tube snack", "Biscuit soufflé en tube"),
 }
-DEMO = ("pcb1",)
+DEMO = ("pipe_fryum", "chewinggum", "pcb4", "candle")
 SAMPLES_NORMAL, SAMPLES_ANOMALY = 2, 4
 SAMPLE_SEED = 0
 
@@ -139,7 +139,15 @@ def worst_mistakes(category: str, threshold: float) -> list[tuple[str, str, floa
 
 
 def publish_metrics(public: Path, visa: Path) -> None:
-    measures = ("imageAuroc", "pixelAuroc", "aupro", "precision", "recall", "threshold")
+    measures = (
+        "imageAuroc",
+        "pixelAuroc",
+        "aupro",
+        "precision",
+        "recall",
+        "falseAlarmRate",
+        "threshold",
+    )
     categories, comparisons, failures = [], [], []
     folder = public / "samples" / "failures"
     shutil.rmtree(folder, ignore_errors=True)

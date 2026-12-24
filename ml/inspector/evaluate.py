@@ -20,7 +20,7 @@ from torch import Tensor
 from inspector.backbones import load_extractor
 from inspector.bank import load_bank, save_bank
 from inspector.data import CATEGORIES, hold_out, load_split
-from inspector.metrics import aupro, auroc, precision_recall
+from inspector.metrics import at_threshold, aupro, auroc
 from inspector.patchcore import (
     PatchExtractor,
     greedy_coreset,
@@ -78,7 +78,6 @@ def evaluate(category: str, variant: str, visa: Path, extractor: PatchExtractor)
     pixels = np.stack([heatmap(m).numpy() for m in test_maps])
     empty = np.zeros((INPUT_SIZE, INPUT_SIZE), bool)
     masks = np.stack([load_mask(s.mask) if s.mask else empty for s in test])
-    precision, recall = precision_recall(scores, is_anomaly, threshold)
 
     folder = RESULTS / variant
     folder.mkdir(parents=True, exist_ok=True)
@@ -107,8 +106,7 @@ def evaluate(category: str, variant: str, visa: Path, extractor: PatchExtractor)
         "imageAuroc": auroc(scores, is_anomaly),
         "pixelAuroc": auroc(pixels, masks),
         "aupro": aupro(pixels, masks),
-        "precision": precision,
-        "recall": recall,
+        **at_threshold(scores, is_anomaly, threshold),
         "threshold": threshold,
         "medianPatchDistance": float(calibration_maps.median()),
     }
@@ -128,7 +126,7 @@ def main() -> None:
     extractor = load_extractor(VARIANTS[args.variant][0])
     for category in args.categories:
         result = evaluate(category, args.variant, args.visa, extractor)
-        shown = ("imageAuroc", "pixelAuroc", "aupro", "precision", "recall", "threshold")
+        shown = ("imageAuroc", "pixelAuroc", "aupro", "precision", "recall", "falseAlarmRate")
         print(category, *(f"{k}={result[k]:.3f}" for k in shown if result[k] is not None))
 
 

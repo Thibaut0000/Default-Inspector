@@ -44,7 +44,8 @@ export interface Inspection {
 
 export interface PhotoWarning {
   index: number
-  kind: 'blurry' | 'dark' | 'outlier'
+  /** `duplicate`: nearly the same picture as an earlier one, so it teaches nothing. */
+  kind: 'blurry' | 'dark' | 'duplicate' | 'outlier'
 }
 
 export interface LearnedObject {

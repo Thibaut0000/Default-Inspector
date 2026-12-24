@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:55:17+00:00",
+  "generatedAt": "2026-12-24T14:11:08+00:00",
   "extractor": "resnet18",
   "categories": [
     {
@@ -8,7 +8,7 @@
         "en": "Candles",
         "fr": "Bougies"
       },
-      "inDemo": false,
+      "inDemo": true,
       "nTrain": 900,
       "nTestGood": 100,
       "nTestDefect": 100,
@@ -17,7 +17,116 @@
       "aupro": 0.914622678341132,
       "precision": 0.9183673469387755,
       "recall": 0.9,
+      "falseAlarmRate": 0.08,
       "threshold": 1.246850323677063
+    },
+    {
+      "id": "capsules",
+      "name": {
+        "en": "Capsules",
+        "fr": "Gélules"
+      },
+      "inDemo": false,
+      "nTrain": 542,
+      "nTestGood": 60,
+      "nTestDefect": 100,
+      "imageAuroc": 0.7376666666666667,
+      "pixelAuroc": 0.9573478102684021,
+      "aupro": 0.6330036766801327,
+      "precision": 0.9074074074074074,
+      "recall": 0.49,
+      "falseAlarmRate": 0.08333333333333333,
+      "threshold": 2.4047300815582275
+    },
+    {
+      "id": "cashew",
+      "name": {
+        "en": "Cashew nut",
+        "fr": "Noix de cajou"
+      },
+      "inDemo": false,
+      "nTrain": 450,
+      "nTestGood": 50,
+      "nTestDefect": 100,
+      "imageAuroc": 0.9564,
+      "pixelAuroc": 0.9901923537254333,
+      "aupro": 0.914488957691027,
+      "precision": 0.9647058823529412,
+      "recall": 0.82,
+      "falseAlarmRate": 0.06,
+      "threshold": 1.5706486225128173
+    },
+    {
+      "id": "chewinggum",
+      "name": {
+        "en": "Chewing gum",
+        "fr": "Chewing-gum"
+      },
+      "inDemo": true,
+      "nTrain": 453,
+      "nTestGood": 50,
+      "nTestDefect": 100,
+      "imageAuroc": 0.988,
+      "pixelAuroc": 0.9815892577171326,
+      "aupro": 0.805988130055153,
+      "precision": 1.0,
+      "recall": 0.97,
+      "falseAlarmRate": 0.0,
+      "threshold": 1.5473249197006225
+    },
+    {
+      "id": "fryum",
+      "name": {
+        "en": "Wheel snack",
+        "fr": "Biscuit soufflé en roue"
+      },
+      "inDemo": false,
+      "nTrain": 450,
+      "nTestGood": 50,
+      "nTestDefect": 100,
+      "imageAuroc": 0.8736,
+      "pixelAuroc": 0.9632787108421326,
+      "aupro": 0.8047706436405796,
+      "precision": 0.9473684210526315,
+      "recall": 0.72,
+      "falseAlarmRate": 0.08,
+      "threshold": 1.6580737590789796
+    },
+    {
+      "id": "macaroni1",
+      "name": {
+        "en": "Macaroni, aligned",
+        "fr": "Macaronis alignés"
+      },
+      "inDemo": false,
+      "nTrain": 900,
+      "nTestGood": 100,
+      "nTestDefect": 100,
+      "imageAuroc": 0.901,
+      "pixelAuroc": 0.9672049283981323,
+      "aupro": 0.8666082320503898,
+      "precision": 0.8857142857142857,
+      "recall": 0.62,
+      "falseAlarmRate": 0.08,
+      "threshold": 1.4476833879947661
+    },
+    {
+      "id": "macaroni2",
+      "name": {
+        "en": "Macaroni, scattered",
+        "fr": "Macaronis en vrac"
+      },
+      "inDemo": false,
+      "nTrain": 900,
+      "nTestGood": 100,
+      "nTestDefect": 100,
+      "imageAuroc": 0.7458,
+      "pixelAuroc": 0.9301099181175232,
+      "aupro": 0.790161009369195,
+      "precision": 0.8536585365853658,
+      "recall": 0.35,
+      "falseAlarmRate": 0.06,
+      "threshold": 1.9688399016857148
     },
     {
       "id": "pcb1",
@@ -25,7 +134,7 @@
         "en": "Circuit board 1",
         "fr": "Circuit imprimé 1"
       },
-      "inDemo": true,
+      "inDemo": false,
       "nTrain": 904,
       "nTestGood": 100,
       "nTestDefect": 100,
@@ -34,7 +143,80 @@
       "aupro": 0.8640094921141227,
       "precision": 0.8817204301075269,
       "recall": 0.82,
+      "falseAlarmRate": 0.11,
       "threshold": 1.6687037348747253
+    },
+    {
+      "id": "pcb2",
+      "name": {
+        "en": "Circuit board 2",
+        "fr": "Circuit imprimé 2"
+      },
+      "inDemo": false,
+      "nTrain": 901,
+      "nTestGood": 100,
+      "nTestDefect": 100,
+      "imageAuroc": 0.9465,
+      "pixelAuroc": 0.9813112020492554,
+      "aupro": 0.833940782862999,
+      "precision": 0.9148936170212766,
+      "recall": 0.86,
+      "falseAlarmRate": 0.08,
+      "threshold": 1.5368884682655335
+    },
+    {
+      "id": "pcb3",
+      "name": {
+        "en": "Circuit board 3",
+        "fr": "Circuit imprimé 3"
+      },
+      "inDemo": false,
+      "nTrain": 905,
+      "nTestGood": 101,
+      "nTestDefect": 100,
+      "imageAuroc": 0.9417821782178217,
+      "pixelAuroc": 0.982807993888855,
+      "aupro": 0.8634505197503943,
+      "precision": 0.9135802469135802,
+      "recall": 0.74,
+      "falseAlarmRate": 0.06930693069306931,
+      "threshold": 1.6126353204250337
+    },
+    {
+      "id": "pcb4",
+      "name": {
+        "en": "Circuit board 4",
+        "fr": "Circuit imprimé 4"
+      },
+      "inDemo": true,
+      "nTrain": 904,
+      "nTestGood": 101,
+      "nTestDefect": 100,
+      "imageAuroc": 0.9821782178217822,
+      "pixelAuroc": 0.9779233336448669,
+      "aupro": 0.8742737042051967,
+      "precision": 0.875,
+      "recall": 0.98,
+      "falseAlarmRate": 0.13861386138613863,
+      "threshold": 1.531197738647461
+    },
+    {
+      "id": "pipe_fryum",
+      "name": {
+        "en": "Tube snack",
+        "fr": "Biscuit soufflé en tube"
+      },
+      "inDemo": true,
+      "nTrain": 450,
+      "nTestGood": 50,
+      "nTestDefect": 100,
+      "imageAuroc": 0.9914,
+      "pixelAuroc": 0.9917874336242676,
+      "aupro": 0.9401600056614353,
+      "precision": 0.9791666666666666,
+      "recall": 0.94,
+      "falseAlarmRate": 0.04,
+      "threshold": 1.4631970405578614
     }
   ],
   "comparisons": [
@@ -46,7 +228,98 @@
         "aupro": 0.914622678341132,
         "precision": 0.9183673469387755,
         "recall": 0.9,
+        "falseAlarmRate": 0.08,
         "threshold": 1.246850323677063,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "capsules",
+      "resnet18": {
+        "imageAuroc": 0.7376666666666667,
+        "pixelAuroc": 0.9573478102684021,
+        "aupro": 0.6330036766801327,
+        "precision": 0.9074074074074074,
+        "recall": 0.49,
+        "falseAlarmRate": 0.08333333333333333,
+        "threshold": 2.4047300815582275,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "cashew",
+      "resnet18": {
+        "imageAuroc": 0.9564,
+        "pixelAuroc": 0.9901923537254333,
+        "aupro": 0.914488957691027,
+        "precision": 0.9647058823529412,
+        "recall": 0.82,
+        "falseAlarmRate": 0.06,
+        "threshold": 1.5706486225128173,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "chewinggum",
+      "resnet18": {
+        "imageAuroc": 0.988,
+        "pixelAuroc": 0.9815892577171326,
+        "aupro": 0.805988130055153,
+        "precision": 1.0,
+        "recall": 0.97,
+        "falseAlarmRate": 0.0,
+        "threshold": 1.5473249197006225,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "fryum",
+      "resnet18": {
+        "imageAuroc": 0.8736,
+        "pixelAuroc": 0.9632787108421326,
+        "aupro": 0.8047706436405796,
+        "precision": 0.9473684210526315,
+        "recall": 0.72,
+        "falseAlarmRate": 0.08,
+        "threshold": 1.6580737590789796,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "macaroni1",
+      "resnet18": {
+        "imageAuroc": 0.901,
+        "pixelAuroc": 0.9672049283981323,
+        "aupro": 0.8666082320503898,
+        "precision": 0.8857142857142857,
+        "recall": 0.62,
+        "falseAlarmRate": 0.08,
+        "threshold": 1.4476833879947661,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "macaroni2",
+      "resnet18": {
+        "imageAuroc": 0.7458,
+        "pixelAuroc": 0.9301099181175232,
+        "aupro": 0.790161009369195,
+        "precision": 0.8536585365853658,
+        "recall": 0.35,
+        "falseAlarmRate": 0.06,
+        "threshold": 1.9688399016857148,
         "bankPatches": 6000
       },
       "wide_resnet50": null,
@@ -60,28 +333,158 @@
         "aupro": 0.8640094921141227,
         "precision": 0.8817204301075269,
         "recall": 0.82,
+        "falseAlarmRate": 0.11,
         "threshold": 1.6687037348747253,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "pcb2",
+      "resnet18": {
+        "imageAuroc": 0.9465,
+        "pixelAuroc": 0.9813112020492554,
+        "aupro": 0.833940782862999,
+        "precision": 0.9148936170212766,
+        "recall": 0.86,
+        "falseAlarmRate": 0.08,
+        "threshold": 1.5368884682655335,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "pcb3",
+      "resnet18": {
+        "imageAuroc": 0.9417821782178217,
+        "pixelAuroc": 0.982807993888855,
+        "aupro": 0.8634505197503943,
+        "precision": 0.9135802469135802,
+        "recall": 0.74,
+        "falseAlarmRate": 0.06930693069306931,
+        "threshold": 1.6126353204250337,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "pcb4",
+      "resnet18": {
+        "imageAuroc": 0.9821782178217822,
+        "pixelAuroc": 0.9779233336448669,
+        "aupro": 0.8742737042051967,
+        "precision": 0.875,
+        "recall": 0.98,
+        "falseAlarmRate": 0.13861386138613863,
+        "threshold": 1.531197738647461,
+        "bankPatches": 6000
+      },
+      "wide_resnet50": null,
+      "resnet18_full": null
+    },
+    {
+      "id": "pipe_fryum",
+      "resnet18": {
+        "imageAuroc": 0.9914,
+        "pixelAuroc": 0.9917874336242676,
+        "aupro": 0.9401600056614353,
+        "precision": 0.9791666666666666,
+        "recall": 0.94,
+        "falseAlarmRate": 0.04,
+        "threshold": 1.4631970405578614,
         "bankPatches": 6000
       },
       "wide_resnet50": null,
       "resnet18_full": null
     }
   ],
-  "fewShot": null,
-  "failures": [
+  "fewShot": [
     {
-      "id": "pcb1",
-      "file": "samples/failures/pcb1-normal-0694.jpg",
-      "label": "normal",
-      "score": 2.265191,
-      "threshold": 1.6687037348747253
+      "id": "candle",
+      "shots": 5,
+      "seeds": 5,
+      "imageAurocMean": 0.8686400055885315,
+      "imageAurocStd": 0.005084599899206813,
+      "recallMean": 0.752,
+      "recallStd": 0.09148770409186145,
+      "falseAlarmRateMean": 0.22799999999999998,
+      "falseAlarmRateStd": 0.11099549540409286
     },
     {
-      "id": "pcb1",
-      "file": "samples/failures/pcb1-anomaly-015.jpg",
+      "id": "candle",
+      "shots": 10,
+      "seeds": 5,
+      "imageAurocMean": 0.8836200118064881,
+      "imageAurocStd": 0.011298548523265194,
+      "recallMean": 0.47800000000000004,
+      "recallStd": 0.1917550520846843,
+      "falseAlarmRateMean": 0.06600000000000002,
+      "falseAlarmRateStd": 0.10310189135025603
+    },
+    {
+      "id": "candle",
+      "shots": 30,
+      "seeds": 5,
+      "imageAurocMean": 0.9013599991798401,
+      "imageAurocStd": 0.009000175720582886,
+      "recallMean": 0.52,
+      "recallStd": 0.07382411530116703,
+      "falseAlarmRateMean": 0.033999999999999996,
+      "falseAlarmRateStd": 0.03286335345030996
+    }
+  ],
+  "failures": [
+    {
+      "id": "candle",
+      "file": "samples/failures/candle-normal-0629.jpg",
+      "label": "normal",
+      "score": 1.428823,
+      "threshold": 1.246850323677063
+    },
+    {
+      "id": "candle",
+      "file": "samples/failures/candle-anomaly-017.jpg",
       "label": "anomaly",
-      "score": 1.538278,
-      "threshold": 1.6687037348747253
+      "score": 1.139578,
+      "threshold": 1.246850323677063
+    },
+    {
+      "id": "chewinggum",
+      "file": "samples/failures/chewinggum-anomaly-033.jpg",
+      "label": "anomaly",
+      "score": 1.416993,
+      "threshold": 1.5473249197006225
+    },
+    {
+      "id": "pcb4",
+      "file": "samples/failures/pcb4-normal-0320.jpg",
+      "label": "normal",
+      "score": 1.871513,
+      "threshold": 1.531197738647461
+    },
+    {
+      "id": "pcb4",
+      "file": "samples/failures/pcb4-anomaly-005.jpg",
+      "label": "anomaly",
+      "score": 1.492531,
+      "threshold": 1.531197738647461
+    },
+    {
+      "id": "pipe_fryum",
+      "file": "samples/failures/pipe_fryum-normal-352.jpg",
+      "label": "normal",
+      "score": 1.57346,
+      "threshold": 1.4631970405578614
+    },
+    {
+      "id": "pipe_fryum",
+      "file": "samples/failures/pipe_fryum-anomaly-063.jpg",
+      "label": "anomaly",
+      "score": 1.32905,
+      "threshold": 1.4631970405578614
     }
   ]
 }
