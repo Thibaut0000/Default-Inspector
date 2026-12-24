@@ -9,10 +9,13 @@ export const MAX_PHOTOS = 30
 /** Same quantile as THRESHOLD_QUANTILE in ml/inspector/evaluate.py. */
 const THRESHOLD_QUANTILE = 0.95
 
-// Checked on VisA photos, sharp and artificially degraded. See ml/README.md.
-const DARK_BRIGHTNESS = 40
-const BLURRY_RATIO = 0.35
-const OUTLIER_RATIO = 1.5
+// Calibrated on VisA. Its darkest valid photos average 27 of 255. A valid photo is at least 0.83
+// times as sharp as its series, against 0.20 to 0.41 after a 1 px blur at model size.
+const DARK_BRIGHTNESS = 20
+const BLURRY_RATIO = 0.5
+// In random series of 10, the mean patch distance of a photo stays below 1.23 times the median, and
+// a photo of another object starts at 1.38.
+const OUTLIER_RATIO = 1.3
 
 /** Linear interpolation between ranks, like `numpy.quantile`. */
 export function quantile(values: readonly number[], q: number): number {
@@ -49,15 +52,20 @@ export function photoQuality(rgb: Uint8Array): { brightness: number; sharpness: 
   }
 }
 
-export function findWarnings(photos: readonly Uint8Array[], scores: readonly number[]): PhotoWarning[] {
+/** `distances` is the mean patch distance of each photo to the others. */
+export function findWarnings(
+  photos: readonly Uint8Array[],
+  distances: readonly number[],
+): PhotoWarning[] {
   const qualities = photos.map(photoQuality)
   const usualSharpness = quantile(qualities.map((q) => q.sharpness), 0.5)
-  const usualScore = quantile(scores, 0.5)
+  const usualDistance = quantile(distances, 0.5)
   const warnings: PhotoWarning[] = []
   qualities.forEach(({ brightness, sharpness }, index) => {
     if (brightness < DARK_BRIGHTNESS) warnings.push({ index, kind: 'dark' })
-    if (sharpness < BLURRY_RATIO * usualSharpness) warnings.push({ index, kind: 'blurry' })
-    if (scores[index]! > OUTLIER_RATIO * usualScore) warnings.push({ index, kind: 'outlier' })
+    // A dark photo has little contrast, so its sharpness says nothing.
+    else if (sharpness < BLURRY_RATIO * usualSharpness) warnings.push({ index, kind: 'blurry' })
+    if (distances[index]! > OUTLIER_RATIO * usualDistance) warnings.push({ index, kind: 'outlier' })
   })
   return warnings
 }
@@ -105,9 +113,11 @@ export async function learn(
   const all = toSearchBank(values, dim)
 
   const scores: number[] = []
+  const meanDistances: number[] = []
   for (let photo = 0; photo < photos.length; photo++) {
     const { distances } = await model.search(features[photo]!, withoutPhoto(all, photo))
     scores.push(Math.max(...distances))
+    meanDistances.push(distances.reduce((a, b) => a + b) / PATCHES)
     step()
   }
 
@@ -116,6 +126,6 @@ export async function learn(
     bank: { data: encodeFloat16(values), patches: all.bias.length, dim, threshold },
     threshold,
     scores,
-    warnings: findWarnings(photos, scores),
+    warnings: findWarnings(photos, meanDistances),
   }
 }
