@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T15:19:16+00:00",
+  "generatedAt": "2026-12-24T16:21:27+00:00",
   "extractor": "resnet18",
   "categories": [
     {
@@ -242,7 +242,16 @@
         "threshold": 1.4476931691169739,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9644,
+        "pixelAuroc": 0.9855495095252991,
+        "aupro": 0.9190297370622597,
+        "precision": 0.8888888888888888,
+        "recall": 0.88,
+        "falseAlarmRate": 0.11,
+        "threshold": 1.0755780279636382,
+        "bankPatches": 635040
+      }
     },
     {
       "id": "capsules",
@@ -266,7 +275,16 @@
         "threshold": 2.5571779012680054,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.6966666666666667,
+        "pixelAuroc": 0.9520999789237976,
+        "aupro": 0.6286277488344395,
+        "precision": 0.8448275862068966,
+        "recall": 0.49,
+        "falseAlarmRate": 0.15,
+        "threshold": 2.1184680223464967,
+        "bankPatches": 381808
+      }
     },
     {
       "id": "cashew",
@@ -290,7 +308,16 @@
         "threshold": 1.6094818592071534,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9498,
+        "pixelAuroc": 0.9903273582458496,
+        "aupro": 0.9238931647517384,
+        "precision": 0.9647058823529412,
+        "recall": 0.82,
+        "falseAlarmRate": 0.06,
+        "threshold": 1.4539283275604247,
+        "bankPatches": 317520
+      }
     },
     {
       "id": "chewinggum",
@@ -314,7 +341,16 @@
         "threshold": 1.693672776222229,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9892,
+        "pixelAuroc": 0.9829834699630737,
+        "aupro": 0.810008177495245,
+        "precision": 1.0,
+        "recall": 0.96,
+        "falseAlarmRate": 0.0,
+        "threshold": 1.3964890480041503,
+        "bankPatches": 319872
+      }
     },
     {
       "id": "fryum",
@@ -338,7 +374,16 @@
         "threshold": 1.739667010307312,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.89,
+        "pixelAuroc": 0.966522216796875,
+        "aupro": 0.8195440448544696,
+        "precision": 0.935064935064935,
+        "recall": 0.72,
+        "falseAlarmRate": 0.1,
+        "threshold": 1.4570315837860106,
+        "bankPatches": 317520
+      }
     },
     {
       "id": "macaroni1",
@@ -362,7 +407,16 @@
         "threshold": 1.6974417388439178,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9026,
+        "pixelAuroc": 0.979738712310791,
+        "aupro": 0.9035043969559875,
+        "precision": 0.8421052631578947,
+        "recall": 0.8,
+        "falseAlarmRate": 0.15,
+        "threshold": 1.1616971015930175,
+        "bankPatches": 635040
+      }
     },
     {
       "id": "macaroni2",
@@ -386,7 +440,16 @@
         "threshold": 2.170776331424713,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.7045,
+        "pixelAuroc": 0.952661395072937,
+        "aupro": 0.8360489377910348,
+        "precision": 0.8,
+        "recall": 0.2,
+        "falseAlarmRate": 0.05,
+        "threshold": 1.7671303808689116,
+        "bankPatches": 635040
+      }
     },
     {
       "id": "pcb1",
@@ -410,7 +473,16 @@
         "threshold": 1.7058897137641906,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9228,
+        "pixelAuroc": 0.9932946562767029,
+        "aupro": 0.8935660080501612,
+        "precision": 0.8734177215189873,
+        "recall": 0.69,
+        "falseAlarmRate": 0.1,
+        "threshold": 1.484865790605545,
+        "bankPatches": 638176
+      }
     },
     {
       "id": "pcb2",
@@ -434,7 +506,16 @@
         "threshold": 1.6159973621368409,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9256,
+        "pixelAuroc": 0.9818621277809143,
+        "aupro": 0.8527598436030076,
+        "precision": 0.9325842696629213,
+        "recall": 0.83,
+        "falseAlarmRate": 0.06,
+        "threshold": 1.3247700870037078,
+        "bankPatches": 635824
+      }
     },
     {
       "id": "pcb3",
@@ -458,7 +539,16 @@
         "threshold": 1.720625364780426,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9150495049504951,
+        "pixelAuroc": 0.9825147390365601,
+        "aupro": 0.8674741421767522,
+        "precision": 0.8235294117647058,
+        "recall": 0.84,
+        "falseAlarmRate": 0.1782178217821782,
+        "threshold": 1.3785246551036834,
+        "bankPatches": 638960
+      }
     },
     {
       "id": "pcb4",
@@ -482,7 +572,16 @@
         "threshold": 1.632688158750534,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9906930693069307,
+        "pixelAuroc": 0.9806965589523315,
+        "aupro": 0.8897781935059296,
+        "precision": 0.8695652173913043,
+        "recall": 1.0,
+        "falseAlarmRate": 0.1485148514851485,
+        "threshold": 1.2600005209445952,
+        "bankPatches": 638176
+      }
     },
     {
       "id": "pipe_fryum",
@@ -506,7 +605,16 @@
         "threshold": 1.6614433526992798,
         "bankPatches": 6000
       },
-      "resnet18_full": null
+      "resnet18_full": {
+        "imageAuroc": 0.9938,
+        "pixelAuroc": 0.9920316338539124,
+        "aupro": 0.944524305911433,
+        "precision": 0.96,
+        "recall": 0.96,
+        "falseAlarmRate": 0.08,
+        "threshold": 1.3528429746627806,
+        "bankPatches": 317520
+      }
     }
   ],
   "fewShot": [

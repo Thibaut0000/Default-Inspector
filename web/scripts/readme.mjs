@@ -38,8 +38,10 @@ function comparison() {
   const average = variants.map(([v]) => `**${auroc(mean(comparisons.map((c) => c[v].imageAuroc)))}**`)
   const missing = all.filter((v) => !variants.includes(v)).map(([, name]) => `\n\n${name}: evaluation in progress.`)
   // Computed apart, on the scores in ml/results: the 95 % interval of the mean difference is -0.015 to 0.005.
-  const reading = variants.some(([v]) => v === 'wide_resnet50') ? '\n\nNo clear difference on average between the two networks: the larger one does better on some objects and\nworse on others.' : ''
-  return table(['Object', ...variants.map(([, name]) => name)], [...rows, ['**Mean**', ...average]]) + reading + missing.join('')
+  const networks = variants.some(([v]) => v === 'wide_resnet50') ? '\n\nNo clear difference on average between the two networks: the larger one does better on some objects and\nworse on others.' : ''
+  const aupro = (v) => auroc(mean(comparisons.map((c) => c[v].aupro)))
+  const banks = variants.some(([v]) => v === 'resnet18_full') ? `\n\nOn these twelve objects, keeping 6,000 patches costs nothing measurable in detection, and makes heatmaps\nslightly less precise (AUPRO ${aupro('resnet18')} against ${aupro('resnet18_full')}).` : ''
+  return table(['Object', ...variants.map(([, name]) => name)], [...rows, ['**Mean**', ...average]]) + networks + banks + missing.join('')
 }
 
 function errors() {

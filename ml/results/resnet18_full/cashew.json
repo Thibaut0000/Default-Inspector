@@ -1,0 +1,18 @@
+{
+  "category": "cashew",
+  "backbone": "resnet18",
+  "memoryPatches": 317520,
+  "bankPatches": 317520,
+  "nBank": 405,
+  "nCalibration": 45,
+  "nTestGood": 50,
+  "nTestDefect": 100,
+  "imageAuroc": 0.9498,
+  "pixelAuroc": 0.9903273582458496,
+  "aupro": 0.9238931647517384,
+  "precision": 0.9647058823529412,
+  "recall": 0.82,
+  "falseAlarmRate": 0.06,
+  "threshold": 1.4539283275604247,
+  "medianPatchDistance": 0.8238753080368042
+}

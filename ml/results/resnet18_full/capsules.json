@@ -1,0 +1,18 @@
+{
+  "category": "capsules",
+  "backbone": "resnet18",
+  "memoryPatches": 381808,
+  "bankPatches": 381808,
+  "nBank": 487,
+  "nCalibration": 55,
+  "nTestGood": 60,
+  "nTestDefect": 100,
+  "imageAuroc": 0.6966666666666667,
+  "pixelAuroc": 0.9520999789237976,
+  "aupro": 0.6286277488344395,
+  "precision": 0.8448275862068966,
+  "recall": 0.49,
+  "falseAlarmRate": 0.15,
+  "threshold": 2.1184680223464967,
+  "medianPatchDistance": 1.4626963138580322
+}

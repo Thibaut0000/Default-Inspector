@@ -80,6 +80,18 @@ with WideResNet50, with a 95 % interval of -0.015 to +0.005 (paired bootstrap ov
 4,000 draws). It is clearly better on `pcb1` and slightly on `fryum`, and clearly worse on
 `macaroni1` and `macaroni2`.
 
+## Reading the comparison with the complete bank
+
+Keeping every patch (about 320,000 to 640,000 per category, or 0.2 to 0.5 GB in float16) instead of
+6,000 brings nothing measurable in detection. The image AUROC is even 0.010 lower with every patch
+(95 % interval -0.018 to -0.002, same bootstrap), but only on seven categories of twelve, and the
+coreset was drawn with a single seed: this is not enough to call the small bank better. Its heatmaps
+are slightly less precise: AUPRO 0.842 against 0.857, lower on eleven categories of twelve.
+
+At the threshold, the mean recall is the same, but single categories move a lot, from +18 points on
+`macaroni1` to -15 on `macaroni2` with the complete bank. Part of it comes from the threshold, set on
+45 to 90 photos.
+
 ## Learning from a few photos
 
 "Teach it your object" keeps every patch of 5 to 30 photos and sets the threshold by leave-one-out.
