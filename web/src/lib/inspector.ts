@@ -1,35 +1,17 @@
-import type { EngineErrorCode, Inspector, LoadProgress } from '../inference-types'
+import type { Inspector, InspectorErrorCode, Progress } from '../inference/types'
 
-type EngineModule = { createInspector: () => Inspector }
-
-// Both are optional modules: the real engine is written in its own folder, the fake one exists only for
-// interface work (VITE_FAKE_ENGINE=1) and is dropped from normal builds.
-const realEngine = import.meta.glob<EngineModule>('../inference/index.ts')
-export const FAKE_ENGINE = import.meta.env.VITE_FAKE_ENGINE === '1'
-
-export class EngineError extends Error {
-  code: EngineErrorCode
-  constructor(code: EngineErrorCode, message: string = code) {
-    super(message)
-    this.code = code
-  }
-}
-
-export function engineErrorCode(error: unknown): EngineErrorCode {
+export function engineErrorCode(error: unknown): InspectorErrorCode {
   const code = (error as { code?: unknown } | null)?.code
   return code === 'network' || code === 'decode' || code === 'unsupported' ? code : 'runtime'
 }
 
 let current: Promise<Inspector> | null = null
-let progress: LoadProgress | null = null
-const listeners = new Set<(p: LoadProgress) => void>()
+let progress: Progress | null = null
+const listeners = new Set<(p: Progress) => void>()
 
 async function create(): Promise<Inspector> {
-  let engine: EngineModule | undefined
-  if (FAKE_ENGINE) engine = await import('../dev/fakeInspector')
-  else engine = await realEngine['../inference/index.ts']?.()
-  if (!engine) throw new EngineError('runtime', 'Inference engine missing from this build')
-  const inspector = engine.createInspector()
+  const { createInspector } = await import('../inference')
+  const inspector = createInspector()
   try {
     await inspector.load((p) => {
       progress = p
@@ -43,7 +25,7 @@ async function create(): Promise<Inspector> {
 }
 
 /** Loads the model once per visit. A failed load can be retried by calling again. */
-export function loadInspector(onProgress?: (p: LoadProgress) => void): Promise<Inspector> {
+export function loadInspector(onProgress?: (p: Progress) => void): Promise<Inspector> {
   if (onProgress) {
     listeners.add(onProgress)
     if (progress) onProgress(progress)

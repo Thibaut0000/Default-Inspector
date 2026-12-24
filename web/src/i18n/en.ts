@@ -1,9 +1,8 @@
 import { SITE_NAME, TEACH_LIMITS as T } from '../config'
 
 export const en = {
-  nav: { inspect: 'Inspect', teach: 'Teach an object', history: 'History', menu: 'Main', skip: 'Skip to content', dark: 'Turn the lights off', light: 'Turn the lights on', language: 'Passer en français' },
+  nav: { inspect: 'Inspect', teach: 'Teach an object', history: 'History', menu: 'Main', skip: 'Skip to content', dark: 'Turn the lights off', light: 'Turn the lights on', language: 'FR, passer en français' },
   footer: { privacy: 'Photos stay on your device. Analysis runs in this browser tab.', code: 'Source code', data: 'Example images: VisA dataset, Amazon, CC BY 4.0.', demo: 'Research demo, not a certified quality control tool.' },
-  fake: 'Simulated engine for interface work. Nothing shown here is a real result.',
   titles: { home: 'find defects from a photo', inspect: 'Inspect', history: 'History', teach: 'Teach an object', missing: 'Page not found' },
   missing: { title: 'This page does not exist', back: 'Go to the home page' },
   verdict: { defect: 'Defect found', ok: 'No defect found', score: 'Score', threshold: 'Threshold', above: (x: string) => `${x} times the threshold`, unit: 'Distance to the closest known patch. Higher means more unusual.' },
@@ -71,7 +70,7 @@ export const en = {
     title: 'Teach it your object', intro: `Show it ${T.recommended} photos of the same object without any defect. It learns here, in your browser, then you test it on a damaged one.`,
     add: 'Add photos', camera: 'Take photos', dropHint: 'Same framing, same light, same background. Turn the object as it may appear.',
     count: (n: number) => `${n} of ${T.recommended} recommended photos`, more: (n: number) => (n === 1 ? 'Add 1 more photo to start.' : `Add ${n} more photos to start.`), enough: `You can start. ${T.recommended} photos give a steadier threshold.`, ready: 'Enough photos to start.', tooMany: `${T.max} photos at most. The extra ones were left out.`,
-    remove: (n: number) => `Remove photo ${n}`, photo: (n: number) => `Photo ${n}`, name: 'Object name', namePlaceholder: 'Blue mug', learn: 'Learn this object', learning: (d: number, t: number) => `Learning photo ${d} of ${t}`,
+    remove: (n: number) => `Remove photo ${n}`, photo: (n: number) => `Photo ${n}`, name: 'Object name', namePlaceholder: 'Blue mug', learn: 'Learn this object', learning: (share: string) => `Learning, ${share}`,
     learnedTitle: (n: string) => `“${n}” is learned`, thresholdNote: (n: number) => `The threshold comes from only ${n} photos. Treat it as a starting point and adjust it while you test.`,
     test: 'Test a photo', another: 'Teach another object', warnings: 'Photos to check', blurry: 'Blurry. Hold the camera still, or tap to focus.', dark: 'Too dark. Add light and take it again.', outlier: 'Very different from the others. Check the framing, or that it is the same object.',
     redo: 'Change the photos', mine: 'Objects learned on this device', rename: 'Rename', save: 'Save', delete: 'Delete', confirmDelete: (n: string) => `Delete “${n}”? You would have to teach it again.`, from: (n: number) => `Learned from ${n} photos`, noneYet: 'Objects you teach will be listed here.', use: 'Inspect',
@@ -82,6 +81,7 @@ export const en = {
     pending: 'The example appears here once the model is ready.', caption: (n: string) => `${n}, from the VisA test set. Real heatmap, computed in advance.`,
     examplesTitle: 'Start with one of these', open: 'Open in the inspector',
     teachTitle: 'Teach it your own object', teachText: 'The method does not need defect images, only healthy ones. Ten photos are enough to try, and they never leave your device.', teachSteps: [['Photograph', 'Ten photos of a healthy object, same framing and light.'], ['Learn', 'The browser builds the reference memory and sets a threshold.'], ['Test', 'Show it a damaged one and see where it looks.']], teachCta: 'Teach an object',
+    howPatch: (d: string, above: boolean) => `Distance ${d}, ${above ? 'above' : 'below'} the threshold`, memory: (n: string) => `Memory: ${n} areas taken from healthy parts`, success: 'Defect found', cleared: 'Healthy part cleared', casesTitle: 'Successes and failures, side by side', inDemo: 'in the demo', scoreLine: (s: string, t: string) => `Score ${s}, threshold ${t}`, partial: (n: number) => `${n} of the 12 VisA objects evaluated so far.`,
     howTitle: 'How it works', howSteps: [['The photo becomes a grid', 'A small neural network, ResNet18, describes 784 areas of the photo with 384 numbers each.'], ['Each area looks for its twin', 'It is compared with a memory of areas taken from healthy parts. The closest one is kept.'], ['The distance is the answer', 'Close to something known: normal. Far from everything known: suspect. These distances are the heatmap.']], howPaper: 'The method is PatchCore (Roth et al., CVPR 2022).',
     resultsTitle: 'Results', resultsText: 'Measured on the official VisA test split. The threshold is set on healthy training images, never on the test images.', evaluating: 'Evaluation in progress', evaluatingText: 'Figures will appear here once the evaluation script has produced them.',
     cols: { object: 'Object', imageAuroc: 'Image AUROC', pixelAuroc: 'Pixel AUROC', aupro: 'AUPRO', precision: 'Precision', recall: 'Recall' }, failuresTitle: 'Where it fails', missed: 'Defect missed', falseAlarm: 'False alarm',

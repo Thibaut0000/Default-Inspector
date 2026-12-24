@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Bank } from '../inference-types'
-import { EngineError, FAKE_ENGINE } from './inspector'
+import { InspectorError, type MemoryBank } from '../inference/types'
 
 export interface Localized {
   en: string
@@ -31,15 +30,14 @@ export interface Manifest {
   objects: ManifestObject[]
 }
 
-export const publicUrl = (path: string) => (path.startsWith('data:') ? path : `/${path.replace(/^\//, '')}`)
+export const publicUrl = (path: string) => `/${path.replace(/^\//, '')}`
 
 let manifest: Promise<Manifest> | null = null
 
 async function fetchManifest(): Promise<Manifest> {
-  if (FAKE_ENGINE) return (await import('../dev/fakeManifest')).fakeManifest
   const response = await fetch(publicUrl('models/manifest.json')).catch(() => null)
   // A static host may answer an unknown path with index.html.
-  if (!response?.ok || !response.headers.get('content-type')?.includes('json')) throw new EngineError('network')
+  if (!response?.ok || !response.headers.get('content-type')?.includes('json')) throw new InspectorError('network', 'A model file could not be downloaded.')
   return (await response.json()) as Manifest
 }
 
@@ -68,9 +66,9 @@ export function useManifest(): ManifestState {
   return state
 }
 
-const banks = new Map<string, Promise<Bank>>()
+const banks = new Map<string, Promise<MemoryBank>>()
 
-export function loadBank(object: ManifestObject): Promise<Bank> {
+export function loadBank(object: ManifestObject): Promise<MemoryBank> {
   let bank = banks.get(object.id)
   if (!bank) {
     bank = fetchBank(object)
@@ -80,17 +78,20 @@ export function loadBank(object: ManifestObject): Promise<Bank> {
   return bank
 }
 
-async function fetchBank(object: ManifestObject): Promise<Bank> {
+async function fetchBank(object: ManifestObject): Promise<MemoryBank> {
   const { patches, dim, threshold } = object
-  if (FAKE_ENGINE) return { data: new ArrayBuffer(0), patches, dim, threshold }
   const response = await fetch(publicUrl(object.bank)).catch(() => null)
   const data = response?.ok ? await response.arrayBuffer().catch(() => null) : null
-  if (data?.byteLength !== patches * dim * 2) throw new EngineError('network')
+  if (data?.byteLength !== patches * dim * 2) throw new InspectorError('network', 'A model file could not be downloaded.')
   return { data, patches, dim, threshold }
 }
 
 export async function loadFloatMap(path: string): Promise<Float32Array> {
   const response = await fetch(publicUrl(path))
-  if (!response.ok) throw new EngineError('network')
+  if (!response.ok) throw new InspectorError('network', 'A model file could not be downloaded.')
   return new Float32Array(await response.arrayBuffer())
+}
+
+export async function loadIndexMap(path: string): Promise<Uint32Array> {
+  return new Uint32Array((await loadFloatMap(path)).buffer)
 }

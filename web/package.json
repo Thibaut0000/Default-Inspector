@@ -2,13 +2,14 @@
   "name": "rayure-web",
   "version": "0.1.0",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "npm run images && vite",
+    "build": "tsc --noEmit && npm run images && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "images": "node scripts/display-images.mjs"
   },
   "license": "MIT",
   "dependencies": {
@@ -32,6 +33,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "fake-indexeddb": "^6.2.9",
     "globals": "^17.15.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

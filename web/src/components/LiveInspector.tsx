@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { InspectResult } from '../inference-types'
+import type { Inspection } from '../inference/types'
 import { useI18n } from '../i18n'
 import { grabFrame, useCamera } from '../lib/camera'
 import { engineErrorCode, enqueue, loadInspector } from '../lib/inspector'
@@ -12,7 +12,7 @@ import { ThresholdGauge, VerdictTitle } from './Verdict'
 
 export interface LiveFrame {
   canvas: HTMLCanvasElement
-  result: InspectResult
+  result: Inspection
   elapsedMs: number
 }
 

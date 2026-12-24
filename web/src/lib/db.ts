@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import type { Bank, Engine } from '../inference-types'
+import type { Engine, MemoryBank } from '../inference/types'
 
 export interface Inspection {
   id: string
@@ -25,7 +25,7 @@ export interface TaughtObject {
   id: string
   name: string
   createdAt: number
-  bank: Bank
+  bank: MemoryBank
   photoCount: number
   thumbnail: Blob
   /** Width / height of the photos, used for the camera guide. */

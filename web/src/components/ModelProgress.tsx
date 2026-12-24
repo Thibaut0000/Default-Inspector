@@ -1,7 +1,7 @@
-import type { LoadProgress } from '../inference-types'
+import type { Progress } from '../inference/types'
 import { useI18n } from '../i18n'
 
-export function ModelProgress({ progress }: { progress: LoadProgress | null }) {
+export function ModelProgress({ progress }: { progress: Progress | null }) {
   const { t, number } = useI18n()
   const share = progress?.totalBytes ? Math.min(1, progress.loadedBytes / progress.totalBytes) : 0
   const mb = (bytes: number) => number(bytes / 1e6, 1)
