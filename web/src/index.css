@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* The workshop with its lights on, then off. Orange (--signal) is reserved for defects. */
+:root {
+  color-scheme: light;
+  --bench: #dfe5ea;
+  --panel: #eef2f5;
+  --table: #fbfdfe;
+  --ink: #101b35;
+  --muted: #46536c;
+  --line: #b4bfca;
+  --control: #6b7890;
+  --signal: #ff5a00;
+  --signal-text: #ad3600;
+  --glow: 0 0 0 1px #ffffff, 0 18px 60px 10px rgb(255 255 255 / 0.85);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bench: #090e19;
+  --panel: #111929;
+  --table: #dbe6ef;
+  --ink: #e6edf5;
+  --muted: #a0adc0;
+  --line: #2b374c;
+  --control: #7f8da3;
+  --signal: #ff6a1a;
+  --signal-text: #ff8a4a;
+  --glow: 0 0 0 1px #f4faff, 0 0 110px 18px rgb(176 208 236 / 0.22);
+}
+
+@theme inline {
+  --color-bench: var(--bench);
+  --color-panel: var(--panel);
+  --color-table: var(--table);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--bench);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-stretch: 118%;
+    font-weight: 640;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  main:focus { outline: none; }
+  button, select, summary, label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--control);
+    border-radius: 3px;
+    padding: 0.5rem 1.1rem;
+    font-weight: 560;
+    transition: opacity 150ms, transform 150ms;
+  }
+  .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.5; }
+  .btn-main { background: var(--ink); border-color: var(--ink); color: var(--bench); }
+  .btn-main:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 86%, var(--bench)); }
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .link:hover { text-decoration-thickness: 2px; }
+  .field {
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid var(--control);
+    border-radius: 3px;
+    background: var(--panel);
+    padding: 0.4rem 0.75rem;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* The light table: always lit, whatever the theme. */
+  .table-surface { background: var(--table); box-shadow: var(--glow); color: #101b35; }
+  .table-surface :focus-visible { outline-color: #101b35; }
+
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 1.75rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type='range']::-webkit-slider-runnable-track { height: 3px; background: var(--control); }
+  input[type='range']::-moz-range-track { height: 3px; background: var(--control); }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -10px;
+    height: 23px;
+    width: 11px;
+    border-radius: 2px;
+    background: var(--ink);
+  }
+  input[type='range']::-moz-range-thumb { height: 23px; width: 11px; border: 0; border-radius: 2px; background: var(--ink); }
+
+  .scan {
+    position: absolute;
+    inset: 0;
+    animation: scan 1.3s ease-in-out infinite alternate;
+  }
+  .scan::after, .reveal::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: #fff;
+    box-shadow: 0 0 22px 7px rgb(214 236 255 / 0.9);
+  }
+  .reveal { position: absolute; inset: 0; overflow: hidden; animation: reveal 520ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .reveal-content { position: absolute; inset: 0; animation: reveal-content 520ms cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .reveal::after { animation: beam-off 150ms 480ms both; }
+}
+
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes reveal { from { transform: translateY(-100%); } }
+@keyframes reveal-content { from { transform: translateY(100%); } }
+@keyframes beam-off { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .scan, .reveal::after { display: none; }
+}
