@@ -1,0 +1,18 @@
+{
+  "category": "macaroni2",
+  "backbone": "wide_resnet50",
+  "memoryPatches": 635040,
+  "bankPatches": 6000,
+  "nBank": 810,
+  "nCalibration": 90,
+  "nTestGood": 100,
+  "nTestDefect": 100,
+  "imageAuroc": 0.6443,
+  "pixelAuroc": 0.9170630574226379,
+  "aupro": 0.7581810922169452,
+  "precision": 0.6923076923076923,
+  "recall": 0.18,
+  "falseAlarmRate": 0.08,
+  "threshold": 2.170776331424713,
+  "medianPatchDistance": 1.5701885223388672
+}

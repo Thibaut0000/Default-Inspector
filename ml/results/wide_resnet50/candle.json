@@ -1,0 +1,18 @@
+{
+  "category": "candle",
+  "backbone": "wide_resnet50",
+  "memoryPatches": 635040,
+  "bankPatches": 6000,
+  "nBank": 810,
+  "nCalibration": 90,
+  "nTestGood": 100,
+  "nTestDefect": 100,
+  "imageAuroc": 0.9768,
+  "pixelAuroc": 0.9883134961128235,
+  "aupro": 0.9318206401259388,
+  "precision": 0.9456521739130435,
+  "recall": 0.87,
+  "falseAlarmRate": 0.05,
+  "threshold": 1.4476931691169739,
+  "medianPatchDistance": 0.9706846475601196
+}
