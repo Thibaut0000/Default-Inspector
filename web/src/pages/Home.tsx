@@ -246,6 +246,7 @@ function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, 
   const versions = ([['resnet18', 'ResNet18'], ['resnet18_full', t.home.fullBank], ['wide_resnet50', 'WideResNet50']] as const)
     .map(([id, label]) => ({ id, label, values: compared.flatMap((c) => c[id]?.imageAuroc ?? []) }))
     .filter((v) => v.values.length === compared.length)
+  const [aupro, auproFull] = (['resnet18', 'resnet18_full'] as const).map((id) => mean(compared.map((c) => c[id]?.aupro ?? NaN)))
   const { imageAuroc, recall, falseAlarmRate, object } = t.home.cols
   return (
     <>
@@ -267,7 +268,7 @@ function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, 
       {compared.length > 0 && versions.length > 1 && (
         <div className="mt-14 max-w-4xl">
           <h3 className="text-2xl">{t.home.compareTitle}</h3>
-          <p className="mt-3 max-w-prose">{t.home.compareText} {versions.some((v) => v.id === 'wide_resnet50') && t.home.compareWide}</p>
+          <p className="mt-3 max-w-prose">{t.home.compareText} {versions.some((v) => v.id === 'wide_resnet50') && t.home.compareWide} {aupro && auproFull ? t.home.compareFull(number(aupro, 3), number(auproFull, 3)) : null}</p>
           <SmallTable
             label={t.home.compareTitle}
             head={[object, ...versions.map((v) => v.label)]}

@@ -38,7 +38,7 @@ export interface FewShot {
   falseAlarmRateStd: number
 }
 
-type Variant = { imageAuroc: number | null } | null
+type Variant = { imageAuroc: number | null; aupro?: number | null } | null
 
 export interface Metrics {
   generatedAt: string

@@ -125,6 +125,9 @@ network used in the paper, and a bank that keeps every patch instead of 6,000. A
 
 No clear difference on average between the two networks: the larger one does better on some objects and
 worse on others.
+
+On these twelve objects, keeping 6,000 patches costs nothing measurable in detection, and makes heatmaps
+slightly less precise (AUPRO 0.842 against 0.857).
 <!-- comparison:end -->
 
 ## Limits
