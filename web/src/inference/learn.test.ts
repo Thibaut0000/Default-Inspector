@@ -24,7 +24,7 @@ it('accepts a consistent series', () => {
 })
 
 it('reports dark, blurry and odd photos', () => {
-  const photos = [photo(120, 40), photo(120, 40), photo(30, 25), photo(120, 5), photo(120, 40)]
+  const photos = [photo(120, 40), photo(120, 40), photo(15, 14), photo(120, 5), photo(120, 40)]
   expect(findWarnings(photos, [1, 1, 1, 1, 2])).toEqual([
     { index: 2, kind: 'dark' },
     { index: 3, kind: 'blurry' },
