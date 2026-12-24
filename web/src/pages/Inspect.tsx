@@ -11,7 +11,7 @@ import { Stage } from '../components/Stage'
 import { VerdictMark } from '../components/Verdict'
 import { useI18n } from '../i18n'
 import { publicUrl, type Sample } from '../lib/manifest'
-import { useObjects, type InspectableObject } from '../lib/objects'
+import { chooseObject, useObjects, type InspectableObject } from '../lib/objects'
 import { useModel } from '../lib/useModel'
 import { useTable, type TableItem } from '../lib/useTable'
 import { useTitle } from '../lib/useTitle'
@@ -29,15 +29,29 @@ export function Inspect() {
   const [settings, setSettings] = useState<MapSettings>({ opacity: 0.6, outline: true })
   const [sampleFailed, setSampleFailed] = useState(false)
 
-  const object = objects.find((o) => o.id === params.get('object')) ?? objects[0]
+  const object = chooseObject(objects, params.get('object'), ready)
   const { selected } = table
 
+  // Photos given before the objects are known wait for them.
+  const waiting = useRef<File[]>([])
   const addFiles = (files: File[]) => {
-    if (!object) return
+    if (!object) {
+      waiting.current.push(...files)
+      return
+    }
     setLive(false)
     void table.add(files.map((file) => ({ blob: file, name: file.name || 'clipboard.png' })), object)
   }
   const over = useFileDrop(addFiles)
+
+  const flushWaiting = useEffectEvent(() => {
+    if (waiting.current.length) addFiles(waiting.current.splice(0))
+  })
+  const known = object !== undefined
+  useEffect(() => {
+     
+    if (known) flushWaiting()
+  }, [known])
 
   const openSample = async (target: InspectableObject, sample: Sample) => {
     setSampleFailed(false)
@@ -67,7 +81,7 @@ export function Inspect() {
     if (ready) openFromLink()
   }, [ready])
 
-  const chooseObject = (id: string) => {
+  const switchObject = (id: string) => {
     const next = objects.find((o) => o.id === id)
     if (!next) return
     setParams({ object: id }, { replace: true })
@@ -85,7 +99,7 @@ export function Inspect() {
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <label className="w-full sm:w-72">
           <span className="mb-1 block text-sm text-muted">{t.inspect.object}</span>
-          <select className="field" value={object?.id ?? ''} disabled={!object} onChange={(e) => chooseObject(e.target.value)}>
+          <select className="field" value={object?.id ?? ''} disabled={!object} onChange={(e) => switchObject(e.target.value)}>
             <optgroup label={t.inspect.provided}>{provided.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</optgroup>
             {taught.length > 0 && <optgroup label={t.inspect.yours}>{taught.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</optgroup>}
           </select>

@@ -14,6 +14,15 @@ export interface InspectableObject {
   bank(): Promise<MemoryBank>
 }
 
+/**
+ * The object asked for in the address. While some objects are still loading, an unknown one stays undecided:
+ * falling back too early would judge the photo with the wrong object.
+ */
+export function chooseObject<T extends { id: string }>(objects: T[], asked: string | null, ready: boolean): T | undefined {
+  const found = objects.find((o) => o.id === asked)
+  return found ?? (ready || asked === null ? objects[0] : undefined)
+}
+
 export function useTaughtObjects() {
   const [objects, setObjects] = useState<TaughtObject[] | null>(null)
   const [unavailable, setUnavailable] = useState(false)

@@ -18,12 +18,11 @@ interface Props {
 export function Compare({ photo, alt, patchMap, score, threshold }: Props) {
   const { t, percent } = useI18n()
   const [split, setSplit] = useState(62)
-  const [ratio, setRatio] = useState(1404 / 1070)
   const heatmap = useMemo(() => patchMap && toHeatmap(patchMap), [patchMap])
   return (
     <div className="table-surface p-3 sm:p-5">
-      <div className="group relative overflow-hidden" style={{ aspectRatio: ratio }}>
-        <SampleImage file={photo} alt={alt} sizes={HERO_SIZES} fetchPriority="high" className="absolute inset-0 h-full w-full" onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />
+      <div className="group relative overflow-hidden" style={{ aspectRatio: __HERO_ASPECT__ }}>
+        <SampleImage file={photo} alt={alt} sizes={HERO_SIZES} fetchPriority="high" className="absolute inset-0 h-full w-full" />
         {heatmap && (
           <>
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>

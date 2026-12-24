@@ -42,6 +42,16 @@ test('moving the threshold changes verdict, outline and history together', async
   await expect(verdict(page)).toHaveText('Defect found')
 })
 
+test('a photo given before the objects are loaded is not lost', async ({ page, context }) => {
+  await context.route('**/models/manifest.json', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await route.continue()
+  })
+  await page.goto('/inspect')
+  await fileInput(page).setInputFiles(photo(defect.file))
+  await expect(verdict(page)).toHaveText('Defect found')
+})
+
 test('several files at once, with the unreadable ones explained', async ({ page }) => {
   await page.goto('/inspect')
   const heic = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypheic'), Buffer.alloc(40)])

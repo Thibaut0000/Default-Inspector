@@ -121,7 +121,7 @@ export function contourPath(patchMap: Float32Array, threshold: number): string {
     }
     // Holes turn the other way. A hole of a patch or two would only clutter the picture.
     const turn = loop.reduce((sum, [x, y], i) => sum + x * loop[(i + 1) % loop.length]![1] - loop[(i + 1) % loop.length]![0] * y, 0)
-    if (turn > 0) path += `M${loop.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join('L')}Z`
+    if (turn < 0) path += `M${loop.map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`).join('L')}Z`
   }
   return path
 }

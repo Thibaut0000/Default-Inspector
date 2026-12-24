@@ -26,10 +26,26 @@ export interface FailureCase {
   threshold: number
 }
 
+export interface FewShot {
+  id: string
+  shots: number
+  seeds: number
+  imageAurocMean: number
+  imageAurocStd: number
+  recallMean: number
+  recallStd: number
+  falseAlarmRateMean: number
+  falseAlarmRateStd: number
+}
+
+type Variant = { imageAuroc: number | null } | null
+
 export interface Metrics {
   generatedAt: string
   categories: CategoryMetrics[]
   failures?: FailureCase[]
+  fewShot?: FewShot[] | null
+  comparisons?: { id: string; resnet18: Variant; resnet18_full: Variant; wide_resnet50: Variant }[]
 }
 
 /** undefined while loading, null when no evaluation has been published. */

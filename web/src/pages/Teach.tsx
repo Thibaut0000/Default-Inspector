@@ -38,6 +38,7 @@ export function Teach() {
   const [problems, setProblems] = useState<Problem[]>([])
   const [tooMany, setTooMany] = useState(false)
   const [error, setError] = useState<ReturnType<typeof engineErrorCode> | null>(null)
+  const [opening, setOpening] = useState(0)
   const [shooting, setShooting] = useState(false)
   const [name, setName] = useState('')
   // Counts photos being decoded too, so that two quick drops cannot pass the limit together.
@@ -48,9 +49,12 @@ export function Teach() {
     const accepted = files.slice(0, Math.max(0, LIMITS.max - taken.current))
     taken.current += accepted.length
     if (accepted.length < files.length) setTooMany(true)
+    // Learning waits for the photos that are still being opened.
+    setOpening((n) => n + accepted.length)
     for (const source of accepted) {
       const id = crypto.randomUUID()
       const prepared = await prepareFile(source).catch(() => 'damaged' as const)
+      setOpening((n) => n - 1)
       if (typeof prepared === 'string') {
         taken.current--
         setProblems((all) => [...all, { id, file: source instanceof File ? source.name : 'camera.jpg', kind: prepared }])
@@ -66,7 +70,7 @@ export function Teach() {
 
   const learn = async (event: FormEvent) => {
     event.preventDefault()
-    if (photos.length < LIMITS.min) return
+    if (photos.length < LIMITS.min || opening > 0) return
     setShooting(false)
     setError(null)
     setPhase({ step: 'learning', done: 0, total: photos.length })
@@ -169,7 +173,7 @@ export function Teach() {
                 <span className="mb-1 block text-sm text-muted">{t.teach.name}</span>
                 <input className="field" required pattern=".*\S.*" maxLength={60} value={name} placeholder={t.teach.namePlaceholder} onChange={(e) => setName(e.target.value)} />
               </label>
-              <button type="submit" className="btn btn-main w-full" disabled={missing > 0}>{t.teach.learn}</button>
+              <button type="submit" className="btn btn-main w-full" disabled={missing > 0 || opening > 0}>{t.teach.learn}</button>
             </form>
           )}
           {phase.step === 'learning' && (
