@@ -64,7 +64,7 @@ export function useTable() {
   }, [])
 
   const run = useCallback(
-    async (id: string, name: string, prepared: PreparedImage, object: InspectableObject) => {
+    async (id: string, name: string, prepared: PreparedImage, object: InspectableObject, isExample: boolean) => {
       const source = sources.current.get(id)
       if (!source) return
       const token = (runs.current.get(id) ?? 0) + 1
@@ -82,7 +82,7 @@ export function useTable() {
           const result = await inspector.inspect(source, bank)
           const elapsedMs = performance.now() - start
           if (!current()) return
-          const inspection = toInspection(name, prepared, object, result, elapsedMs)
+          const inspection = toInspection(name, prepared, object, result, elapsedMs, isExample)
           patch(id, { status: 'done', inspection })
           await store(inspection)
         })
@@ -108,7 +108,7 @@ export function useTable() {
         setItems((all) => [...all, { id, name, prepared, status: 'queued', fresh: true, isSample }])
         if (first) setSelectedId(id)
         first = false
-        void run(id, name, prepared, object)
+        void run(id, name, prepared, object, isSample)
       }
     },
     [run],
@@ -120,7 +120,7 @@ export function useTable() {
       const prepared = await prepareSource(canvas, canvas.width, canvas.height)
       const id = crypto.randomUUID()
       sources.current.set(id, prepared.image)
-      const inspection = { ...toInspection(name, prepared, object, result, elapsedMs), threshold }
+      const inspection = { ...toInspection(name, prepared, object, result, elapsedMs, false), threshold }
       setItems((all) => [...all, { id, name, prepared, status: 'done', inspection, fresh: false, isSample: false }])
       setSelectedId(id)
       await store(inspection)
@@ -172,7 +172,7 @@ export function useTable() {
     select,
     add,
     addAnalysed,
-    run: (item: TableItem, object: InspectableObject) => run(item.id, item.name, item.prepared, object),
+    run: (item: TableItem, object: InspectableObject) => run(item.id, item.name, item.prepared, object, item.isSample),
     remove,
     setThreshold,
     problems,
@@ -183,7 +183,7 @@ export function useTable() {
   }
 }
 
-function toInspection(name: string, prepared: PreparedImage, object: InspectableObject, result: Analysis, elapsedMs: number): Inspection {
+function toInspection(name: string, prepared: PreparedImage, object: InspectableObject, result: Analysis, elapsedMs: number, isExample: boolean): Inspection {
   return {
     id: crypto.randomUUID(),
     createdAt: Date.now(),
@@ -195,6 +195,8 @@ function toInspection(name: string, prepared: PreparedImage, object: Inspectable
     threshold: result.threshold,
     defaultThreshold: result.threshold,
     heatmap: result.heatmap,
+    patchMap: result.patchMap,
+    isExample,
     engine: result.engine,
     elapsedMs,
   }

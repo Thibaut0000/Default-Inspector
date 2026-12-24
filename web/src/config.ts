@@ -11,4 +11,7 @@ export const AUTHOR = {
   email: '',
 }
 
+/** Object shown when the home page opens. The first one is used if it is missing from the manifest. */
+export const HERO_OBJECT = 'pcb4'
+
 export const TEACH_LIMITS = { min: 5, recommended: 10, max: 30 }

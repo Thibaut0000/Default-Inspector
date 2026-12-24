@@ -1,6 +1,7 @@
 import type { Dictionary } from '../i18n/en'
+import { GRID } from '../inference/upsample'
 import { isDefective, type Inspection } from './db'
-import { contourPath, outlineLevel, paintHeatmap } from './heatmap'
+import { contourPath, paintHeatmap } from './heatmap'
 
 /** The photo as shown on the table, with a caption strip underneath. */
 export async function annotatedPng(item: Inspection, options: { opacity: number; outline: boolean; t: Dictionary; number: (v: number) => string; siteName: string }): Promise<Blob> {
@@ -30,7 +31,7 @@ export async function annotatedPng(item: Inspection, options: { opacity: number;
   const defective = isDefective(item)
   if (outline && defective) {
     const outlinePath = new Path2D()
-    outlinePath.addPath(new Path2D(contourPath(item.heatmap, outlineLevel(item.heatmap, item.threshold))), new DOMMatrix().scale(width / heat.width, height / heat.height))
+    outlinePath.addPath(new Path2D(contourPath(item.patchMap, item.threshold)), new DOMMatrix().scale(width / GRID, height / GRID))
     for (const [color, size] of [['#101b35', 0.6], ['#ff5a00', 0.3]] as const) {
       context.strokeStyle = color
       context.lineWidth = unit * size

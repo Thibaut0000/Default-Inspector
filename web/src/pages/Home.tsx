@@ -72,7 +72,7 @@ export function Home() {
               </figcaption>
             </>
           ) : (
-            <div className="table-surface grid aspect-[1404/1070] place-items-center p-6 text-center">{state.status !== 'loading' && <p>{t.home.pending}</p>}</div>
+            <div className="table-surface grid place-items-center p-6 text-center" style={{ aspectRatio: __HERO_ASPECT__ }}>{state.status !== 'loading' && <p>{t.home.pending}</p>}</div>
           )}
         </figure>
         <div className="flex flex-col gap-6 lg:col-start-2 lg:self-start">
@@ -109,7 +109,7 @@ export function Home() {
         {hero && data ? (
           <WhenNear>
           <Suspense fallback={<div className="min-h-dvh" />}>
-            <PatchExplainer photo={displayCopy(hero.sample.file, 960)} aspect={1404 / 1070} threshold={hero.object.threshold} bankSize={hero.object.patches} distances={data.distances} nearest={data.nearest} />
+            <PatchExplainer photo={displayCopy(hero.sample.file, 960)} aspect={__HERO_ASPECT__} threshold={hero.object.threshold} bankSize={hero.object.patches} distances={data.distances} nearest={data.nearest} />
           </Suspense>
           </WhenNear>
         ) : (
@@ -161,7 +161,7 @@ function TeachSection({ photos, hero, distances }: { photos: string[]; hero: Pic
       <ol className="table-surface mt-10 grid sm:grid-cols-3">
         {t.home.teachSteps.map(([title, text], index) => (
           <li key={index} className="border-[#b4bfca] p-5 not-first:border-t sm:p-7 sm:not-first:border-l sm:not-first:border-t-0">
-            <div className="flex aspect-[1404/1070] items-center" aria-hidden="true">{visuals[index]}</div>
+            <div className="flex items-center" style={{ aspectRatio: __HERO_ASPECT__ }} aria-hidden="true">{visuals[index]}</div>
             <h3 className="mt-6 text-xl">{title}</h3>
             <p className="mt-2">{text}</p>
           </li>
@@ -174,7 +174,8 @@ function TeachSection({ photos, hero, distances }: { photos: string[]; hero: Pic
 
 function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: Pick[] }) {
   const { t, pick, number } = useI18n()
-  const columns = ['imageAuroc', 'pixelAuroc', 'aupro', 'precision', 'recall'] as const
+  const measured = metrics?.categories.some((c) => typeof c.falseAlarmRate === 'number')
+  const columns = [...(['imageAuroc', 'pixelAuroc', 'aupro', 'precision', 'recall'] as const), ...(measured ? (['falseAlarmRate'] as const) : [])]
   const names = new Map(metrics?.categories.map((c) => [c.id, pick(c.name)]))
   const found = all.filter((p) => detected(p.object, p.sample)).at(-1)
   const cleared = all.find((p) => p.sample.label === 'normal' && p.sample.score !== null && p.sample.score <= p.object.threshold)
@@ -188,7 +189,7 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
       {metrics === null && <><p className="mt-6 text-2xl font-semibold">{t.home.evaluating}</p><p className="mt-2 text-muted">{t.home.evaluatingText}</p></>}
       {metrics && (
         <>
-          <p className="mt-5 max-w-prose text-lg">{t.home.resultsText} {metrics.categories.length < 12 && t.home.partial(metrics.categories.length)}</p>
+          <p className="mt-5 max-w-prose text-lg">{t.home.resultsText} {metrics.categories.length < 12 && t.home.partial(metrics.categories.length)} {t.home.demoChoice}</p>
           <div className="mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label={t.home.resultsTitle}>
             <table className="num w-full min-w-[44rem] text-left text-lg">
               <thead><tr className="border-b-2 border-ink align-bottom text-base"><th scope="col" className="py-3 pr-4 font-medium">{t.home.cols.object}</th>{columns.map((c) => <th key={c} scope="col" className="py-3 pl-4 text-right font-medium">{t.home.cols[c]}</th>)}</tr></thead>
@@ -196,12 +197,13 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
                 {metrics.categories.map((c) => (
                   <tr key={c.id} className="border-b border-line">
                     <th scope="row" className="py-3 pr-4 font-semibold">{pick(c.name)}{c.inDemo && <span className="font-normal text-muted">, {t.home.inDemo}</span>}</th>
-                    {columns.map((key) => <td key={key} className="py-3 pl-4 text-right">{c[key] === null ? 'n/a' : number(c[key], 3)}</td>)}
+                    {columns.map((key) => <td key={key} className="py-3 pl-4 text-right">{typeof c[key] === 'number' ? number(c[key], 3) : 'n/a'}</td>)}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <SmallTables metrics={metrics} names={names} />
           <h3 className="mt-14 text-2xl">{t.home.casesTitle}</h3>
           <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
             {cases.map((c) => (
@@ -227,4 +229,37 @@ function WhenNear({ children }: { children: ReactNode }) {
     return () => observer.disconnect()
   }, [])
   return near ? children : <div ref={watch} className="min-h-[200vh]" />
+}
+
+/** What a light model costs, and what a few photos are worth. Each table waits for its figures. */
+function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, string> }) {
+  const { t, number, percent } = useI18n()
+  const studied = new Set(metrics.fewShot?.map((f) => f.id)).size
+  const compared = (metrics.comparisons ?? []).filter((c) => c.wide_resnet50 || c.resnet18_full)
+  const tables = [
+    {
+      title: t.home.fewShotTitle,
+      text: `${t.home.fewShotText}${studied < 12 ? ` ${t.home.fewShotPartial(studied)}` : ''}`,
+      head: [t.home.cols.object, t.home.shots, t.home.cols.imageAuroc, t.home.cols.recall, t.home.cols.falseAlarmRate],
+      rows: (metrics.fewShot ?? []).map((f) => [names.get(f.id) ?? f.id, `${f.shots}`, `${number(f.imageAurocMean, 3)} ± ${number(f.imageAurocStd, 3)}`, `${percent(f.recallMean)} ± ${percent(f.recallStd)}`, `${percent(f.falseAlarmRateMean)} ± ${percent(f.falseAlarmRateStd)}`]),
+    },
+    {
+      title: t.home.compareTitle,
+      text: t.home.compareText,
+      head: [t.home.cols.object, 'ResNet18', t.home.fullBank, 'WideResNet50'],
+      rows: compared.map((c) => [names.get(c.id) ?? c.id, ...[c.resnet18, c.resnet18_full, c.wide_resnet50].map((m) => (m?.imageAuroc == null ? 'n/a' : number(m.imageAuroc, 3)))]),
+    },
+  ]
+  return tables.filter(({ rows }) => rows.length > 0).map(({ title, text, head, rows }) => (
+    <div key={title} className="mt-14 max-w-4xl">
+      <h3 className="text-2xl">{title}</h3>
+      <p className="mt-3 max-w-prose">{text}</p>
+      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
+        <table className="num w-full min-w-[36rem] text-left">
+          <thead><tr className="border-b-2 border-ink align-bottom">{head.map((h, i) => <th key={h} scope="col" className={`py-2 font-medium ${i ? 'pl-4 text-right' : ''}`}>{h}</th>)}</tr></thead>
+          <tbody>{rows.map(([name, ...cells]) => <tr key={`${name}-${cells[0]}`} className="border-b border-line"><th scope="row" className="py-2 font-semibold">{name}</th>{cells.map((cell, i) => <td key={i} className="py-2 pl-4 text-right">{cell}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  ))
 }

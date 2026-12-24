@@ -4,6 +4,7 @@ import { DefectOutline, HeatmapCanvas } from './Heatmap'
 
 export interface StageView {
   heatmap: Float32Array
+  patchMap: Float32Array
   score: number
   threshold: number
 }
@@ -33,7 +34,7 @@ export function Stage({ image, alt, width, height, view, opacity = 0.6, outline 
           <div className={reveal ? 'reveal' : 'absolute inset-0'}>
             <div className={reveal ? 'reveal-content' : 'absolute inset-0'}>
               <HeatmapCanvas map={view.heatmap} threshold={view.threshold} opacity={opacity} />
-              {outline && view.score > view.threshold && <DefectOutline map={view.heatmap} threshold={view.threshold} />}
+              {outline && view.score > view.threshold && <DefectOutline map={view.patchMap} threshold={view.threshold} />}
             </div>
           </div>
         )}

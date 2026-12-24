@@ -62,6 +62,8 @@ export function History() {
   )
 
   if (!items) return <p role="status">{t.history.loading}</p>
+  // Provided examples say nothing about the visitor's parts.
+  const own = items.filter((i) => !i.isExample)
   const after = (action: Promise<unknown>) => void action.then(reload, reload)
 
   return (
@@ -69,7 +71,7 @@ export function History() {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1 className="text-4xl sm:text-5xl">{t.history.title}</h1>
-          {items.length > 0 && <p className="num mt-3 text-xl">{t.history.summary(items.length)}, {t.history.share(percent(items.filter(isDefective).length / items.length))}</p>}
+          {items.length > 0 && <p className="num mt-3 text-xl">{t.history.summary(own.length)}{own.length > 0 && `, ${t.history.share(percent(own.filter(isDefective).length / own.length))}`}{own.length < items.length && `. ${t.history.examples(items.length - own.length)}`}</p>}
           <p className="mt-1 text-muted">{t.history.local}</p>
         </div>
         {items.length > 0 && (

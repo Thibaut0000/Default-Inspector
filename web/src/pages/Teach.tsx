@@ -25,6 +25,7 @@ interface Photo {
 type Phase =
   | { step: 'collect' }
   | { step: 'learning'; done: number; total: number }
+  | { step: 'unusable'; usable: number; warnings: LearnedObject['warnings'] }
   | { step: 'learned'; object: TaughtObject; result: LearnedObject; saved: 'yes' | 'quota' | 'storage' }
 
 export function Teach() {
@@ -37,6 +38,7 @@ export function Teach() {
   const [problems, setProblems] = useState<Problem[]>([])
   const [tooMany, setTooMany] = useState(false)
   const [error, setError] = useState<ReturnType<typeof engineErrorCode> | null>(null)
+  const [opening, setOpening] = useState(0)
   const [shooting, setShooting] = useState(false)
   const [name, setName] = useState('')
   // Counts photos being decoded too, so that two quick drops cannot pass the limit together.
@@ -47,9 +49,12 @@ export function Teach() {
     const accepted = files.slice(0, Math.max(0, LIMITS.max - taken.current))
     taken.current += accepted.length
     if (accepted.length < files.length) setTooMany(true)
+    // Learning waits for the photos that are still being opened.
+    setOpening((n) => n + accepted.length)
     for (const source of accepted) {
       const id = crypto.randomUUID()
       const prepared = await prepareFile(source).catch(() => 'damaged' as const)
+      setOpening((n) => n - 1)
       if (typeof prepared === 'string') {
         taken.current--
         setProblems((all) => [...all, { id, file: source instanceof File ? source.name : 'camera.jpg', kind: prepared }])
@@ -65,20 +70,25 @@ export function Teach() {
 
   const learn = async (event: FormEvent) => {
     event.preventDefault()
-    if (photos.length < LIMITS.min) return
+    if (photos.length < LIMITS.min || opening > 0) return
     setShooting(false)
     setError(null)
     setPhase({ step: 'learning', done: 0, total: photos.length })
     try {
       const inspector = await loadInspector()
       const result = await enqueue(() => inspector.learn(photos.map((p) => p.source), ({ done, total }) => setPhase({ step: 'learning', done, total })))
+      // Copies and blurred photos would give a threshold near zero, or one that means nothing.
+      const useless = new Set(result.warnings.filter((w) => w.kind === 'duplicate' || w.kind === 'blurry').map((w) => w.index))
+      const usable = photos.length - useless.size
+      if (usable < LIMITS.min) return setPhase({ step: 'unusable', usable, warnings: result.warnings })
       const first = photos[0]!.prepared
       const object: TaughtObject = {
         id: `taught-${crypto.randomUUID()}`,
         name: name.trim(),
         createdAt: Date.now(),
         bank: result.bank,
-        photoCount: photos.length,
+        // Copies teach nothing, and the threshold leaves them out.
+        photoCount: photos.length - result.warnings.filter((w) => w.kind === 'duplicate').length,
         thumbnail: first.thumbnail,
         aspect: first.width / first.height,
       }
@@ -105,7 +115,13 @@ export function Teach() {
 
   const missing = LIMITS.min - photos.length
   const advice = missing > 0 ? t.teach.more(missing) : photos.length < LIMITS.recommended ? t.teach.enough : t.teach.ready
-  const warnings = phase.step === 'learned' ? phase.result.warnings : []
+  const warnings = phase.step === 'learned' ? phase.result.warnings : phase.step === 'unusable' ? phase.warnings : []
+  const toCheck = warnings.length > 0 && (
+    <div>
+      <h3 className="text-base">{t.teach.warnings}</h3>
+      <ul className="mt-2 space-y-2">{warnings.map((w) => <li key={`${w.index}-${w.kind}`}><strong>{t.teach.photo(w.index + 1)}.</strong> {t.teach[w.kind]}</li>)}</ul>
+    </div>
+  )
 
   return (
     <div className="space-y-8">
@@ -158,7 +174,7 @@ export function Teach() {
                 <span className="mb-1 block text-sm text-muted">{t.teach.name}</span>
                 <input className="field" required pattern=".*\S.*" maxLength={60} value={name} placeholder={t.teach.namePlaceholder} onChange={(e) => setName(e.target.value)} />
               </label>
-              <button type="submit" className="btn btn-main w-full" disabled={missing > 0}>{t.teach.learn}</button>
+              <button type="submit" className="btn btn-main w-full" disabled={missing > 0 || opening > 0}>{t.teach.learn}</button>
             </form>
           )}
           {phase.step === 'learning' && (
@@ -167,17 +183,19 @@ export function Teach() {
               <div className="mt-3 h-1 overflow-hidden bg-line"><div className="h-full origin-left bg-ink transition-transform duration-200" style={{ transform: `scaleX(${phase.done / phase.total})` }} /></div>
             </div>
           )}
+          {phase.step === 'unusable' && (
+            <div className="space-y-5">
+              <div role="alert"><h2 className="text-2xl">{t.teach.unusableTitle}</h2><p className="mt-3">{t.teach.unusable(phase.usable)}</p></div>
+              {toCheck}
+              <button type="button" className="btn btn-main" onClick={() => setPhase({ step: 'collect' })}>{t.teach.redo}</button>
+            </div>
+          )}
           {phase.step === 'learned' && (
             <div className="space-y-5">
               <div role="status"><h2 className="text-2xl">{t.teach.learnedTitle(phase.object.name)}</h2></div>
               <p className="num">{t.verdict.threshold} {number(phase.result.threshold)}. {t.teach.thresholdNote(phase.object.photoCount)}</p>
               {phase.saved !== 'yes' && <Notice>{phase.saved === 'quota' ? t.teach.unsaved : t.errors.storage}</Notice>}
-              {warnings.length > 0 && (
-                <div>
-                  <h3 className="text-base">{t.teach.warnings}</h3>
-                  <ul className="mt-2 space-y-2">{warnings.map((w) => <li key={`${w.index}-${w.kind}`}><strong>{t.teach.photo(w.index + 1)}.</strong> {t.teach[w.kind]}</li>)}</ul>
-                </div>
-              )}
+              {toCheck}
               <div className="flex flex-wrap gap-3">
                 {phase.saved === 'yes' && <Link className="btn btn-main" to={`/inspect?object=${phase.object.id}`}>{t.teach.test}</Link>}
                 <button type="button" className="btn" onClick={() => setPhase({ step: 'collect' })}>{t.teach.redo}</button>
