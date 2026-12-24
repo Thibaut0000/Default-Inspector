@@ -7,7 +7,7 @@ export const REPO_URL = 'https://github.com/Thibaut0000/Default-Inspector'
 export const AUTHOR = {
   name: 'Thibaut',
   github: 'https://github.com/Thibaut0000',
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/thibaut-faucheux-a13b91267/',
   email: '',
 }
 
