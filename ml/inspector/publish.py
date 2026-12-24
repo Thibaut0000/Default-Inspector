@@ -190,7 +190,10 @@ def publish_metrics(public: Path, visa: Path) -> None:
                         "threshold": main["threshold"],
                     }
                 )
-    few_shot = RESULTS / "few_shot.json"
+    path = RESULTS / "few_shot.json"
+    few_shot = json.loads(path.read_text()) if path.exists() else []
+    for study in few_shot:
+        study.pop("runs", None)  # the detail stays in ml/results
     write_json(
         public / "metrics.json",
         {
@@ -198,7 +201,7 @@ def publish_metrics(public: Path, visa: Path) -> None:
             "extractor": "resnet18",
             "categories": categories,
             "comparisons": comparisons,
-            "fewShot": json.loads(few_shot.read_text()) if few_shot.exists() else None,
+            "fewShot": few_shot or None,
             "failures": failures,
         },
     )

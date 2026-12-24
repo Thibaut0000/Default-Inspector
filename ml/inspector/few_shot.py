@@ -60,14 +60,18 @@ def main() -> None:
                 runs.append(
                     (
                         auroc(scores, is_anomaly),
-                        flagged[is_anomaly].mean(),
-                        flagged[~is_anomaly].mean(),
+                        float(flagged[is_anomaly].mean()),
+                        float(flagged[~is_anomaly].mean()),
                     )
                 )
             mean, std = np.mean(runs, axis=0), np.std(runs, axis=0, ddof=1)
             result = {"id": category, "shots": shots, "seeds": SEEDS}
             for i, name in enumerate(("imageAuroc", "recall", "falseAlarmRate")):
                 result |= {f"{name}Mean": float(mean[i]), f"{name}Std": float(std[i])}
+            result["runs"] = [
+                {"seed": seed, "imageAuroc": run[0], "recall": run[1], "falseAlarmRate": run[2]}
+                for seed, run in enumerate(runs)
+            ]
             results.append(result)
             print(category, shots, *(f"{m:.3f}±{s:.3f}" for m, s in zip(mean, std, strict=True)))
         path.write_text(json.dumps(results, indent=2) + "\n")

@@ -51,8 +51,8 @@ export interface PhotoWarning {
 export interface LearnedObject {
   bank: MemoryBank
   threshold: number
-  /** Leave-one-out score of each photo, in input order. */
-  scores: number[]
+  /** Leave-one-out score of each photo, in input order. Null for copies, which are left out. */
+  scores: (number | null)[]
   warnings: PhotoWarning[]
 }
 
