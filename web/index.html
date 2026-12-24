@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="color-scheme" content="light dark" />
-    <title>Rayure</title>
+    <title>%SITE_NAME%</title>
+    <meta name="description" content="Drop a photo of a part and see where the defect is. PatchCore anomaly detection, running entirely in your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%SITE_NAME%" />
+    <meta property="og:title" content="%SITE_NAME%: find the defect on a part from one photo" />
+    <meta property="og:description" content="PatchCore anomaly detection, running entirely in your browser. Photos never leave your device." />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A circuit board with two broken pins, outlined on the heatmap computed by the model" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/models/manifest.json" as="fetch" crossorigin />
     <script>
       try {
         const saved = localStorage.getItem('theme')

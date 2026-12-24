@@ -1,11 +1,13 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Compare } from '../components/Compare'
 import { HeatmapCanvas } from '../components/Heatmap'
+import { SampleImage } from '../components/SampleImage'
 import { VerdictTitle } from '../components/Verdict'
 import { AUTHOR, TEACH_LIMITS } from '../config'
 import { useI18n } from '../i18n'
-import { loadFloatMap, loadIndexMap, publicUrl, useManifest, type Manifest, type ManifestObject, type Sample } from '../lib/manifest'
+import { detected, displayCopy, heroSample } from '../lib/hero'
+import { loadFloatMap, loadIndexMap, useManifest, type Manifest, type ManifestObject, type Sample } from '../lib/manifest'
 import { useMetrics, type Metrics } from '../lib/metrics'
 import { useTitle } from '../lib/useTitle'
 
@@ -17,14 +19,10 @@ interface Pick {
   index: number
 }
 
-const detected = (p: Pick) => p.sample.label === 'anomaly' && (p.sample.score ?? 0) > p.object.threshold
-
 function picks(manifest: Manifest) {
   const all = manifest.objects.flatMap((object) => object.samples.map((sample, index) => ({ object, sample, index })))
-  // Clearest detection of the first object: score furthest above its own threshold.
-  const hero = all
-    .filter((p) => p.object === manifest.objects[0] && detected(p) && p.sample.map && p.sample.nearest)
-    .sort((a, b) => b.sample.score! - a.sample.score!)[0]
+  const opening = heroSample(manifest)
+  const hero = opening && all.find((p) => p.sample === opening.sample)
   // One example per object while there are enough objects, a healthy one in the middle.
   const examples: Pick[] = []
   for (const [slot, label] of (['anomaly', 'normal', 'anomaly'] as const).entries()) {
@@ -67,7 +65,7 @@ export function Home() {
         <figure className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
           {hero ? (
             <>
-              <Compare photo={publicUrl(hero.sample.file)} alt={`${t.map.alt}: ${pick(hero.object.name)}`} patchMap={data?.distances ?? null} score={hero.sample.score!} threshold={hero.object.threshold} />
+              <Compare photo={hero.sample.file} alt={`${t.map.alt}: ${pick(hero.object.name)}`} patchMap={data?.distances ?? null} score={hero.sample.score!} threshold={hero.object.threshold} />
               <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
                 <VerdictTitle score={hero.sample.score!} threshold={hero.object.threshold} />
                 <span className="num text-sm text-muted">{t.home.scoreLine(number(hero.sample.score!), number(hero.object.threshold))}<br />{t.home.caption(pick(hero.object.name))}</span>
@@ -93,7 +91,7 @@ export function Home() {
             {chosen.examples.map(({ object, sample, index }) => (
               <li key={sample.file}>
                 <Link to={`/inspect?object=${object.id}&sample=${index}`} className="group block">
-                  <img src={publicUrl(sample.file)} alt="" loading="lazy" className="aspect-4/3 w-full object-cover" />
+                  <SampleImage file={sample.file} alt="" sizes="(min-width: 640px) 30vw, 92vw" loading="lazy" className="aspect-4/3 w-full object-cover" />
                   <span className="mt-3 block text-lg font-semibold leading-tight">{pick(object.name)}</span>
                   <span className="text-muted">{sample.label === 'normal' ? t.inspect.exampleGood : t.inspect.exampleBad}</span>
                   <span className="link mt-1 block">{t.home.open}</span>
@@ -109,9 +107,11 @@ export function Home() {
       <section id="how" className="scroll-mt-6">
         <h2 className="text-3xl sm:text-5xl">{t.home.howTitle}</h2>
         {hero && data ? (
+          <WhenNear>
           <Suspense fallback={<div className="min-h-dvh" />}>
-            <PatchExplainer photo={publicUrl(hero.sample.file)} aspect={1404 / 1070} threshold={hero.object.threshold} bankSize={hero.object.patches} distances={data.distances} nearest={data.nearest} />
+            <PatchExplainer photo={displayCopy(hero.sample.file, 960)} aspect={1404 / 1070} threshold={hero.object.threshold} bankSize={hero.object.patches} distances={data.distances} nearest={data.nearest} />
           </Suspense>
+          </WhenNear>
         ) : (
           <ol className="mt-8 grid gap-8 sm:grid-cols-3">{t.home.howSteps.map(([title, text]) => <li key={title}><h3 className="text-xl">{title}</h3><p className="mt-2">{text}</p></li>)}</ol>
         )}
@@ -144,11 +144,11 @@ function TeachSection({ photos, hero, distances }: { photos: string[]; hero: Pic
   const { t } = useI18n()
   const visuals: ReactNode[] = [
     <div key="slots" className="grid w-full grid-cols-5 gap-1.5">
-      {Array.from({ length: TEACH_LIMITS.recommended }, (_, i) => photos[i] ? <img key={i} src={publicUrl(photos[i])} alt="" loading="lazy" className="aspect-square w-full object-cover" /> : <span key={i} className="num grid aspect-square place-items-center border border-dashed border-[#6b7890] text-sm text-[#46536c]">{i + 1}</span>)}
+      {Array.from({ length: TEACH_LIMITS.recommended }, (_, i) => photos[i] ? <SampleImage key={i} file={photos[i]} alt="" sizes="80px" loading="lazy" className="aspect-square w-full object-cover" /> : <span key={i} className="num grid aspect-square place-items-center border border-dashed border-[#6b7890] text-sm text-[#46536c]">{i + 1}</span>)}
     </div>,
     <svg key="memory" viewBox="0 0 200 80" className="w-full"><defs><pattern id="cells" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#3f5a8a" /></pattern></defs><rect width="200" height="80" fill="url(#cells)" /></svg>,
     hero && distances && (
-      <div key="map" className="relative h-full w-full"><img src={publicUrl(hero.sample.file)} alt="" loading="lazy" className="absolute inset-0 h-full w-full" /><HeatmapCanvas map={distances} threshold={hero.object.threshold} opacity={0.68} /></div>
+      <div key="map" className="relative h-full w-full"><SampleImage file={hero.sample.file} alt="" sizes="(min-width: 640px) 28vw, 85vw" loading="lazy" className="absolute inset-0 h-full w-full" /><HeatmapCanvas map={distances} threshold={hero.object.threshold} opacity={0.68} /></div>
     ),
   ]
   return (
@@ -161,7 +161,7 @@ function TeachSection({ photos, hero, distances }: { photos: string[]; hero: Pic
       <ol className="table-surface mt-10 grid sm:grid-cols-3">
         {t.home.teachSteps.map(([title, text], index) => (
           <li key={index} className="border-[#b4bfca] p-5 not-first:border-t sm:p-7 sm:not-first:border-l sm:not-first:border-t-0">
-            <div className="flex aspect-[1404/900] items-center" aria-hidden="true">{visuals[index]}</div>
+            <div className="flex aspect-[1404/1070] items-center" aria-hidden="true">{visuals[index]}</div>
             <h3 className="mt-6 text-xl">{title}</h3>
             <p className="mt-2">{text}</p>
           </li>
@@ -176,7 +176,7 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
   const { t, pick, number } = useI18n()
   const columns = ['imageAuroc', 'pixelAuroc', 'aupro', 'precision', 'recall'] as const
   const names = new Map(metrics?.categories.map((c) => [c.id, pick(c.name)]))
-  const found = all.filter(detected).at(-1)
+  const found = all.filter((p) => detected(p.object, p.sample)).at(-1)
   const cleared = all.find((p) => p.sample.label === 'normal' && p.sample.score !== null && p.sample.score <= p.object.threshold)
   const cases = [
     ...[found, cleared].flatMap((p) => (p ? [{ file: p.sample.file, name: pick(p.object.name), score: p.sample.score!, threshold: p.object.threshold, title: p === found ? t.home.success : t.home.cleared }] : [])),
@@ -206,7 +206,7 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
           <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
             {cases.map((c) => (
               <li key={c.file}>
-                <img src={publicUrl(c.file)} alt="" loading="lazy" className="aspect-4/3 w-full object-cover" />
+                <SampleImage file={c.file} alt="" sizes="(min-width: 1024px) 23vw, 45vw" loading="lazy" className="aspect-4/3 w-full object-cover" />
                 <p className="mt-3 text-lg font-semibold leading-tight">{c.title}</p>
                 <p className="num text-muted">{c.name}<br />{t.home.scoreLine(number(c.score), number(c.threshold))}</p>
               </li>
@@ -216,4 +216,15 @@ function Results({ metrics, all }: { metrics: Metrics | null | undefined; all: P
       )}
     </section>
   )
+}
+
+/** Mounts its children shortly before they scroll into view, to keep the opening light. */
+function WhenNear({ children }: { children: ReactNode }) {
+  const [near, setNear] = useState(false)
+  const watch = useCallback((element: HTMLDivElement) => {
+    const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: '800px' })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  return near ? children : <div ref={watch} className="min-h-[200vh]" />
 }

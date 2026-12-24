@@ -10,3 +10,4 @@ __pycache__/
 .ruff_cache/
 /ml/data/
 /ml/cache/
+web/public/samples/**/*.webp

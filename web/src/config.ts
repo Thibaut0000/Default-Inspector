@@ -1,4 +1,4 @@
-/** Working title. Change it here and in index.html's static <title> fallback. */
+/** Working title. The pages, index.html and the exports all read it from here. */
 export const SITE_NAME = 'Rayure'
 
 export const REPO_URL = 'https://github.com/Thibaut0000/Default-Inspector'

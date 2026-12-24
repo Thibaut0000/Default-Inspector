@@ -1,6 +1,13 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
 
+/* System font stretched to Archivo's width, so that text does not move when the real font arrives. */
+@font-face {
+  font-family: 'Heading Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto');
+  size-adjust: 114%;
+}
+
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* The workshop with its lights on, then off. Orange (--signal) is reserved for defects. */
@@ -55,6 +62,7 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3 {
+    font-family: 'Archivo Variable', 'Heading Fallback', sans-serif;
     font-stretch: 118%;
     font-weight: 640;
     line-height: 1.1;

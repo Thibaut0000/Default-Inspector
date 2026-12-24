@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
+import { HERO_SIZES } from '../lib/hero'
 import { toHeatmap } from '../inference/upsample'
+import { SampleImage } from './SampleImage'
 import { DefectOutline, HeatmapCanvas } from './Heatmap'
 
 interface Props {
@@ -21,7 +23,7 @@ export function Compare({ photo, alt, patchMap, score, threshold }: Props) {
   return (
     <div className="table-surface p-3 sm:p-5">
       <div className="group relative overflow-hidden" style={{ aspectRatio: ratio }}>
-        <img src={photo} alt={alt} fetchPriority="high" draggable={false} className="absolute inset-0 h-full w-full" onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />
+        <SampleImage file={photo} alt={alt} sizes={HERO_SIZES} fetchPriority="high" className="absolute inset-0 h-full w-full" onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)} />
         {heatmap && (
           <>
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>

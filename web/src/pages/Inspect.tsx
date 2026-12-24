@@ -6,6 +6,7 @@ import { ModelProgress } from '../components/ModelProgress'
 import { Notice } from '../components/Notice'
 import { FileButton, useFileDrop } from '../components/PhotoInput'
 import { ResultPanel, type MapSettings } from '../components/ResultPanel'
+import { SampleImage } from '../components/SampleImage'
 import { Stage } from '../components/Stage'
 import { VerdictMark } from '../components/Verdict'
 import { useI18n } from '../i18n'
@@ -210,7 +211,7 @@ function Examples({ object, onOpen }: { object: InspectableObject; onOpen: (samp
           {object.samples.map((sample) => (
             <li key={sample.file}>
               <button type="button" className="block w-full text-left text-sm" onClick={() => onOpen(sample)}>
-                <img src={publicUrl(sample.file)} alt="" loading="lazy" className="aspect-4/3 w-full object-cover" />
+                <SampleImage file={sample.file} alt="" sizes="(min-width: 1024px) 110px, 30vw" loading="lazy" className="aspect-4/3 w-full object-cover" />
                 <span className="mt-1 block leading-tight">{sample.label === 'normal' ? t.inspect.exampleGood : t.inspect.exampleBad}</span>
               </button>
             </li>
