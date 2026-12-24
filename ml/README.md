@@ -80,6 +80,13 @@ with WideResNet50, with a 95 % interval of -0.015 to +0.005 (paired bootstrap ov
 4,000 draws). It is clearly better on `pcb1` and slightly on `fryum`, and clearly worse on
 `macaroni1` and `macaroni2`.
 
+## Reading the comparison with the complete bank
+
+Keeping every patch (about 280,000 to 640,000 per category, or 0.2 to 0.5 GB in float16) instead of
+6,000 does not detect defects better. The image AUROC changes by -0.010, with a 95 % interval of
+-0.018 to -0.002 (same bootstrap). It does outline them slightly better on average: AUPRO goes from
+0.842 to 0.857 and pixel AUROC from 0.975 to 0.978, without an interval computed for these two.
+
 ## Learning from a few photos
 
 "Teach it your object" keeps every patch of 5 to 30 photos and sets the threshold by leave-one-out.

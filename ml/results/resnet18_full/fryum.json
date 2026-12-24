@@ -1,0 +1,18 @@
+{
+  "category": "fryum",
+  "backbone": "resnet18",
+  "memoryPatches": 317520,
+  "bankPatches": 317520,
+  "nBank": 405,
+  "nCalibration": 45,
+  "nTestGood": 50,
+  "nTestDefect": 100,
+  "imageAuroc": 0.89,
+  "pixelAuroc": 0.966522216796875,
+  "aupro": 0.8195440448544696,
+  "precision": 0.935064935064935,
+  "recall": 0.72,
+  "falseAlarmRate": 0.1,
+  "threshold": 1.4570315837860106,
+  "medianPatchDistance": 0.511492908000946
+}
