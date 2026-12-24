@@ -54,6 +54,14 @@ threshold is set.
 Pixel metrics are computed at 224 x 224. A ground-truth cell counts as defective as soon as the
 original mask touches it. AUPRO is integrated up to a false positive rate of 0.3.
 
+## The four objects of the site
+
+`pipe_fryum`, `chewinggum`, `pcb4` and `candle` have the four highest image AUROC of the twelve
+categories. They also cover a circuit board and everyday objects, so no other rule was needed. This
+choice uses the test split: the site shows where the method works best, not what to expect from a
+new object. The table keeps all twelve categories, down to `capsules` and `macaroni2`, where it
+misses half of the defects or more. The example photos are drawn at random, not picked.
+
 ## Known biases
 
 - Dropping the reweighting of eq. 7 was decided after comparing both on the test split of `pcb1`

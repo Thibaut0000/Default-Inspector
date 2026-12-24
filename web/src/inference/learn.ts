@@ -9,10 +9,16 @@ export const MAX_PHOTOS = 30
 /** Same quantile as THRESHOLD_QUANTILE in ml/inspector/evaluate.py. */
 const THRESHOLD_QUANTILE = 0.95
 
-// Calibrated on VisA. Its darkest valid photos average 27 of 255. A valid photo is at least 0.83
-// times as sharp as its series, against 0.20 to 0.41 after a 1 px blur at model size.
+// Calibrated on VisA. Its darkest valid photos average 27 of 255.
 const DARK_BRIGHTNESS = 20
+// A valid photo is at least 0.83 times as sharp as its series, against 0.20 to 0.41 after a 1 px blur
+// at model size. When the whole series is blurry, only the absolute limit can tell: valid photos
+// start at 8.3, and a 2 px blur brings them all below 3.5.
 const BLURRY_RATIO = 0.5
+const BLURRY_SHARPNESS = 4
+// Consecutive photos of different objects score at least 0.86 against each other. The same picture
+// taken again scores close to 0, which would drag the threshold down.
+const DUPLICATE_SCORE = 0.7
 // In random series of 10, the mean patch distance of a photo stays below 1.23 times the median, and
 // a photo of another object starts at 1.38.
 const OUTLIER_RATIO = 1.3
@@ -52,20 +58,48 @@ export function photoQuality(rgb: Uint8Array): { brightness: number; sharpness: 
   }
 }
 
-/** `distances` is the mean patch distance of each photo to the others. */
+export interface PhotoMatch {
+  /** Leave-one-out score. */
+  score: number
+  /** Mean patch distance to the other photos. */
+  meanDistance: number
+  /** The other photo that most patches were matched to. */
+  twin: number
+}
+
+/** Photos that repeat an earlier one. The first of each group of copies is kept. */
+function findDuplicates(matches: readonly PhotoMatch[]): Set<number> {
+  const group = matches.map((_, index) => index)
+  matches.forEach(({ score, twin }, index) => {
+    if (score >= DUPLICATE_SCORE) return
+    const merged = Math.min(group[index]!, group[twin]!)
+    const absorbed = [group[index]!, group[twin]!]
+    group.forEach((g, i) => {
+      if (absorbed.includes(g)) group[i] = merged
+    })
+  })
+  return new Set(group.flatMap((first, index) => (first === index ? [] : [index])))
+}
+
 export function findWarnings(
   photos: readonly Uint8Array[],
-  distances: readonly number[],
+  matches: readonly PhotoMatch[],
 ): PhotoWarning[] {
   const qualities = photos.map(photoQuality)
   const usualSharpness = quantile(qualities.map((q) => q.sharpness), 0.5)
-  const usualDistance = quantile(distances, 0.5)
+  const usualDistance = quantile(matches.map((m) => m.meanDistance), 0.5)
+  const duplicates = findDuplicates(matches)
   const warnings: PhotoWarning[] = []
   qualities.forEach(({ brightness, sharpness }, index) => {
     if (brightness < DARK_BRIGHTNESS) warnings.push({ index, kind: 'dark' })
     // A dark photo has little contrast, so its sharpness says nothing.
-    else if (sharpness < BLURRY_RATIO * usualSharpness) warnings.push({ index, kind: 'blurry' })
-    if (distances[index]! > OUTLIER_RATIO * usualDistance) warnings.push({ index, kind: 'outlier' })
+    else if (sharpness < Math.max(BLURRY_SHARPNESS, BLURRY_RATIO * usualSharpness)) {
+      warnings.push({ index, kind: 'blurry' })
+    }
+    if (duplicates.has(index)) warnings.push({ index, kind: 'duplicate' })
+    if (matches[index]!.meanDistance > OUTLIER_RATIO * usualDistance) {
+      warnings.push({ index, kind: 'outlier' })
+    }
   })
   return warnings
 }
@@ -81,6 +115,16 @@ function withoutPhoto(all: SearchBank, photo: number): SearchBank {
   bias.set(all.bias.subarray(0, start))
   bias.set(all.bias.subarray(end), start)
   return { values, bias, dim: all.dim }
+}
+
+/** `indices` are rows of the bank made without `photo`. */
+function mostMatchedPhoto(indices: Uint32Array, photo: number, photoCount: number): number {
+  const votes = new Array<number>(photoCount).fill(0)
+  for (const index of indices) {
+    const other = Math.floor(index / PATCHES)
+    votes[other < photo ? other : other + 1]!++
+  }
+  return votes.indexOf(Math.max(...votes))
 }
 
 /**
@@ -112,20 +156,23 @@ export async function learn(
   features.forEach((feature, i) => values.set(feature, i * length))
   const all = toSearchBank(values, dim)
 
-  const scores: number[] = []
-  const meanDistances: number[] = []
+  const matches: PhotoMatch[] = []
   for (let photo = 0; photo < photos.length; photo++) {
-    const { distances } = await model.search(features[photo]!, withoutPhoto(all, photo))
-    scores.push(Math.max(...distances))
-    meanDistances.push(distances.reduce((a, b) => a + b) / PATCHES)
+    const { distances, indices } = await model.search(features[photo]!, withoutPhoto(all, photo))
+    matches.push({
+      score: Math.max(...distances),
+      meanDistance: distances.reduce((a, b) => a + b) / PATCHES,
+      twin: mostMatchedPhoto(indices, photo, photos.length),
+    })
     step()
   }
 
+  const scores = matches.map((match) => match.score)
   const threshold = quantile(scores, THRESHOLD_QUANTILE)
   return {
     bank: { data: encodeFloat16(values), patches: all.bias.length, dim, threshold },
     threshold,
     scores,
-    warnings: findWarnings(photos, meanDistances),
+    warnings: findWarnings(photos, matches),
   }
 }

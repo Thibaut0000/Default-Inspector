@@ -12,6 +12,7 @@
   "aupro": 0.914622678341132,
   "precision": 0.9183673469387755,
   "recall": 0.9,
+  "falseAlarmRate": 0.08,
   "threshold": 1.246850323677063,
   "medianPatchDistance": 0.8251725435256958
 }

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from inspector.metrics import aupro, auroc, precision_recall
+from inspector.metrics import at_threshold, aupro, auroc
 
 
 def test_auroc():
@@ -28,7 +28,8 @@ def test_aupro_weighs_regions_equally():
     assert aupro(only_large, masks) == pytest.approx(0.5 + 0.5 * 0.15)
 
 
-def test_precision_recall():
-    labels = np.array([False, True, True])
-    assert precision_recall(np.array([3.0, 1, 4]), labels, 2) == (0.5, 0.5)
-    assert precision_recall(np.zeros(3), labels, 2) == (None, 0)
+def test_at_threshold():
+    labels = np.array([False, False, True, True])
+    found = at_threshold(np.array([3.0, 0, 1, 4]), labels, 2)
+    assert found == {"precision": 0.5, "recall": 0.5, "falseAlarmRate": 0.5}
+    assert at_threshold(np.zeros(4), labels, 2)["precision"] is None

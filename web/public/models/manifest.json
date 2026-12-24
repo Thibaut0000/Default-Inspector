@@ -1,64 +1,250 @@
 {
   "objects": [
     {
-      "id": "pcb1",
+      "id": "pipe_fryum",
       "name": {
-        "en": "Circuit board 1",
-        "fr": "Circuit imprimé 1"
+        "en": "Tube snack",
+        "fr": "Biscuit soufflé en tube"
       },
-      "bank": "models/banks/pcb1.bin",
+      "bank": "models/banks/pipe_fryum.bin",
       "bankBytes": 4608000,
       "patches": 6000,
       "dim": 384,
-      "threshold": 1.6687037348747253,
+      "threshold": 1.4631970405578614,
       "samples": [
         {
-          "file": "samples/pcb1/normal-0768.jpg",
+          "file": "samples/pipe_fryum/normal-344.jpg",
           "label": "normal",
-          "score": 1.6482303142547607,
-          "map": "samples/pcb1/normal-0768.map.bin",
-          "nearest": "samples/pcb1/normal-0768.nearest.bin",
+          "score": 1.200973391532898,
+          "map": "samples/pipe_fryum/normal-344.map.bin",
+          "nearest": "samples/pipe_fryum/normal-344.nearest.bin",
           "mask": null
         },
         {
-          "file": "samples/pcb1/normal-0920.jpg",
+          "file": "samples/pipe_fryum/normal-446.jpg",
           "label": "normal",
-          "score": 1.970107913017273,
-          "map": "samples/pcb1/normal-0920.map.bin",
-          "nearest": "samples/pcb1/normal-0920.nearest.bin",
+          "score": 1.3121528625488281,
+          "map": "samples/pipe_fryum/normal-446.map.bin",
+          "nearest": "samples/pipe_fryum/normal-446.nearest.bin",
           "mask": null
         },
         {
-          "file": "samples/pcb1/anomaly-004.jpg",
+          "file": "samples/pipe_fryum/anomaly-004.jpg",
           "label": "anomaly",
-          "score": 2.2752246856689453,
-          "map": "samples/pcb1/anomaly-004.map.bin",
-          "nearest": "samples/pcb1/anomaly-004.nearest.bin",
-          "mask": "samples/pcb1/anomaly-004.mask.png"
+          "score": 1.9111491441726685,
+          "map": "samples/pipe_fryum/anomaly-004.map.bin",
+          "nearest": "samples/pipe_fryum/anomaly-004.nearest.bin",
+          "mask": "samples/pipe_fryum/anomaly-004.mask.png"
         },
         {
-          "file": "samples/pcb1/anomaly-007.jpg",
+          "file": "samples/pipe_fryum/anomaly-007.jpg",
           "label": "anomaly",
-          "score": 1.936881184577942,
-          "map": "samples/pcb1/anomaly-007.map.bin",
-          "nearest": "samples/pcb1/anomaly-007.nearest.bin",
-          "mask": "samples/pcb1/anomaly-007.mask.png"
+          "score": 1.650994062423706,
+          "map": "samples/pipe_fryum/anomaly-007.map.bin",
+          "nearest": "samples/pipe_fryum/anomaly-007.nearest.bin",
+          "mask": "samples/pipe_fryum/anomaly-007.mask.png"
         },
         {
-          "file": "samples/pcb1/anomaly-026.jpg",
+          "file": "samples/pipe_fryum/anomaly-026.jpg",
           "label": "anomaly",
-          "score": 1.7102309465408325,
-          "map": "samples/pcb1/anomaly-026.map.bin",
-          "nearest": "samples/pcb1/anomaly-026.nearest.bin",
-          "mask": "samples/pcb1/anomaly-026.mask.png"
+          "score": 2.829446315765381,
+          "map": "samples/pipe_fryum/anomaly-026.map.bin",
+          "nearest": "samples/pipe_fryum/anomaly-026.nearest.bin",
+          "mask": "samples/pipe_fryum/anomaly-026.mask.png"
         },
         {
-          "file": "samples/pcb1/anomaly-030.jpg",
+          "file": "samples/pipe_fryum/anomaly-030.jpg",
           "label": "anomaly",
-          "score": 2.0915560722351074,
-          "map": "samples/pcb1/anomaly-030.map.bin",
-          "nearest": "samples/pcb1/anomaly-030.nearest.bin",
-          "mask": "samples/pcb1/anomaly-030.mask.png"
+          "score": 2.666687250137329,
+          "map": "samples/pipe_fryum/anomaly-030.map.bin",
+          "nearest": "samples/pipe_fryum/anomaly-030.nearest.bin",
+          "mask": "samples/pipe_fryum/anomaly-030.mask.png"
+        }
+      ]
+    },
+    {
+      "id": "chewinggum",
+      "name": {
+        "en": "Chewing gum",
+        "fr": "Chewing-gum"
+      },
+      "bank": "models/banks/chewinggum.bin",
+      "bankBytes": 4608000,
+      "patches": 6000,
+      "dim": 384,
+      "threshold": 1.5473249197006225,
+      "samples": [
+        {
+          "file": "samples/chewinggum/normal-486.jpg",
+          "label": "normal",
+          "score": 1.415749192237854,
+          "map": "samples/chewinggum/normal-486.map.bin",
+          "nearest": "samples/chewinggum/normal-486.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/chewinggum/normal-482.jpg",
+          "label": "normal",
+          "score": 1.3991351127624512,
+          "map": "samples/chewinggum/normal-482.map.bin",
+          "nearest": "samples/chewinggum/normal-482.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/chewinggum/anomaly-004.jpg",
+          "label": "anomaly",
+          "score": 3.368489980697632,
+          "map": "samples/chewinggum/anomaly-004.map.bin",
+          "nearest": "samples/chewinggum/anomaly-004.nearest.bin",
+          "mask": "samples/chewinggum/anomaly-004.mask.png"
+        },
+        {
+          "file": "samples/chewinggum/anomaly-007.jpg",
+          "label": "anomaly",
+          "score": 3.090022087097168,
+          "map": "samples/chewinggum/anomaly-007.map.bin",
+          "nearest": "samples/chewinggum/anomaly-007.nearest.bin",
+          "mask": "samples/chewinggum/anomaly-007.mask.png"
+        },
+        {
+          "file": "samples/chewinggum/anomaly-026.jpg",
+          "label": "anomaly",
+          "score": 1.9949663877487183,
+          "map": "samples/chewinggum/anomaly-026.map.bin",
+          "nearest": "samples/chewinggum/anomaly-026.nearest.bin",
+          "mask": "samples/chewinggum/anomaly-026.mask.png"
+        },
+        {
+          "file": "samples/chewinggum/anomaly-030.jpg",
+          "label": "anomaly",
+          "score": 2.4230453968048096,
+          "map": "samples/chewinggum/anomaly-030.map.bin",
+          "nearest": "samples/chewinggum/anomaly-030.nearest.bin",
+          "mask": "samples/chewinggum/anomaly-030.mask.png"
+        }
+      ]
+    },
+    {
+      "id": "pcb4",
+      "name": {
+        "en": "Circuit board 4",
+        "fr": "Circuit imprimé 4"
+      },
+      "bank": "models/banks/pcb4.bin",
+      "bankBytes": 4608000,
+      "patches": 6000,
+      "dim": 384,
+      "threshold": 1.531197738647461,
+      "samples": [
+        {
+          "file": "samples/pcb4/normal-0457.jpg",
+          "label": "normal",
+          "score": 1.4500678777694702,
+          "map": "samples/pcb4/normal-0457.map.bin",
+          "nearest": "samples/pcb4/normal-0457.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/pcb4/normal-0920.jpg",
+          "label": "normal",
+          "score": 1.489572525024414,
+          "map": "samples/pcb4/normal-0920.map.bin",
+          "nearest": "samples/pcb4/normal-0920.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/pcb4/anomaly-004.jpg",
+          "label": "anomaly",
+          "score": 1.8945276737213135,
+          "map": "samples/pcb4/anomaly-004.map.bin",
+          "nearest": "samples/pcb4/anomaly-004.nearest.bin",
+          "mask": "samples/pcb4/anomaly-004.mask.png"
+        },
+        {
+          "file": "samples/pcb4/anomaly-007.jpg",
+          "label": "anomaly",
+          "score": 1.6651859283447266,
+          "map": "samples/pcb4/anomaly-007.map.bin",
+          "nearest": "samples/pcb4/anomaly-007.nearest.bin",
+          "mask": "samples/pcb4/anomaly-007.mask.png"
+        },
+        {
+          "file": "samples/pcb4/anomaly-026.jpg",
+          "label": "anomaly",
+          "score": 2.362086772918701,
+          "map": "samples/pcb4/anomaly-026.map.bin",
+          "nearest": "samples/pcb4/anomaly-026.nearest.bin",
+          "mask": "samples/pcb4/anomaly-026.mask.png"
+        },
+        {
+          "file": "samples/pcb4/anomaly-030.jpg",
+          "label": "anomaly",
+          "score": 2.073485851287842,
+          "map": "samples/pcb4/anomaly-030.map.bin",
+          "nearest": "samples/pcb4/anomaly-030.nearest.bin",
+          "mask": "samples/pcb4/anomaly-030.mask.png"
+        }
+      ]
+    },
+    {
+      "id": "candle",
+      "name": {
+        "en": "Candles",
+        "fr": "Bougies"
+      },
+      "bank": "models/banks/candle.bin",
+      "bankBytes": 4608000,
+      "patches": 6000,
+      "dim": 384,
+      "threshold": 1.246850323677063,
+      "samples": [
+        {
+          "file": "samples/candle/normal-0768.jpg",
+          "label": "normal",
+          "score": 1.0491613149642944,
+          "map": "samples/candle/normal-0768.map.bin",
+          "nearest": "samples/candle/normal-0768.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/candle/normal-0920.jpg",
+          "label": "normal",
+          "score": 1.1281487941741943,
+          "map": "samples/candle/normal-0920.map.bin",
+          "nearest": "samples/candle/normal-0920.nearest.bin",
+          "mask": null
+        },
+        {
+          "file": "samples/candle/anomaly-004.jpg",
+          "label": "anomaly",
+          "score": 1.922098159790039,
+          "map": "samples/candle/anomaly-004.map.bin",
+          "nearest": "samples/candle/anomaly-004.nearest.bin",
+          "mask": "samples/candle/anomaly-004.mask.png"
+        },
+        {
+          "file": "samples/candle/anomaly-007.jpg",
+          "label": "anomaly",
+          "score": 1.7896044254302979,
+          "map": "samples/candle/anomaly-007.map.bin",
+          "nearest": "samples/candle/anomaly-007.nearest.bin",
+          "mask": "samples/candle/anomaly-007.mask.png"
+        },
+        {
+          "file": "samples/candle/anomaly-026.jpg",
+          "label": "anomaly",
+          "score": 1.5938094854354858,
+          "map": "samples/candle/anomaly-026.map.bin",
+          "nearest": "samples/candle/anomaly-026.nearest.bin",
+          "mask": "samples/candle/anomaly-026.mask.png"
+        },
+        {
+          "file": "samples/candle/anomaly-030.jpg",
+          "label": "anomaly",
+          "score": 2.718384027481079,
+          "map": "samples/candle/anomaly-030.map.bin",
+          "nearest": "samples/candle/anomaly-030.nearest.bin",
+          "mask": "samples/candle/anomaly-030.mask.png"
         }
       ]
     }

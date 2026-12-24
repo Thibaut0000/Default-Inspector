@@ -45,8 +45,8 @@ function triangleKernel(inputSize: number, outputSize: number): Kernel {
 }
 
 /** One interleaved RGB image. */
-interface Rgb {
-  data: Uint8Array<ArrayBuffer>
+export interface Rgb {
+  data: Uint8Array
   width: number
   height: number
 }
@@ -96,27 +96,12 @@ function resizeHeight({ data, width, height }: Rgb, outHeight: number): Rgb {
   return { data: output, width, height: outHeight }
 }
 
-/** Resizes RGBA pixels and drops alpha. Returns interleaved RGB. */
-export function resizeToRgb(
-  rgba: Uint8ClampedArray | Uint8Array,
-  width: number,
-  height: number,
-  outWidth: number,
-  outHeight: number,
-): Uint8Array<ArrayBuffer> {
-  const data = new Uint8Array(width * height * 3)
-  for (let from = 0, to = 0; from < rgba.length; from += 4, to += 3) {
-    data[to] = rgba[from]!
-    data[to + 1] = rgba[from + 1]!
-    data[to + 2] = rgba[from + 2]!
-  }
-  const image = { data, width, height }
+export function resize(image: Rgb, outWidth: number, outHeight: number): Rgb {
   // Each pass rounds, so their order changes the result. Since version 13, Pillow starts with the
   // height when it shrinks more than twice as much as the width, as with portrait phone photos.
-  const shrinkHeight = height - outHeight
-  const heightFirst = shrinkHeight > 0 && shrinkHeight > (width - outWidth) * 2
-  const resized = heightFirst
+  const shrinkHeight = image.height - outHeight
+  const heightFirst = shrinkHeight > 0 && shrinkHeight > (image.width - outWidth) * 2
+  return heightFirst
     ? resizeWidth(resizeHeight(image, outHeight), outWidth)
     : resizeHeight(resizeWidth(image, outWidth), outHeight)
-  return resized.data
 }
