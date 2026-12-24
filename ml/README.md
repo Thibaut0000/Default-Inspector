@@ -1,0 +1,68 @@
+# Model
+
+A short implementation of [PatchCore](https://arxiv.org/abs/2106.08265) (Roth et al., CVPR 2022),
+split in two: one feature extractor shared by all objects, and one small memory bank per object.
+The browser runs the same computation, in [`web/src/inference`](../web/src/inference).
+
+## Reproduce
+
+Download [VisA](https://github.com/amazon-science/spot-diff) (1.9 GB, CC BY 4.0) and extract it to
+`ml/data/visa`, then, from `ml/` with [uv](https://docs.astral.sh/uv/) installed:
+
+```sh
+uv run python -m inspector.export
+uv run python -m inspector.evaluate --visa data/visa
+uv run python -m inspector.publish --visa data/visa
+```
+
+The first command writes the ONNX graphs, the second builds and measures one bank per category, the
+third copies what the site needs to `web/public`. The studies are optional and slower:
+
+```sh
+uv run python -m inspector.evaluate --visa data/visa --variant wide_resnet50
+uv run python -m inspector.evaluate --visa data/visa --variant resnet18_full
+uv run python -m inspector.few_shot --visa data/visa
+```
+
+`results/<variant>/<category>.csv` lists the role (bank, calibration or test) and the score of every
+image, so any figure can be recomputed without running the model.
+
+Tests: `uv run pytest`. Browser parity: `npm run e2e` in `web/`.
+
+## Add your own object
+
+```sh
+uv run python -m inspector.add_object photos/pen --id pen --en Pen --fr Stylo
+```
+
+`uv run python -m inspector.add_object --help` describes the folder layout.
+
+## Choices
+
+| Step | Choice | Why |
+|---|---|---|
+| Input | Whole photo squashed to 224 x 224 | A centre crop would cut off defects near the border in some categories |
+| Features | ResNet18, layers 2 and 3, 3 x 3 average, 28 x 28 patches of 384 values | 11 MB to download |
+| Bank | 6,000 patches chosen by greedy coreset, float16 | 4.6 MB per object. For 900 photos this keeps under 1 % of the patches |
+| Image score | Largest patch distance | Readable off the heatmap. The paper also reweights it (eq. 7) |
+| Threshold | 95th percentile of the scores of held-out training photos | Never set on the test split |
+| Held-out photos | 10 % of the training split, in 5 runs of consecutive numbers | Neighbouring VisA photos can show the same object |
+
+The figures always come from the bank that is shipped: float16, 6,000 patches, not rebuilt once the
+threshold is set.
+
+Pixel metrics are computed at 224 x 224. A ground-truth cell counts as defective as soon as the
+original mask touches it. AUPRO is integrated up to a false positive rate of 0.3.
+
+## Known biases
+
+- Dropping the reweighting of eq. 7 was decided after comparing both on the test split of `pcb1`
+  (image AUROC 0.911 with, 0.919 without). Its figures are slightly favoured by that choice.
+- VisA numbers its photos in shooting order, and its official split puts near-duplicates of some
+  test photos in the training set. Every method evaluated on this split benefits from it.
+
+## Weights
+
+Official torchvision ImageNet weights: `resnet18-f37072fd.pth` and
+`wide_resnet50_2-95faca4d.pth` (V1, as in the paper). torchvision checks them against the hash in
+their name.

@@ -4,7 +4,7 @@ from inspector.data import Sample, hold_out
 
 
 def test_hold_out_is_disjoint_and_made_of_runs():
-    samples = [Sample(Path(f"{i:04}.JPG"), None) for i in reversed(range(900))]
+    samples = [Sample(Path(f"{i:04}.JPG")) for i in reversed(range(900))]
     memory, calibration = hold_out(samples)
     assert len(calibration) == 90 and len(memory) == 810
     assert not set(memory) & set(calibration)

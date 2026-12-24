@@ -15,18 +15,17 @@ CATEGORIES = (
 @dataclass(frozen=True)
 class Sample:
     image: Path
-    mask: Path | None  # None for a normal image
-
-    @property
-    def is_anomaly(self) -> bool:
-        return self.mask is not None
+    is_anomaly: bool = False
+    mask: Path | None = None  # where the defect is, when known
 
 
 def load_split(root: Path, category: str, split: str) -> list[Sample]:
     """Samples of one category, `split` being "train" (normal images only) or "test"."""
     with open(root / "split_csv" / "1cls.csv", newline="") as file:
         return [
-            Sample(root / row["image"], root / row["mask"] if row["label"] == "anomaly" else None)
+            Sample(root / row["image"], True, root / row["mask"])
+            if row["label"] == "anomaly"
+            else Sample(root / row["image"])
             for row in csv.DictReader(file)
             if row["object"] == category and row["split"] == split
         ]
