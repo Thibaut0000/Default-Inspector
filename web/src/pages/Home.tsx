@@ -231,35 +231,57 @@ function WhenNear({ children }: { children: ReactNode }) {
   return near ? children : <div ref={watch} className="min-h-[200vh]" />
 }
 
-/** What a light model costs, and what a few photos are worth. Each table waits for its figures. */
+/** What a few photos are worth, and what the light model costs. Each table waits for its figures. */
 function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, string> }) {
   const { t, number, percent } = useI18n()
-  const studied = new Set(metrics.fewShot?.map((f) => f.id)).size
+  const few = metrics.fewShot ?? []
+  const studied = new Set(few.map((f) => f.id)).size
+  const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length
+  const averages = [...new Set(few.map((f) => f.shots))].sort((a, b) => a - b).map((shots) => {
+    const group = few.filter((f) => f.shots === shots)
+    return [`${shots}`, number(mean(group.map((f) => f.imageAurocMean)), 3), percent(mean(group.map((f) => f.recallMean))), percent(mean(group.map((f) => f.falseAlarmRateMean)))]
+  })
   const compared = (metrics.comparisons ?? []).filter((c) => c.wide_resnet50 || c.resnet18_full)
-  const tables = [
-    {
-      title: t.home.fewShotTitle,
-      text: `${t.home.fewShotText}${studied < 12 ? ` ${t.home.fewShotPartial(studied)}` : ''}`,
-      head: [t.home.cols.object, t.home.shots, t.home.cols.imageAuroc, t.home.cols.recall, t.home.cols.falseAlarmRate],
-      rows: (metrics.fewShot ?? []).map((f) => [names.get(f.id) ?? f.id, `${f.shots}`, `${number(f.imageAurocMean, 3)} ± ${number(f.imageAurocStd, 3)}`, `${percent(f.recallMean)} ± ${percent(f.recallStd)}`, `${percent(f.falseAlarmRateMean)} ± ${percent(f.falseAlarmRateStd)}`]),
-    },
-    {
-      title: t.home.compareTitle,
-      text: t.home.compareText,
-      head: [t.home.cols.object, 'ResNet18', t.home.fullBank, 'WideResNet50'],
-      rows: compared.map((c) => [names.get(c.id) ?? c.id, ...[c.resnet18, c.resnet18_full, c.wide_resnet50].map((m) => (m?.imageAuroc == null ? 'n/a' : number(m.imageAuroc, 3)))]),
-    },
-  ]
-  return tables.filter(({ rows }) => rows.length > 0).map(({ title, text, head, rows }) => (
-    <div key={title} className="mt-14 max-w-4xl">
-      <h3 className="text-2xl">{title}</h3>
-      <p className="mt-3 max-w-prose">{text}</p>
-      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
-        <table className="num w-full min-w-[36rem] text-left">
-          <thead><tr className="border-b-2 border-ink align-bottom">{head.map((h, i) => <th key={h} scope="col" className={`py-2 font-medium ${i ? 'pl-4 text-right' : ''}`}>{h}</th>)}</tr></thead>
-          <tbody>{rows.map(([name, ...cells]) => <tr key={`${name}-${cells[0]}`} className="border-b border-line"><th scope="row" className="py-2 font-semibold">{name}</th>{cells.map((cell, i) => <td key={i} className="py-2 pl-4 text-right">{cell}</td>)}</tr>)}</tbody>
-        </table>
-      </div>
+  const { imageAuroc, recall, falseAlarmRate, object } = t.home.cols
+  return (
+    <>
+      {few.length > 0 && (
+        <div className="mt-14 max-w-4xl">
+          <h3 className="text-2xl">{t.home.fewShotTitle}</h3>
+          <p className="mt-3 max-w-prose">{t.home.fewShotText} {studied < 12 && t.home.fewShotPartial(studied)}</p>
+          <SmallTable label={t.home.fewShotTitle} head={[t.home.shots, imageAuroc, recall, falseAlarmRate]} rows={averages} />
+          <details className="mt-4">
+            <summary className="link inline-flex min-h-11 items-center">{t.home.fewShotDetail}</summary>
+            <SmallTable
+              label={t.home.fewShotDetail}
+              head={[object, t.home.shots, imageAuroc, recall, falseAlarmRate]}
+              rows={few.map((f) => [names.get(f.id) ?? f.id, `${f.shots}`, `${number(f.imageAurocMean, 3)} ± ${number(f.imageAurocStd, 3)}`, `${percent(f.recallMean)} ± ${percent(f.recallStd)}`, `${percent(f.falseAlarmRateMean)} ± ${percent(f.falseAlarmRateStd)}`])}
+            />
+          </details>
+        </div>
+      )}
+      {compared.length > 0 && (
+        <div className="mt-14 max-w-4xl">
+          <h3 className="text-2xl">{t.home.compareTitle}</h3>
+          <p className="mt-3 max-w-prose">{t.home.compareText}</p>
+          <SmallTable
+            label={t.home.compareTitle}
+            head={[object, 'ResNet18', t.home.fullBank, 'WideResNet50']}
+            rows={compared.map((c) => [names.get(c.id) ?? c.id, ...[c.resnet18, c.resnet18_full, c.wide_resnet50].map((m) => (m?.imageAuroc == null ? 'n/a' : number(m.imageAuroc, 3)))])}
+          />
+        </div>
+      )}
+    </>
+  )
+}
+
+function SmallTable({ label, head, rows }: { label: string; head: string[]; rows: string[][] }) {
+  return (
+    <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={label}>
+      <table className="num w-full min-w-[30rem] text-left">
+        <thead><tr className="border-b-2 border-ink align-bottom">{head.map((h, i) => <th key={h} scope="col" className={`py-2 font-medium ${i ? 'pl-4 text-right' : ''}`}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map(([name, ...cells]) => <tr key={`${name}-${cells[0]}`} className="border-b border-line"><th scope="row" className="py-2 font-semibold">{name}</th>{cells.map((cell, i) => <td key={i} className="py-2 pl-4 text-right">{cell}</td>)}</tr>)}</tbody>
+      </table>
     </div>
-  ))
+  )
 }
