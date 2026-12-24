@@ -86,7 +86,7 @@ export const en = {
     resultsTitle: 'Results', resultsText: 'Measured on the official VisA test split. The threshold is set on healthy training images, never on the test images.', evaluating: 'Evaluation in progress', evaluatingText: 'Figures will appear here once the evaluation script has produced them.',
     cols: { object: 'Object', imageAuroc: 'Image AUROC', pixelAuroc: 'Pixel AUROC', aupro: 'AUPRO', precision: 'Precision', recall: 'Recall', falseAlarmRate: 'False alarms' }, failuresTitle: 'Where it fails', missed: 'Defect missed', falseAlarm: 'False alarm',
     limitsTitle: 'Limits', limits: ['It only knows the object you select. A mug tested as a circuit board will be flagged.', 'Framing, light and background must look like the reference photos.', 'A micro-scratch you cannot see in the photo stays invisible to the model.', 'A slight change of colour is poorly detected by this method.', 'The dataset holds near-identical photos in its training and test sets, so expect lower results on your own parts.', 'This is a research demo, not a certified quality control tool.'],
-    authorTitle: 'Who made this', author: 'Thibaut is a computer engineering student at CESI, France, specialising in AI. This is a personal project.', email: 'Email',
+    authorTitle: 'Who made this', author: 'Thibaut is a computer engineering student at CESI, France, specialising in AI. This is a personal project.',
   },
 }
 

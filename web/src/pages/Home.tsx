@@ -129,10 +129,10 @@ export function Home() {
         <h2 className="text-3xl sm:text-4xl">{t.home.authorTitle}</h2>
         <div>
           <p className="max-w-prose text-lg">{t.home.author}</p>
-          <p className="mt-3 flex flex-wrap gap-6">
+          <p className="mt-3 flex flex-wrap gap-x-6">
             {AUTHOR.github && <a className="link inline-flex min-h-11 items-center" href={AUTHOR.github}>GitHub</a>}
             {AUTHOR.linkedin && <a className="link inline-flex min-h-11 items-center" href={AUTHOR.linkedin}>LinkedIn</a>}
-            {AUTHOR.email && <a className="link inline-flex min-h-11 items-center" href={`mailto:${AUTHOR.email}`}>{t.home.email}</a>}
+            {AUTHOR.email && <a className="link inline-flex min-h-11 items-center" href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>}
           </p>
         </div>
       </section>
