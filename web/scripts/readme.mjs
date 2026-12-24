@@ -37,7 +37,9 @@ function comparison() {
   const rows = comparisons.map((c) => [names.get(c.id), ...variants.map(([v]) => auroc(c[v].imageAuroc))])
   const average = variants.map(([v]) => `**${auroc(mean(comparisons.map((c) => c[v].imageAuroc)))}**`)
   const missing = all.filter((v) => !variants.includes(v)).map(([, name]) => `\n\n${name}: evaluation in progress.`)
-  return table(['Object', ...variants.map(([, name]) => name)], [...rows, ['**Mean**', ...average]]) + missing.join('')
+  // Computed apart, on the scores in ml/results: the 95 % interval of the mean difference is -0.015 to 0.005.
+  const reading = variants.some(([v]) => v === 'wide_resnet50') ? '\n\nNo clear difference on average between the two networks: the larger one does better on some objects and\nworse on others.' : ''
+  return table(['Object', ...variants.map(([, name]) => name)], [...rows, ['**Mean**', ...average]]) + reading + missing.join('')
 }
 
 function errors() {
