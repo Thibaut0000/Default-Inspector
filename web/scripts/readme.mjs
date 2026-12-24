@@ -30,12 +30,14 @@ function few() {
 }
 
 function comparison() {
+  const all = [['resnet18', 'ResNet18, 6,000 patches (site)'], ['resnet18_full', 'ResNet18, every patch'], ['wide_resnet50', 'WideResNet50, 6,000 patches']]
   // A mean over some of the objects would not compare with the others.
-  if (!comparisons.length || comparisons.some((c) => !c.wide_resnet50 || !c.resnet18_full)) return pending
-  const variants = ['resnet18', 'resnet18_full', 'wide_resnet50']
-  const rows = comparisons.map((c) => [names.get(c.id), ...variants.map((v) => auroc(c[v].imageAuroc))])
-  const average = variants.map((v) => `**${auroc(mean(comparisons.map((c) => c[v].imageAuroc)))}**`)
-  return table(['Object', 'ResNet18, 6,000 patches (site)', 'ResNet18, every patch', 'WideResNet50'], [...rows, ['**Mean**', ...average]])
+  const variants = all.filter(([v]) => comparisons.length && comparisons.every((c) => c[v]))
+  if (variants.length < 2) return pending
+  const rows = comparisons.map((c) => [names.get(c.id), ...variants.map(([v]) => auroc(c[v].imageAuroc))])
+  const average = variants.map(([v]) => `**${auroc(mean(comparisons.map((c) => c[v].imageAuroc)))}**`)
+  const missing = all.filter((v) => !variants.includes(v)).map(([, name]) => `\n\n${name}: evaluation in progress.`)
+  return table(['Object', ...variants.map(([, name]) => name)], [...rows, ['**Mean**', ...average]]) + missing.join('')
 }
 
 function errors() {
