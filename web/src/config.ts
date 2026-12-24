@@ -7,8 +7,8 @@ export const REPO_URL = 'https://github.com/Thibaut0000/Default-Inspector'
 export const AUTHOR = {
   name: 'Thibaut',
   github: 'https://github.com/Thibaut0000',
-  linkedin: '',
-  email: '',
+  linkedin: 'https://www.linkedin.com/in/thibaut-faucheux-a13b91267/',
+  email: 'thibautfaucheux1@gmail.com',
 }
 
 /** Object shown when the home page opens. The first one is used if it is missing from the manifest. */
