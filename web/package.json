@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "images": "node scripts/display-images.mjs"
+    "images": "node scripts/display-images.mjs",
+    "readme": "node scripts/readme.mjs"
   },
   "license": "MIT",
   "dependencies": {
