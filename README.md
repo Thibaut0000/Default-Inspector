@@ -100,10 +100,11 @@ ONNX Runtime Web, on WebGPU when available and on WebAssembly otherwise.
 
 An automatic test compares the scores computed in the browser with those computed in Python.
 
-## What a light model costs
+## Light model or large model
 
-The paper uses WideResNet50, a much larger network. The table compares image AUROC with it, and with
-a bank that keeps every patch instead of 6,000.
+Image AUROC of the model of the site, next to two heavier versions: WideResNet50, the much larger
+network used in the paper, and a bank that keeps every patch instead of 6,000. All of them run at
+224 x 224 without the reweighting of equation 7, so these are not the figures of the paper.
 
 <!-- comparison:start -->
 Evaluation in progress.

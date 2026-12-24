@@ -231,7 +231,7 @@ function WhenNear({ children }: { children: ReactNode }) {
   return near ? children : <div ref={watch} className="min-h-[200vh]" />
 }
 
-/** What a few photos are worth, and what the light model costs. Each table waits for its figures. */
+/** What a few photos are worth, and how the light model compares with heavier ones. Each table waits for its figures. */
 function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, string> }) {
   const { t, number, percent } = useI18n()
   const few = metrics.fewShot ?? []
@@ -241,7 +241,11 @@ function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, 
     const group = few.filter((f) => f.shots === shots)
     return [`${shots}`, number(mean(group.map((f) => f.imageAurocMean)), 3), percent(mean(group.map((f) => f.recallMean))), percent(mean(group.map((f) => f.falseAlarmRateMean)))]
   })
-  const compared = (metrics.comparisons ?? []).filter((c) => c.wide_resnet50 || c.resnet18_full)
+  const compared = metrics.comparisons ?? []
+  // A version is shown once it covers every object, so that the means compare.
+  const versions = ([['resnet18', 'ResNet18'], ['resnet18_full', t.home.fullBank], ['wide_resnet50', 'WideResNet50']] as const)
+    .map(([id, label]) => ({ id, label, values: compared.flatMap((c) => c[id]?.imageAuroc ?? []) }))
+    .filter((v) => v.values.length === compared.length)
   const { imageAuroc, recall, falseAlarmRate, object } = t.home.cols
   return (
     <>
@@ -260,14 +264,14 @@ function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, 
           </details>
         </div>
       )}
-      {compared.length > 0 && (
+      {compared.length > 0 && versions.length > 1 && (
         <div className="mt-14 max-w-4xl">
           <h3 className="text-2xl">{t.home.compareTitle}</h3>
-          <p className="mt-3 max-w-prose">{t.home.compareText}</p>
+          <p className="mt-3 max-w-prose">{t.home.compareText} {versions.some((v) => v.id === 'wide_resnet50') && t.home.compareWide}</p>
           <SmallTable
             label={t.home.compareTitle}
-            head={[object, 'ResNet18', t.home.fullBank, 'WideResNet50']}
-            rows={compared.map((c) => [names.get(c.id) ?? c.id, ...[c.resnet18, c.resnet18_full, c.wide_resnet50].map((m) => (m?.imageAuroc == null ? 'n/a' : number(m.imageAuroc, 3)))])}
+            head={[object, ...versions.map((v) => v.label)]}
+            rows={[...compared.map((c, i) => [names.get(c.id) ?? c.id, ...versions.map((v) => number(v.values[i]!, 3))]), [t.home.average, ...versions.map((v) => number(mean(v.values), 3))]]}
           />
         </div>
       )}
@@ -278,7 +282,7 @@ function SmallTables({ metrics, names }: { metrics: Metrics; names: Map<string, 
 function SmallTable({ label, head, rows }: { label: string; head: string[]; rows: string[][] }) {
   return (
     <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={label}>
-      <table className="num w-full min-w-[30rem] text-left">
+      <table className={`num w-full text-left ${head.length > 3 ? 'min-w-[30rem]' : ''}`}>
         <thead><tr className="border-b-2 border-ink align-bottom">{head.map((h, i) => <th key={h} scope="col" className={`py-2 font-medium ${i ? 'pl-4 text-right' : ''}`}>{h}</th>)}</tr></thead>
         <tbody>{rows.map(([name, ...cells]) => <tr key={`${name}-${cells[0]}`} className="border-b border-line"><th scope="row" className="py-2 font-semibold">{name}</th>{cells.map((cell, i) => <td key={i} className="py-2 pl-4 text-right">{cell}</td>)}</tr>)}</tbody>
       </table>
